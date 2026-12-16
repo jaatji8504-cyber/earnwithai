@@ -1,200 +1,269 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#07110b">
-<title>EARNWITHAI — AI Tasks & Rewards</title>
-<style>
-:root{--bg:#070b08;--panel:#0e1711;--panel2:#111e15;--line:#203629;--green:#5cff83;--green2:#19d65a;--muted:#a8b7ac;--white:#f4fff6;--yellow:#ffd166;--red:#ff7777}
-*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(ellipse at 80% -10%,#143a20 0,transparent 38%),var(--bg);color:var(--white);font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif}a{color:inherit;text-decoration:none}button,input,textarea{font:inherit}.wrap{width:min(1120px,92%);margin:auto}.nav{position:sticky;top:0;z-index:20;background:#07110beF;backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}.navin{height:70px;display:flex;align-items:center;justify-content:space-between;gap:14px}.brand{display:flex;align-items:center;gap:10px;font-weight:900;letter-spacing:.4px}.logo{width:38px;height:38px;border-radius:12px;background:linear-gradient(135deg,var(--green),#0b8f3d);display:grid;place-items:center;color:#041008;font-weight:1000;box-shadow:0 0 24px #39ff7540}.brand span{color:var(--green)}.navlinks{display:flex;gap:20px;color:var(--muted);font-size:14px}.navlinks a:hover{color:var(--green)}.btn{border:0;border-radius:12px;padding:12px 17px;background:var(--green);color:#061009;font-weight:850;cursor:pointer;transition:.2s}.btn:hover{transform:translateY(-1px);filter:brightness(1.06)}.btn.secondary{background:#14251a;color:var(--green);border:1px solid #2d5639}.btn.ghost{background:transparent;border:1px solid var(--line);color:var(--white)}.btn.small{padding:9px 12px;font-size:13px}.hero{padding:76px 0 54px;display:grid;grid-template-columns:1.15fr .85fr;gap:36px;align-items:center}.eyebrow{display:inline-flex;gap:8px;align-items:center;border:1px solid #2c5839;background:#102016;color:var(--green);padding:7px 11px;border-radius:99px;font-size:12px;font-weight:800}.dot{width:7px;height:7px;background:var(--green);border-radius:50%;box-shadow:0 0 12px var(--green)}h1{font-size:clamp(38px,6vw,68px);line-height:1.02;letter-spacing:-2px;margin:18px 0}h1 em{font-style:normal;color:var(--green)}.lead{color:var(--muted);font-size:17px;line-height:1.7;max-width:600px}.actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:25px}.heroCard{background:linear-gradient(145deg,#14251a,#0b120d);border:1px solid #2c5036;border-radius:24px;padding:24px;box-shadow:0 20px 80px #0008}.balance{font-size:12px;color:var(--muted)}.amount{font-size:42px;font-weight:900;color:var(--green);margin:5px 0}.sub{font-size:12px;color:var(--muted)}.miniGrid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:20px}.mini{background:#0b130e;border:1px solid var(--line);border-radius:14px;padding:14px}.mini b{display:block;font-size:20px}.mini small{color:var(--muted)}section{padding:54px 0}.sectionHead{margin-bottom:24px}.sectionHead h2{font-size:clamp(26px,4vw,38px);margin:0 0 8px}.sectionHead p{margin:0;color:var(--muted);line-height:1.6}.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.card{background:linear-gradient(145deg,var(--panel),#0a100c);border:1px solid var(--line);border-radius:18px;padding:20px}.card .emoji{font-size:28px}.card h3{margin:12px 0 7px}.card p{color:var(--muted);font-size:14px;line-height:1.6;min-height:65px}.reward{font-size:22px;font-weight:900;color:var(--green);margin:12px 0}.muted{color:var(--muted)}.tiny{font-size:12px;color:var(--muted);line-height:1.6}.pill{display:inline-block;border:1px solid #31583c;background:#102016;color:var(--green);padding:5px 9px;border-radius:99px;font-size:11px;font-weight:800}.two{display:grid;grid-template-columns:1fr 1fr;gap:18px}.social{display:flex;align-items:center;justify-content:space-between;gap:14px}.socialLeft{display:flex;align-items:center;gap:12px}.socialIcon{width:44px;height:44px;border-radius:13px;background:#102016;display:grid;place-items:center;font-size:22px}.panel{background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:22px}.dash{display:none}.dash.active{display:block}.dashTop{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}.statgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:18px 0}.stat{padding:16px;border-radius:15px;background:#0a130d;border:1px solid var(--line)}.stat strong{display:block;font-size:23px;color:var(--green)}.stat span{font-size:12px;color:var(--muted)}.taskList{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.field{width:100%;background:#07100a;color:var(--white);border:1px solid #294432;border-radius:11px;padding:12px;outline:none}.field:focus{border-color:var(--green)}label{display:block;font-size:13px;color:#c6d5c9;margin:12px 0 6px}.modal{position:fixed;inset:0;background:#000b;display:none;place-items:center;z-index:50;padding:18px}.modal.show{display:grid}.modalbox{width:min(430px,100%);background:#0d1710;border:1px solid #31583c;border-radius:20px;padding:24px;position:relative}.modalbox h2{margin:0 0 6px}.close{position:absolute;right:14px;top:12px;background:none;border:0;color:var(--muted);font-size:25px;cursor:pointer}.notice{padding:12px;border:1px solid #5b4c22;background:#211d0d;color:#f6d987;border-radius:12px;font-size:12px;line-height:1.55;margin:14px 0}.success{color:var(--green);font-size:13px;margin-top:10px}.error{color:var(--red);font-size:13px;margin-top:10px}.tabs{display:flex;gap:8px;margin:14px 0}.tab{padding:9px 13px;border:1px solid var(--line);border-radius:10px;background:#0a130d;color:var(--muted);cursor:pointer}.tab.active{color:var(--green);border-color:#4b8b5d}.hidden{display:none!important}footer{border-top:1px solid var(--line);padding:28px 0;color:var(--muted);font-size:13px}.footerin{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}.hr{height:1px;background:var(--line);margin:18px 0}
-@media(max-width:800px){.hero{grid-template-columns:1fr;padding-top:52px}.cards,.taskList{grid-template-columns:1fr 1fr}.statgrid{grid-template-columns:1fr 1fr}.navlinks{display:none}}
-@media(max-width:540px){.cards,.taskList,.two{grid-template-columns:1fr}.heroCard{padding:18px}section{padding:40px 0}.navin{height:62px}.brand{font-size:14px}}
-</style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#080d0a">
+  <title>EARNWITHAI — Earn with AI Tasks</title>
+  <meta name="description" content="EARNWITHAI — AI task learning and evaluation platform.">
+  <style>
+    :root{--bg:#070b08;--panel:#101813;--panel2:#0c130e;--green:#9cff35;--green2:#6fe51b;--text:#f1f7ef;--muted:#9aab9b;--line:#243328;--red:#ff7777}
+    *{box-sizing:border-box} body{margin:0;background:radial-gradient(ellipse at 50% -20%,#17331c 0,transparent 48%),var(--bg);color:var(--text);font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;min-height:100vh}
+    a{color:inherit} button,input{font:inherit} .wrap{width:min(1100px,92%);margin:auto}
+    header{height:76px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #1c2a20}
+    .brand{font-weight:900;letter-spacing:.4px;font-size:22px}.brand span{color:var(--green)} .tag{color:var(--muted);font-size:12px}
+    .btn{border:0;border-radius:12px;padding:12px 18px;background:var(--green);color:#10170c;font-weight:850;cursor:pointer}.btn:hover{filter:brightness(1.06)} .btn:disabled{opacity:.55;cursor:wait}
+    .btn.secondary{background:#1a281d;color:var(--text);border:1px solid #314535}.btn.ghost{background:transparent;color:var(--green);border:1px solid #42632f}
+    .hero{padding:64px 0 38px;display:grid;grid-template-columns:1.2fr .8fr;gap:35px;align-items:center}
+    .eyebrow{color:var(--green);font-weight:800;font-size:12px;letter-spacing:2px;text-transform:uppercase}
+    h1{font-size:clamp(36px,6vw,64px);line-height:1.04;margin:14px 0 18px;letter-spacing:-2px} h1 em{font-style:normal;color:var(--green)}
+    p{color:var(--muted);line-height:1.7}.hero-card,.card,.auth-card{background:linear-gradient(145deg,#121d15,#0c120e);border:1px solid var(--line);border-radius:22px}
+    .hero-card{padding:25px}.hero-card h3{margin-top:0}.stat{display:flex;justify-content:space-between;padding:14px 0;border-bottom:1px solid var(--line);color:var(--muted)}.stat strong{color:var(--green)}
+    .actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:24px}
+    section{padding:28px 0}.section-title{font-size:28px;margin:0 0 8px}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:20px}
+    .card{padding:20px}.card .ico{font-size:26px}.card h3{margin:10px 0 6px}.card p{font-size:14px;margin:0}
+    .note{border:1px solid #3b4a28;background:#111a10;border-radius:14px;padding:14px;color:#c7d7c2;font-size:13px;line-height:1.6}
+    footer{border-top:1px solid var(--line);padding:25px 0;color:var(--muted);font-size:13px;margin-top:35px}
+    .modal{position:fixed;inset:0;background:#000b;display:none;align-items:center;justify-content:center;padding:16px;z-index:5;overflow:auto}.modal.show{display:flex}
+    .auth-card{width:min(460px,100%);padding:25px;position:relative;margin:auto}.close{position:absolute;right:17px;top:14px;background:none;border:0;color:#aebcad;font-size:25px;cursor:pointer}
+    .tabs{display:flex;background:#09100b;border:1px solid var(--line);border-radius:12px;padding:4px;margin:18px 0}.tab{flex:1;padding:10px;border:0;background:transparent;color:var(--muted);border-radius:9px;cursor:pointer;font-weight:750}.tab.active{background:#23351f;color:var(--green)}
+    label{display:block;font-size:13px;color:#cbd8c9;margin:14px 0 7px} input{width:100%;background:#080e0a;border:1px solid #304034;border-radius:11px;padding:13px;color:white;outline:none}input:focus{border-color:var(--green);box-shadow:0 0 0 3px #9cff351a}
+    .captcha-row{display:flex;gap:10px;align-items:center}.captcha{min-width:135px;text-align:center;letter-spacing:7px;font-weight:950;font-size:22px;color:#111;background:repeating-linear-gradient(135deg,#c8f69e,#c8f69e 5px,#a9e77a 5px,#a9e77a 10px);border-radius:10px;padding:11px 8px;text-decoration:line-through;font-style:italic;user-select:none}
+    .refresh{border:1px solid #38502f;background:#17251a;color:var(--green);padding:10px 12px;border-radius:10px;cursor:pointer}.wide{width:100%;margin-top:18px}
+    .msg{font-size:13px;line-height:1.5;margin-top:12px;min-height:20px}.msg.error{color:var(--red)}.msg.ok{color:var(--green)}.small{font-size:12px;color:var(--muted)}.link{color:var(--green);background:none;border:0;padding:0;cursor:pointer;text-decoration:underline}
+    .hidden{display:none!important}.dash{display:none;padding:30px 0}.dash.show{display:block}.dash-top{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}.userbox{background:#0d160f;border:1px solid var(--line);border-radius:14px;padding:15px}.pill{display:inline-block;border:1px solid #46662d;color:var(--green);border-radius:99px;padding:5px 10px;font-size:11px}
+    @media(max-width:760px){.hero{grid-template-columns:1fr;padding-top:42px}.grid{grid-template-columns:1fr}.hero-card{max-width:none}header{height:66px}.brand{font-size:19px}}
+  </style>
 </head>
 <body>
-<header class="nav"><div class="wrap navin">
-  <a class="brand" href="#"><div class="logo">EA</div><div>EARN<span>WITHAI</span></div></a>
-  <nav class="navlinks"><a href="#tasks">AI Tasks</a><a href="#about">About</a><a href="#community">Community</a><a href="#wallet">Wallet</a></nav>
-  <div id="navAuth"><button class="btn small" onclick="openAuth('signup')">Get Started</button></div>
-  <div id="navUser" class="hidden"><button class="btn small secondary" onclick="showDashboard()">Dashboard</button></div>
-</div></header>
+  <div class="wrap">
+    <header>
+      <div><div class="brand">EARN<span>WITH</span>AI</div><div class="tag">AI TASKS • LEARN • EVALUATE</div></div>
+      <button class="btn" id="headerAuth">Login / Sign Up</button>
+    </header>
 
-<main id="publicPage">
-<div class="wrap hero">
- <div>
-  <div class="eyebrow"><span class="dot"></span> LEARN • CREATE • EVALUATE</div>
-  <h1>Turn your curiosity into <em>AI skills.</em></h1>
-  <p class="lead">Explore practical AI-related tasks such as prompt writing, image evaluation and answer checking. Build skills, complete tasks and track your activity in one place.</p>
-  <div class="actions"><button class="btn" onclick="openAuth('signup')">Create Account</button><button class="btn ghost" onclick="document.querySelector('#tasks').scrollIntoView()">Explore Tasks</button></div>
-  <p class="tiny" style="margin-top:16px">Rewards shown on this demo page are proposed examples, not guaranteed income or an active payout offer.</p>
- </div>
- <div class="heroCard">
-  <div class="balance">EARNWITHAI • SAMPLE REWARD OVERVIEW</div>
-  <div class="amount">$6.00</div><div class="sub">Approx. ₹510 • Example only, not withdrawable funds</div>
-  <div class="miniGrid"><div class="mini"><b>03</b><small>AI task types</small></div><div class="mini"><b>$250</b><small>Proposed minimum withdrawal</small></div><div class="mini"><b>$9</b><small>Proposed direct referral reward</small></div><div class="mini"><b>24/7</b><small>Access to the website</small></div></div>
- </div>
-</div>
+    <main id="publicPage">
+      <div class="hero">
+        <div>
+          <div class="eyebrow">Welcome to EARNWITHAI</div>
+          <h1>Work smarter.<br><em>Grow with AI.</em></h1>
+          <p>A simple platform for learning and completing AI-related evaluation and writing tasks. Create an account to access your dashboard.</p>
+          <div class="actions"><button class="btn" id="heroSignup">Create Free Account</button><button class="btn secondary" id="heroLogin">Login</button></div>
+        </div>
+        <div class="hero-card">
+          <span class="pill">PLATFORM PREVIEW</span><h3>Your AI Task Workspace</h3>
+          <div class="stat"><span>AI Image Evaluation</span><strong>Task</strong></div>
+          <div class="stat"><span>AI Prompt Writing</span><strong>Task</strong></div>
+          <div class="stat"><span>AI Answer Checking</span><strong>Task</strong></div>
+          <p class="small">Tasks and rewards will only become available after genuine task content, review processes, and a funded reward system are implemented.</p>
+        </div>
+      </div>
 
-<section id="tasks"><div class="wrap">
- <div class="sectionHead"><h2>AI Tasks</h2><p>Practice useful AI-related skills through structured activities.</p></div>
- <div class="cards">
-  <article class="card"><div class="emoji">🖼️</div><span class="pill">IMAGE EVALUATION</span><h3>AI Image Evaluation</h3><p>Review five images against a task instruction and explain which image matches the requirement better.</p><div class="reward">$2 <span class="tiny">(लगभग ₹170)</span></div><div class="tiny">Proposed reward for 5 accepted evaluations.</div></article>
-  <article class="card"><div class="emoji">✍️</div><span class="pill">PROMPT WRITING</span><h3>AI Prompt Writing</h3><p>Write five clear, useful prompts for different topics and creative tasks.</p><div class="reward">$2 <span class="tiny">(लगभग ₹170)</span></div><div class="tiny">Proposed reward for 5 accepted prompts.</div></article>
-  <article class="card"><div class="emoji">🤖</div><span class="pill">ANSWER CHECKING</span><h3>AI Answer Checking</h3><p>Compare AI answers, identify the more accurate response and explain your choice.</p><div class="reward">$2 <span class="tiny">(लगभग ₹170)</span></div><div class="tiny">Proposed reward for 5 accepted answers.</div></article>
- </div>
- <div class="notice">Task examples and reward amounts are for the initial preview. Real tasks, validation rules and funded rewards must be configured before users can earn or withdraw money.</div>
-</div></section>
+      <section>
+        <h2 class="section-title">Explore AI Tasks</h2><p>Explore our three initial task categories.</p>
+        <div class="grid">
+          <article class="card"><div class="ico">🖼️</div><h3>AI Image Evaluation</h3><p>Evaluate AI-generated images based on the provided instructions.</p></article>
+          <article class="card"><div class="ico">✍️</div><h3>AI Prompt Writing</h3><p>Practice writing clear and useful prompts.</p></article>
+          <article class="card"><div class="ico">🧠</div><h3>AI Answer Checking</h3><p>Review the quality of provided questions and answers.</p></article>
+        </div>
+      </section>
+      <section>
+        <h2 class="section-title">About EARNWITHAI</h2>
+        <div class="card"><p><strong>English:</strong> EARNWITHAI is an independent platform concept focused on AI-related task practice and evaluation. Task availability, eligibility and any reward terms will be clearly displayed before participation.</p></div>
+      </section>
+      <div class="note">Important: Creating an account does not guarantee income, employment, or payment. Payment and withdrawal features will only be launched after funding, verification, compliance checks, and secure backend implementation.</div>
+    </main>
 
-<section id="about"><div class="wrap two">
- <div class="panel"><span class="pill">ABOUT US • ENGLISH</span><h2>About EARNWITHAI</h2><p class="muted" style="line-height:1.75">EARNWITHAI is a learning-focused platform concept where users can explore AI-related activities, practice prompt writing, evaluate generated content and improve their understanding of artificial intelligence.</p><p class="muted" style="line-height:1.75">Our goal is to make AI learning and task-based participation simple and accessible. Task availability and any rewards will depend on published rules and verified funding.</p></div>
- <div class="panel"><span class="pill">हमारे बारे में • HINDI</span><h2>ईARNWITHAI के बारे में</h2><p class="muted" style="line-height:1.75">EARNWITHAI एक AI सीखने और AI से जुड़े कामों का अभ्यास करने के लिए बनाया जा रहा प्लेटफॉर्म है। यहाँ यूज़र Prompt Writing, AI Image Evaluation और AI Answer Checking जैसे कामों को समझ और कर सकेंगे।</p><p class="muted" style="line-height:1.75">हमारा उद्देश्य AI से जुड़ी जानकारी और काम को आसान बनाना है। टास्क और किसी भी इनाम की उपलब्धता प्रकाशित नियमों और वास्तविक फंडिंग पर निर्भर करेगी।</p></div>
-</div></section>
+    <main id="dashboard" class="dash">
+      <div class="dash-top"><div><div class="eyebrow">YOUR ACCOUNT</div><h2 class="section-title">Welcome to EARNWITHAI</h2></div><button class="btn secondary" id="logoutBtn">Logout</button></div>
+      <div class="userbox"><div class="small">Logged in as</div><strong id="userEmail"></strong><p class="small">Your account is connected through Firebase Authentication.</p></div>
+      <section><h2 class="section-title">Task categories</h2><div class="grid">
+        <article class="card"><div class="ico">🖼️</div><h3>AI Image Evaluation</h3><p>Coming soon.</p></article>
+        <article class="card"><div class="ico">✍️</div><h3>AI Prompt Writing</h3><p>Coming soon.</p></article>
+        <article class="card"><div class="ico">🧠</div><h3>AI Answer Checking</h3><p>Coming soon.</p></article>
+      </div></section>
+      <div class="note">This is an initial account dashboard. Task submission, earnings ledger, referrals, admin approvals, and withdrawals have not yet been connected to a backend.</div>
+    </main>
 
-<section id="community"><div class="wrap">
- <div class="sectionHead"><h2>Join Our Community</h2><p>Get announcements, task updates and important information.</p></div>
- <div class="two">
-  <div class="panel social"><div class="socialLeft"><div class="socialIcon">✈️</div><div><b>Telegram Channel</b><div class="tiny">Join for updates and announcements</div><div class="reward" style="font-size:17px">$3 <span class="tiny">(लगभग ₹255)</span></div></div></div><a id="telegramBtn" class="btn small secondary" href="#" target="_blank" rel="noopener">Join</a></div>
-  <div class="panel social"><div class="socialLeft"><div class="socialIcon">🟢</div><div><b>WhatsApp Channel</b><div class="tiny">Join for important updates</div><div class="reward" style="font-size:17px">$3 <span class="tiny">(लगभग ₹255)</span></div></div></div><a id="whatsappBtn" class="btn small secondary" href="#" target="_blank" rel="noopener">Join</a></div>
- </div>
- <p class="tiny" style="margin-top:12px">Channel links and any join reward verification will be configured by the administrator. Clicking Join alone does not credit a reward.</p>
-</div></section>
+    <footer>© <span id="year"></span> EARNWITHAI. Independent platform concept.</footer>
+  </div>
 
-<section id="wallet"><div class="wrap">
- <div class="sectionHead"><h2>Wallet & Withdrawals</h2><p>Transparent balance information and withdrawal rules.</p></div>
- <div class="panel">
-  <div class="two"><div><div class="balance">PROPOSED MINIMUM WITHDRAWAL</div><div class="amount">$250</div><div class="sub">लगभग ₹21,250 • Indicative conversion only</div></div><div><span class="pill">ADMIN CONTROLLED</span><p class="muted" style="line-height:1.65">Withdrawals are not active in this preview. They can be enabled only after payment funding, eligibility checks, legal review and secure backend setup.</p></div></div>
-  <div class="hr"></div>
-  <b>Withdrawal conditions</b>
-  <ol class="muted" style="line-height:1.8;padding-left:20px"><li>Minimum withdrawal amount is $250 (approx. ₹21,250).</li><li>Fake referrals, duplicate accounts or fraud may lead to an investigation and account restrictions.</li><li>Withdrawal access is subject to eligibility and administrator approval.</li><li>Always verify wallet address and network before any crypto transfer.</li></ol>
-  <div class="notice">EARNWITHAI does not currently guarantee payouts. A displayed demo amount is not cash, a deposit or a confirmed payable balance.</div>
- </div>
-</div></section>
-</main>
+  <div class="modal" id="authModal" role="dialog" aria-modal="true" aria-labelledby="authTitle">
+    <div class="auth-card">
+      <button class="close" id="closeModal" aria-label="Close">×</button>
+      <div class="brand">EARN<span>WITH</span>AI</div><p class="small">Sign in securely to your account.</p>
+      <div class="tabs"><button class="tab active" id="loginTab">Login</button><button class="tab" id="signupTab">Sign Up</button></div>
+      <h2 id="authTitle">Welcome back</h2>
+      <form id="authForm">
+        <label for="email">Email address</label><input id="email" type="email" autocomplete="email" placeholder="name@example.com" required>
+        <label for="password">Password</label><input id="password" type="password" autocomplete="current-password" minlength="6" placeholder="At least 6 characters" required>
+        <div id="captchaWrap" class="hidden">
+          <label>Enter the captcha shown below</label>
+          <div class="captcha-row"><div class="captcha" id="captchaImage" aria-label="Captcha code">5K2P9</div><button class="refresh" type="button" id="refreshCaptcha" aria-label="Refresh captcha">↻ Refresh</button></div>
+          <label for="captchaInput">Captcha code</label><input id="captchaInput" type="text" autocomplete="off" placeholder="Type the characters shown above" maxlength="5">
+        </div>
+        <button class="btn wide" id="submitBtn" type="submit">Login</button>
+      </form>
+      <div class="msg" id="authMessage" role="status" aria-live="polite"></div>
+      <div id="forgotWrap" class="small"><button class="link" id="forgotBtn" type="button">Forgot password?</button></div>
+      <p class="small" id="switchHint">Need an account? <button class="link" id="switchSignup" type="button">Sign Up</button></p>
+      <p class="small">Never share your password with anyone.</p>
+    </div>
+  </div>
 
-<main id="dashboardPage" class="dash"><div class="wrap" style="padding:44px 0">
- <div class="dashTop"><div><span class="pill">USER AREA</span><h2 style="margin:9px 0 3px">Welcome to your dashboard</h2><div id="userEmail" class="tiny"></div></div><button class="btn ghost small" onclick="logout()">Log out</button></div>
- <div class="statgrid"><div class="stat"><strong>$0.00</strong><span>Demo available balance</span><div class="tiny">₹0.00</div></div><div class="stat"><strong>$0.00</strong><span>Pending rewards</span></div><div class="stat"><strong>0</strong><span>Tasks submitted</span></div><div class="stat"><strong>0</strong><span>Direct referrals</span></div></div>
- <div class="notice">Your account is connected through Firebase Authentication. This first version does not yet store task submissions, referrals or reward balances in a secure database.</div>
- <div class="panel"><h3>My Referral Link</h3><p class="tiny">Share this link to invite people. Referral attribution is only a preview until server-side tracking and anti-fraud checks are configured.</p><input id="refLink" class="field" readonly><button class="btn small" style="margin-top:10px" onclick="copyReferral()">Copy referral link</button></div>
- <div class="panel" style="margin-top:16px"><h3>Available task previews</h3><div class="taskList">
-  <div class="card"><div class="emoji">🖼️</div><h3>Image Evaluation</h3><p>Five image review tasks.</p><button class="btn small" onclick="alert('Task submissions will be enabled after secure task database setup.')">View task</button></div>
-  <div class="card"><div class="emoji">✍️</div><h3>Prompt Writing</h3><p>Five prompt writing tasks.</p><button class="btn small" onclick="alert('Task submissions will be enabled after secure task database setup.')">View task</button></div>
-  <div class="card"><div class="emoji">🤖</div><h3>Answer Checking</h3><p>Five AI answer reviews.</p><button class="btn small" onclick="alert('Task submissions will be enabled after secure task database setup.')">View task</button></div>
- </div></div>
- </div></main>
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
+  <script>
+    // Firebase web app configuration
+    const firebaseConfig = {
+      apiKey: "AIzaSyCJ6FTl-T-YOr6gkzthYNdv34XNCIqnWQc4",
+      authDomain: "earnwithai-a7a3d.firebaseapp.com",
+      projectId: "earnwithai-a7a3d",
+      storageBucket: "earnwithai-a7a3d.firebasestorage.app",
+      messagingSenderId: "484839077113",
+      appId: "1:484839077113:web:64d020c6ca19e47c065e28",
+      measurementId: "G-3YNDEHWVPM"
+    };
 
-<footer><div class="wrap footerin"><div><b>EARN<span style="color:var(--green)">WITHAI</span></b><div class="tiny">AI learning and task platform preview.</div></div><div>© <span id="year"></span> EARNWITHAI. All rights reserved.</div></div></footer>
+    const $ = (id) => document.getElementById(id);
+    $("year").textContent = new Date().getFullYear();
 
-<div class="modal" id="authModal"><div class="modalbox">
- <button class="close" onclick="closeAuth()">×</button><h2 id="authTitle">Create your account</h2><p class="tiny">Use your email address and a strong password.</p>
- <div class="tabs"><button class="tab active" id="signupTab" onclick="setMode('signup')">Sign up</button><button class="tab" id="loginTab" onclick="setMode('login')">Log in</button></div>
- <form id="authForm">
-  <label for="email">Email</label><input class="field" type="email" id="email" autocomplete="email" required placeholder="you@example.com">
-  <label for="password">Password</label><input class="field" type="password" id="password" autocomplete="current-password" minlength="6" required placeholder="At least 6 characters">
-  <div class="tiny" style="margin-top:7px">अपना पासवर्ड किसी के साथ शेयर न करें। Never share your password.</div>
-  <div class="notice">Use a unique password. Real CAPTCHA/bot protection will be added before public launch.</div>
-  <button class="btn" style="width:100%;margin-top:8px" id="authSubmit" type="submit">Create Account</button>
-  <button type="button" class="btn ghost" style="width:100%;margin-top:9px" onclick="resetPassword()">Forgot password?</button>
-  <div id="authMessage"></div>
- </form>
-</div></div>
+    let mode = "login";
+    let captchaAnswer = "";
+    let auth = null;
 
-<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
-<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
-<script>
-const firebaseConfig = {
-  apiKey: "AIzaSyCJ6FTl-T-YOr6gkzthYNdv34XNCIqnWQc4",
-  authDomain: "earnwithai-a7a3d.firebaseapp.com",
-  projectId: "earnwithai-a7a3d",
-  storageBucket: "earnwithai-a7a3d.firebasestorage.app",
-  messagingSenderId: "484839077113",
-  appId: "1:484839077113:web:64d020c6ca19e47c065e28",
-  measurementId: "G-3YNDEHWVPM"
-};
+    function setMessage(message, type="") {
+      const el = $("authMessage");
+      el.textContent = message;
+      el.className = "msg " + type;
+    }
+    function newCaptcha() {
+      const chars = "23456789ABCDEFGHJKLMNPQRSTUVWXYZ";
+      captchaAnswer = "";
+      for (let i=0; i<5; i++) captchaAnswer += chars[Math.floor(Math.random()*chars.length)];
+      $("captchaImage").textContent = captchaAnswer;
+      $("captchaInput").value = "";
+    }
+    function setMode(next) {
+      mode = next;
+      const signup = mode === "signup";
+      $("loginTab").classList.toggle("active", !signup);
+      $("signupTab").classList.toggle("active", signup);
+      $("authTitle").textContent = signup ? "Create your account" : "Welcome back";
+      $("submitBtn").textContent = signup ? "Create Account" : "Login";
+      $("captchaWrap").classList.toggle("hidden", !signup);
+      $("forgotWrap").classList.toggle("hidden", signup);
+      $("switchHint").innerHTML = signup
+        ? 'Already have an account? <button class="link" id="switchLogin" type="button">Login</button>'
+        : 'Need an account? <button class="link" id="switchSignup" type="button">Sign Up</button>';
+      const switchBtn = signup ? $("switchLogin") : $("switchSignup");
+      switchBtn.addEventListener("click", () => { setMode(signup ? "login" : "signup"); setMessage(""); });
+      $("password").value = "";
+      if (signup) newCaptcha();
+      setMessage("");
+    }
+    function openModal(next="login") {
+      $("authModal").classList.add("show");
+      setMode(next);
+    }
+    function closeModal() { $("authModal").classList.remove("show"); setMessage(""); }
+    ["headerAuth","heroLogin"].forEach(id => $(id).addEventListener("click", () => openModal("login")));
+    $("heroSignup").addEventListener("click", () => openModal("signup"));
+    $("closeModal").addEventListener("click", closeModal);
+    $("authModal").addEventListener("click", e => { if(e.target === $("authModal")) closeModal(); });
+    $("loginTab").addEventListener("click", () => setMode("login"));
+    $("signupTab").addEventListener("click", () => setMode("signup"));
+    $("refreshCaptcha").addEventListener("click", newCaptcha);
+    $("switchSignup")?.addEventListener("click", () => setMode("signup"));
 
-let auth = null;
-let authMode = "signup";
-try {
-  if (!firebase.apps.length) firebase.initializeApp(firebaseConfig);
-  auth = firebase.auth();
-} catch (e) { console.error("Firebase setup error:", e); }
+    function showDashboard(user) {
+      $("publicPage").classList.add("hidden");
+      $("dashboard").classList.add("show");
+      $("userEmail").textContent = user.email || "Email not available";
+      closeModal();
+    }
+    function showPublic() {
+      $("publicPage").classList.remove("hidden");
+      $("dashboard").classList.remove("show");
+    }
 
-document.getElementById("year").textContent = new Date().getFullYear();
+    try {
+      if (!firebase.apps.length) firebase.initializeApp(firebaseConfig);
+      auth = firebase.auth();
+      auth.setPersistence(firebase.auth.Auth.Persistence.LOCAL).catch(() => {});
+      auth.onAuthStateChanged(user => {
+        if (user) showDashboard(user);
+        else showPublic();
+      });
+    } catch (err) {
+      setMessage("Firebase initialization failed: " + (err.message || err), "error");
+    }
 
-// Capture a referral code for preview only. Server-side validation is required before awarding anything.
-const incomingRef = new URLSearchParams(location.search).get("ref");
-if (incomingRef && /^[a-zA-Z0-9_-]{3,80}$/.test(incomingRef)) {
-  try { sessionStorage.setItem("earnwithai_ref_preview", incomingRef); } catch(e) {}
-}
+    $("authForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      if (!auth) { setMessage("Firebase could not be initialized. Check your internet connection and Firebase configuration.", "error"); return; }
+      const email = $("email").value.trim();
+      const password = $("password").value;
+      const btn = $("submitBtn");
+      if (password.length < 6) { setMessage("Password must contain at least 6 characters.", "error"); return; }
+      if (mode === "signup") {
+        const typed = $("captchaInput").value.trim().toUpperCase();
+        if (typed !== captchaAnswer) { setMessage("Incorrect captcha. Check the code and try again.", "error"); newCaptcha(); return; }
+      }
+      btn.disabled = true;
+      btn.textContent = mode === "signup" ? "Creating account..." : "Logging in...";
+      setMessage("Please wait...");
+      try {
+        if (mode === "signup") {
+          await auth.createUserWithEmailAndPassword(email, password);
+          setMessage("Account created successfully.", "ok");
+        } else {
+          await auth.signInWithEmailAndPassword(email, password);
+          setMessage("Login successful.", "ok");
+        }
+      } catch (err) {
+        const code = err.code || "";
+        const messages = {
+          "auth/email-already-in-use":"An account already exists with this email. Please log in.",
+          "auth/invalid-email":"Please enter a valid email address.",
+          "auth/weak-password":"Password is too weak. Use at least 6 characters.",
+          "auth/user-not-found":"No account was found with this email. Please sign up first.",
+          "auth/wrong-password":"Incorrect password.",
+          "auth/invalid-credential":"Incorrect email or password.",
+          "auth/too-many-requests":"Too many attempts. Please try again later.",
+          "auth/operation-not-allowed":"Email/Password sign-in is not enabled in Firebase.",
+          "auth/unauthorized-domain":"This website has not been added to Firebase Authorized Domains.",
+          "auth/network-request-failed":"Check your internet connection and try again."
+        };
+        setMessage(messages[code] || ("Error: " + (err.message || code || "Unknown error")), "error");
+        if (mode === "signup") newCaptcha();
+      } finally {
+        btn.disabled = false;
+        btn.textContent = mode === "signup" ? "Create Account" : "Login";
+      }
+    });
 
-function openAuth(mode){setMode(mode||"signup");document.getElementById("authModal").classList.add("show");}
-function closeAuth(){document.getElementById("authModal").classList.remove("show");}
-function setMode(mode){
- authMode=mode;
- document.getElementById("authTitle").textContent=mode==="signup"?"Create your account":"Welcome back";
- document.getElementById("authSubmit").textContent=mode==="signup"?"Create Account":"Log In";
- document.getElementById("signupTab").classList.toggle("active",mode==="signup");
- document.getElementById("loginTab").classList.toggle("active",mode==="login");
- document.getElementById("authMessage").textContent="";
-}
-document.getElementById("authForm").addEventListener("submit",async function(e){
- e.preventDefault();
- const email=document.getElementById("email").value.trim();
- const password=document.getElementById("password").value;
- const msg=document.getElementById("authMessage");
- const btn=document.getElementById("authSubmit");
- if(!auth){msg.className="error";msg.textContent="Firebase could not start. Check your Firebase project settings.";return;}
- btn.disabled=true;btn.textContent="Please wait…";msg.textContent="";
- try{
-  if(authMode==="signup"){
-   const cred=await auth.createUserWithEmailAndPassword(email,password);
-   try{await cred.user.sendEmailVerification();}catch(err){console.warn("Verification email could not be sent",err);}
-   msg.className="success";msg.textContent="Account created. If email verification is enabled, check your inbox.";
-  }else{
-   await auth.signInWithEmailAndPassword(email,password);
-   closeAuth();
-  }
- }catch(err){msg.className="error";msg.textContent=readableError(err.code);}
- finally{btn.disabled=false;btn.textContent=authMode==="signup"?"Create Account":"Log In";}
-});
-function readableError(code){
- const m={"auth/email-already-in-use":"This email is already registered.","auth/invalid-email":"Please enter a valid email.","auth/weak-password":"Use a stronger password (at least 6 characters).","auth/user-not-found":"No account found with this email.","auth/wrong-password":"Incorrect password.","auth/invalid-credential":"Email or password is incorrect.","auth/too-many-requests":"Too many attempts. Please try again later.","auth/network-request-failed":"Network error. Check your internet connection."};
- return m[code]||("Something went wrong: "+code);
-}
-async function resetPassword(){
- const email=document.getElementById("email").value.trim();
- const msg=document.getElementById("authMessage");
- if(!email){msg.className="error";msg.textContent="Enter your email first.";return;}
- try{await auth.sendPasswordResetEmail(email);msg.className="success";msg.textContent="Password reset email sent. Check your inbox.";}
- catch(e){msg.className="error";msg.textContent=readableError(e.code);}
-}
-function showDashboard(){
- if(!auth||!auth.currentUser){openAuth("login");return;}
- document.getElementById("publicPage").classList.add("hidden");
- document.getElementById("dashboardPage").classList.add("active");
- document.getElementById("userEmail").textContent=auth.currentUser.email||"Signed in";
- document.getElementById("navAuth").classList.add("hidden");
- document.getElementById("navUser").classList.remove("hidden");
- const base=location.href.split("?")[0].split("#")[0];
- document.getElementById("refLink").value=base+"?ref="+encodeURIComponent(auth.currentUser.uid.slice(0,12));
- window.scrollTo(0,0);
-}
-function showHome(){
- document.getElementById("publicPage").classList.remove("hidden");
- document.getElementById("dashboardPage").classList.remove("active");
- document.getElementById("navAuth").classList.remove("hidden");
- document.getElementById("navUser").classList.add("hidden");
-}
-async function logout(){try{await auth.signOut();}catch(e){alert("Could not log out. Please try again.");}showHome();}
-async function copyReferral(){
- const el=document.getElementById("refLink");
- try{await navigator.clipboard.writeText(el.value);alert("Referral preview link copied.");}
- catch(e){el.select();document.execCommand("copy");alert("Referral preview link copied.");}
-}
-if(auth){auth.onAuthStateChanged(user=>{if(user){showDashboard();}else{showHome();}});}
-document.getElementById("telegramBtn").addEventListener("click",e=>{if(e.currentTarget.getAttribute("href")==="#"){e.preventDefault();alert("Telegram channel link will be added by Admin.");}});
-document.getElementById("whatsappBtn").addEventListener("click",e=>{if(e.currentTarget.getAttribute("href")==="#"){e.preventDefault();alert("WhatsApp channel link will be added by Admin.");}});
-</script>
+    $("forgotBtn").addEventListener("click", async () => {
+      if (!auth) { setMessage("Firebase is not connected.", "error"); return; }
+      const email = $("email").value.trim();
+      if (!email) { setMessage("Enter the email address associated with your account first.", "error"); $("email").focus(); return; }
+      try {
+        await auth.sendPasswordResetEmail(email);
+        setMessage("If an account exists for this email, a password reset link has been sent. Check your inbox and spam/junk folder.", "ok");
+      } catch (err) {
+        const code = err.code || "";
+        const msg = code === "auth/invalid-email" ? "Please enter a valid email address." :
+          code === "auth/user-not-found" ? "No account was found for this email." :
+          code === "auth/too-many-requests" ? "Too many attempts. Please try again later." :
+          "Could not send the reset email: " + (err.message || code);
+        setMessage(msg, "error");
+      }
+    });
+
+    $("logoutBtn").addEventListener("click", async () => {
+      try { await auth.signOut(); showPublic(); }
+      catch (err) { alert("Logout error: " + (err.message || err)); }
+    });
+  </script>
 </body>
 </html>
