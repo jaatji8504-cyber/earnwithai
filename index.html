@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -5,81 +6,205 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>EARNWITHAI - Learn & Earn</title>
 <style>
-*{margin:0;padding:0;box-sizing:border-box}
-body{font-family:Arial,sans-serif;background:#080b09;color:#fff}
-header{padding:20px 7%;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #202a22}
-.logo{font-size:23px;font-weight:800;color:#39ff75}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Arial,sans-serif;background:#080b09;color:white;min-height:100vh}
+header{padding:20px 6%;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #243027}
+.logo{font-size:24px;font-weight:900;color:#39ff75}
 .logo span{color:white}
-nav a{color:#ddd;text-decoration:none;margin-left:20px;font-size:14px}
-.hero{text-align:center;padding:90px 20px 75px;background:radial-gradient(ellipse at top,#153b22 0%,#080b09 65%)}
-.tag{display:inline-block;border:1px solid #39ff75;color:#39ff75;padding:8px 15px;border-radius:30px;font-size:12px;margin-bottom:25px}
-h1{font-size:clamp(38px,7vw,65px);line-height:1.12;margin-bottom:20px}
-h1 span{color:#39ff75}
-.hero p{max-width:600px;margin:0 auto 30px;color:#b8c2ba;line-height:1.7}
-.btn{display:inline-block;background:#39ff75;color:#061009;padding:14px 25px;border-radius:9px;text-decoration:none;font-weight:bold}
-section{padding:65px 7%}
-.section-title{text-align:center;font-size:30px;margin-bottom:12px}
-.section-sub{text-align:center;color:#9da9a0;margin-bottom:35px}
-.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px}
-.card{background:#111813;border:1px solid #26352a;border-radius:15px;padding:25px}
-.card .emoji{font-size:30px;margin-bottom:16px}
-.card h3{color:#39ff75;margin-bottom:10px}
-.card p{color:#aeb8b0;line-height:1.6;font-size:14px}
-.notice{max-width:750px;margin:auto;text-align:center;background:#111813;border:1px solid #26352a;padding:28px;border-radius:15px}
-.notice p{color:#aeb8b0;line-height:1.7;margin-top:12px}
-footer{text-align:center;padding:25px;color:#8b978e;border-top:1px solid #202a22;font-size:13px}
-@media(max-width:600px){header{padding:17px 5%}nav a{margin-left:10px;font-size:12px}.hero{padding:70px 18px 60px}section{padding:50px 5%}}
+button{border:0;cursor:pointer;font-weight:bold;border-radius:9px;padding:13px 20px}
+.green{background:#39ff75;color:#061009}
+.darkbtn{background:#17221a;color:white;border:1px solid #354438}
+.hero{text-align:center;padding:65px 18px;background:radial-gradient(ellipse at top,#153b22,#080b09 70%)}
+.hero h1{font-size:clamp(36px,7vw,60px);margin:15px 0}
+.hero h1 span{color:#39ff75}
+.hero p{color:#b8c2ba;line-height:1.7;max-width:600px;margin:0 auto 25px}
+.tag{color:#39ff75;border:1px solid #39ff75;border-radius:30px;padding:8px 15px;font-size:12px}
+section{padding:45px 6%}
+h2{margin-bottom:15px}
+.muted{color:#aab5ac;line-height:1.6}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:16px;margin-top:25px}
+.card{background:#111813;border:1px solid #29392d;border-radius:14px;padding:23px}
+.card h3{color:#39ff75;margin:12px 0}
+.card p{color:#aab5ac;font-size:14px;line-height:1.6}
+.auth-area{max-width:440px;margin:25px auto;background:#111813;border:1px solid #304334;border-radius:16px;padding:25px}
+.auth-area h2{text-align:center;color:#39ff75}
+input{width:100%;padding:14px;margin:9px 0;background:#080d09;border:1px solid #354438;border-radius:8px;color:white;font-size:15px}
+input:focus{outline:1px solid #39ff75}
+.auth-area button{width:100%;margin-top:12px}
+.switch{text-align:center;color:#aab5ac;margin-top:18px;font-size:14px}
+.switch a,.forgot{color:#39ff75;cursor:pointer}
+.forgot{display:block;text-align:right;margin-top:8px;font-size:13px}
+#message{text-align:center;margin-top:14px;color:#39ff75;font-size:14px;overflow-wrap:anywhere}
+.hidden{display:none!important}
+.dashboard{max-width:900px;margin:30px auto;padding:20px}
+.balance{background:#122719;border:1px solid #39ff75;border-radius:14px;padding:25px;margin:20px 0}
+.balance strong{font-size:35px;color:#39ff75;display:block;margin-top:10px}
+footer{text-align:center;padding:25px;color:#87948a;border-top:1px solid #243027;margin-top:35px}
 </style>
 </head>
 <body>
+
 <header>
-  <div class="logo">EARN<span>WITHAI</span></div>
-  <nav><a href="#features">Features</a><a href="#about">About</a></nav>
+ <div class="logo">EARN<span>WITHAI</span></div>
+ <button class="darkbtn" id="headerBtn" onclick="showAuth('login')">Login / Signup</button>
 </header>
 
-<main>
-<div class="hero">
-  <div class="tag">WELCOME TO EARNWITHAI</div>
+<div id="home">
+ <div class="hero">
+  <span class="tag">WELCOME TO EARNWITHAI</span>
   <h1>Learn Skills.<br><span>Complete Tasks.</span></h1>
-  <p>Explore AI writing and audio practice tasks, submit your work and track your progress through your personal dashboard.</p>
-  <a class="btn" href="#features">Explore Features</a>
+  <p>Explore AI writing and audio practice tasks. Create your account and track your learning progress.</p>
+  <button class="green" onclick="showAuth('signup')">Create Free Account</button>
+  <button class="darkbtn" onclick="showAuth('login')">Login</button>
+ </div>
+
+ <section>
+  <h2>Explore Our Features</h2>
+  <p class="muted">Learn, practice and track your progress.</p>
+  <div class="cards">
+   <div class="card"><div>✍️</div><h3>AI Writing Tasks</h3><p>Practice writing paragraphs and completing assignments.</p></div>
+   <div class="card"><div>🎧</div><h3>Audio Tasks</h3><p>Listen to audio and practice voice recording.</p></div>
+   <div class="card"><div>📊</div><h3>Dashboard</h3><p>Track your account and virtual credits.</p></div>
+   <div class="card"><div>👥</div><h3>Referral Program</h3><p>Referral features will be added in a future update.</p></div>
+  </div>
+ </section>
 </div>
 
-<section id="features">
-  <h2 class="section-title">What You Can Do</h2>
-  <p class="section-sub">A platform built around learning and completing tasks.</p>
+<div id="auth" class="hidden">
+ <div class="auth-area">
+  <div id="signupForm" class="hidden">
+   <h2>Create Account</h2>
+   <p class="muted" style="text-align:center">Join EARNWITHAI</p>
+   <input id="signupName" type="text" placeholder="Your Full Name">
+   <input id="signupEmail" type="email" placeholder="Email Address">
+   <input id="signupPassword" type="password" placeholder="Create Password">
+   <button class="green" onclick="signup()">Create Account</button>
+   <p class="switch">Already registered? <a onclick="showAuth('login')">Login</a></p>
+  </div>
+
+  <div id="loginForm">
+   <h2>Welcome Back</h2>
+   <p class="muted" style="text-align:center">Login to your account</p>
+   <input id="loginEmail" type="email" placeholder="Email Address">
+   <input id="loginPassword" type="password" placeholder="Password">
+   <span class="forgot" onclick="resetPassword()">Forgot Password?</span>
+   <button class="green" onclick="login()">Login</button>
+   <p class="switch">New user? <a onclick="showAuth('signup')">Create Account</a></p>
+  </div>
+  <p id="message"></p>
+  <p class="switch"><a onclick="goHome()">Back to Home</a></p>
+ </div>
+</div>
+
+<div id="dashboard" class="hidden">
+ <div class="dashboard">
+  <h2>Welcome to your Dashboard!</h2>
+  <p class="muted" id="userEmail"></p>
+  <div class="balance">
+   <p>Virtual Reward Credits</p>
+   <strong>$0.00</strong>
+   <p class="muted">These are virtual credits, not real money.</p>
+  </div>
   <div class="cards">
-    <div class="card">
-      <div class="emoji">✍️</div>
-      <h3>AI Writing Tasks</h3>
-      <p>Practice writing paragraphs and complete writing assignments.</p>
-    </div>
-    <div class="card">
-      <div class="emoji">🎧</div>
-      <h3>Audio Tasks</h3>
-      <p>Listen to audio instructions, record your voice and submit your work.</p>
-    </div>
-    <div class="card">
-      <div class="emoji">📊</div>
-      <h3>Personal Dashboard</h3>
-      <p>Track your tasks, submissions and virtual reward credits.</p>
-    </div>
-    <div class="card">
-      <div class="emoji">👥</div>
-      <h3>Referral Program</h3>
-      <p>Invite others and track eligible referrals under the platform rules.</p>
-    </div>
+   <div class="card"><h3>Writing Tasks</h3><p>Coming soon</p></div>
+   <div class="card"><h3>Audio Tasks</h3><p>Coming soon</p></div>
+   <div class="card"><h3>My Referrals</h3><p>Coming soon</p></div>
+   <div class="card"><h3>My Activity</h3><p>Your activity will appear here.</p></div>
   </div>
-</section>
+  <button class="green" style="margin-top:25px" onclick="logout()">Logout</button>
+ </div>
+</div>
 
-<section id="about">
-  <div class="notice">
-    <h2>Welcome to EARNWITHAI</h2>
-    <p>This is the first version of our website. Account registration, task submissions, referrals and virtual credits will be connected in the next development stages. Virtual credits are not real money and do not guarantee cash payments.</p>
-  </div>
-</section>
-</main>
+<footer>© 2026 EARNWITHAI. Virtual credits have no cash value.</footer>
 
-<footer>© 2026 EARNWITHAI. All rights reserved.</footer>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
+
+<script>
+const firebaseConfig = {
+ apiKey: "AIzaSyCJ6FTlT-YOr6gkzthYNdv34XNCIqnWQc4",
+ authDomain: "earnwithai-a7a3d.firebaseapp.com",
+ projectId: "earnwithai-a7a3d",
+ storageBucket: "earnwithai-a7a3d.firebasestorage.app",
+ messagingSenderId: "484839077113",
+ appId: "1:484839077113:web:64d020c6ca19e47c065e28",
+ measurementId: "G-3YNDEHWVPM"
+};
+
+firebase.initializeApp(firebaseConfig);
+const auth = firebase.auth();
+
+function msg(text){
+ document.getElementById("message").textContent=text;
+}
+
+function showAuth(type){
+ document.getElementById("home").classList.add("hidden");
+ document.getElementById("dashboard").classList.add("hidden");
+ document.getElementById("auth").classList.remove("hidden");
+ document.getElementById("signupForm").classList.toggle("hidden",type!=="signup");
+ document.getElementById("loginForm").classList.toggle("hidden",type==="signup");
+ msg("");
+}
+
+function goHome(){
+ document.getElementById("auth").classList.add("hidden");
+ document.getElementById("dashboard").classList.add("hidden");
+ document.getElementById("home").classList.remove("hidden");
+ msg("");
+}
+
+async function signup(){
+ const name=document.getElementById("signupName").value.trim();
+ const email=document.getElementById("signupEmail").value.trim();
+ const password=document.getElementById("signupPassword").value;
+ if(!name||!email||!password){msg("Please fill in all fields.");return}
+ if(password.length<6){msg("Password must be at least 6 characters.");return}
+ msg("Creating your account...");
+ try{
+  const result=await auth.createUserWithEmailAndPassword(email,password);
+  await result.user.updateProfile({displayName:name});
+  msg("Account created successfully!");
+ }catch(error){msg(error.message)}
+}
+
+async function login(){
+ const email=document.getElementById("loginEmail").value.trim();
+ const password=document.getElementById("loginPassword").value;
+ if(!email||!password){msg("Enter email and password.");return}
+ msg("Logging in...");
+ try{
+  await auth.signInWithEmailAndPassword(email,password);
+ }catch(error){msg(error.message)}
+}
+
+async function resetPassword(){
+ const email=document.getElementById("loginEmail").value.trim();
+ if(!email){msg("Enter your email address first.");return}
+ try{
+  await auth.sendPasswordResetEmail(email);
+  msg("Password reset email sent. Check your inbox.");
+ }catch(error){msg(error.message)}
+}
+
+async function logout(){
+ try{await auth.signOut()}catch(error){alert(error.message)}
+}
+
+auth.onAuthStateChanged(user=>{
+ if(user){
+  document.getElementById("home").classList.add("hidden");
+  document.getElementById("auth").classList.add("hidden");
+  document.getElementById("dashboard").classList.remove("hidden");
+  document.getElementById("userEmail").textContent="Signed in as "+user.email;
+  document.getElementById("headerBtn").textContent="Dashboard";
+ }else{
+  document.getElementById("dashboard").classList.add("hidden");
+  document.getElementById("home").classList.remove("hidden");
+  document.getElementById("auth").classList.add("hidden");
+  document.getElementById("headerBtn").textContent="Login / Signup";
+ }
+});
+</script>
 </body>
 </html>
