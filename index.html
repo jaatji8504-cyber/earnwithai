@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>EARNWITHAI - Learn & Earn</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:Arial,sans-serif;background:#080b09;color:#fff}
+header{padding:20px 7%;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #202a22}
+.logo{font-size:23px;font-weight:800;color:#39ff75}
+.logo span{color:white}
+nav a{color:#ddd;text-decoration:none;margin-left:20px;font-size:14px}
+.hero{text-align:center;padding:90px 20px 75px;background:radial-gradient(ellipse at top,#153b22 0%,#080b09 65%)}
+.tag{display:inline-block;border:1px solid #39ff75;color:#39ff75;padding:8px 15px;border-radius:30px;font-size:12px;margin-bottom:25px}
+h1{font-size:clamp(38px,7vw,65px);line-height:1.12;margin-bottom:20px}
+h1 span{color:#39ff75}
+.hero p{max-width:600px;margin:0 auto 30px;color:#b8c2ba;line-height:1.7}
+.btn{display:inline-block;background:#39ff75;color:#061009;padding:14px 25px;border-radius:9px;text-decoration:none;font-weight:bold}
+section{padding:65px 7%}
+.section-title{text-align:center;font-size:30px;margin-bottom:12px}
+.section-sub{text-align:center;color:#9da9a0;margin-bottom:35px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px}
+.card{background:#111813;border:1px solid #26352a;border-radius:15px;padding:25px}
+.card .emoji{font-size:30px;margin-bottom:16px}
+.card h3{color:#39ff75;margin-bottom:10px}
+.card p{color:#aeb8b0;line-height:1.6;font-size:14px}
+.notice{max-width:750px;margin:auto;text-align:center;background:#111813;border:1px solid #26352a;padding:28px;border-radius:15px}
+.notice p{color:#aeb8b0;line-height:1.7;margin-top:12px}
+footer{text-align:center;padding:25px;color:#8b978e;border-top:1px solid #202a22;font-size:13px}
+@media(max-width:600px){header{padding:17px 5%}nav a{margin-left:10px;font-size:12px}.hero{padding:70px 18px 60px}section{padding:50px 5%}}
+</style>
+</head>
+<body>
+<header>
+  <div class="logo">EARN<span>WITHAI</span></div>
+  <nav><a href="#features">Features</a><a href="#about">About</a></nav>
+</header>
+
+<main>
+<div class="hero">
+  <div class="tag">WELCOME TO EARNWITHAI</div>
+  <h1>Learn Skills.<br><span>Complete Tasks.</span></h1>
+  <p>Explore AI writing and audio practice tasks, submit your work and track your progress through your personal dashboard.</p>
+  <a class="btn" href="#features">Explore Features</a>
+</div>
+
+<section id="features">
+  <h2 class="section-title">What You Can Do</h2>
+  <p class="section-sub">A platform built around learning and completing tasks.</p>
+  <div class="cards">
+    <div class="card">
+      <div class="emoji">✍️</div>
+      <h3>AI Writing Tasks</h3>
+      <p>Practice writing paragraphs and complete writing assignments.</p>
+    </div>
+    <div class="card">
+      <div class="emoji">🎧</div>
+      <h3>Audio Tasks</h3>
+      <p>Listen to audio instructions, record your voice and submit your work.</p>
+    </div>
+    <div class="card">
+      <div class="emoji">📊</div>
+      <h3>Personal Dashboard</h3>
+      <p>Track your tasks, submissions and virtual reward credits.</p>
+    </div>
+    <div class="card">
+      <div class="emoji">👥</div>
+      <h3>Referral Program</h3>
+      <p>Invite others and track eligible referrals under the platform rules.</p>
+    </div>
+  </div>
+</section>
+
+<section id="about">
+  <div class="notice">
+    <h2>Welcome to EARNWITHAI</h2>
+    <p>This is the first version of our website. Account registration, task submissions, referrals and virtual credits will be connected in the next development stages. Virtual credits are not real money and do not guarantee cash payments.</p>
+  </div>
+</section>
+</main>
+
+<footer>© 2026 EARNWITHAI. All rights reserved.</footer>
+</body>
+</html>
