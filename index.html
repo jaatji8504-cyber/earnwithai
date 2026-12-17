@@ -27,7 +27,7 @@
         <button class="btn secondary" onclick="showAuth('login')">Log in</button>
       </div>
     </div>
-    <div class="notice"><b>No registration fees. No hidden charges.</b><br>No payment is required to create an account. Rewards, if any, depend on eligible work, published task terms and approval.</div><div class="notice"><b>No registration fees. No hidden charges.</b><br>No payment is required to create an account. Rewards, if any, depend on eligible work, published task terms and approval.</div>
+    <div class="notice"><b>No registration fees. No hidden charges.</b><br>No payment is required to create an account. Rewards, if any, depend on eligible work, published task terms and approval.</div>
     <div class="grid">
       <div class="card"><h3>AI Image Evaluation</h3><p class="muted">Review and evaluate AI-generated images.</p></div>
       <div class="card"><h3>AI Prompt Writing</h3><p class="muted">Create clear prompts for AI systems.</p></div>
@@ -64,7 +64,6 @@
       <p class="small"><a href="#" onclick="hideAuth();return false">Back to home</a></p>
     </div>
   </section>
-
   <section id="app" class="hidden">
     <div class="nav">
       <button class="btn secondary" onclick="section('dashboard')">Dashboard</button>
@@ -129,7 +128,7 @@ import { initializeAppCheck, ReCaptchaEnterpriseProvider } from "https://www.gst
 
 /* IMPORTANT: Confirm this apiKey against Firebase Console > Project settings > Your apps > Web app config. */
 const firebaseConfig = {
-  apiKey: "AIzaSyCJ6FTl-TYOr6gkzthYNdv34XNCIqnWQc4",
+  apiKey: "AIzaSyCJ6FTlT-YOr6gkzthYNdv34XNCIqnWQc4",
   authDomain: "earnwithai-a7a3d.firebaseapp.com",
   projectId: "earnwithai-a7a3d",
   storageBucket: "earnwithai-a7a3d.firebasestorage.app",
@@ -169,8 +168,8 @@ window.showAuth = mode => {
   show("registerFields",reg);
   $("authSubmit").textContent=reg?"Create account":"Log in";
   $("password").autocomplete=reg?"new-password":"current-password";
-  $("switchText").innerHTML=reg?'Already registered? <a href="#" id="switchAuthLink">Log in</a>':'New here? <a href="#" id="switchAuthLink">Create an account</a>';
-  $("switchAuthLink").addEventListener("click",ev=>{ev.preventDefault();window.showAuth(reg?"login":"register")});
+  $("switchText").innerHTML=reg?'Already registered? <a href="#" id="switchAuth">Log in</a>':'New here? <a href="#" id="switchAuth">Create an account</a>';
+  $("switchAuth").addEventListener("click",e=>{e.preventDefault();window.showAuth(reg?"login":"register")});
   message("authError","");
 };
 window.hideAuth=()=>{show("auth",false);show("landing",true)};
@@ -213,7 +212,7 @@ $("authForm").addEventListener("submit",async e=>{
   finally{btn.disabled=false;btn.textContent=reg?"Create account":"Log in"}
 });
 
-onAuthStateChanged(auth,async user=>{
+if(auth) onAuthStateChanged(auth,async user=>{
   currentUser=user;
   if(!user){show("app",false);show("auth",false);show("landing",true);return}
   show("landing",false);show("auth",false);show("app",true);
@@ -251,5 +250,4 @@ async function loadAdmin(){
 }
 </script>
 </body>
- </html>
- 
+</html>
