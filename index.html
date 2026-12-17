@@ -16,7 +16,6 @@ HTML
   --text:#f2fff5;
   --muted:#9aaca0;
   --border:#23352a;
-  --danger:#ff6262;
 }
 *{box-sizing:border-box}
 body{
@@ -77,6 +76,7 @@ p{color:var(--muted);line-height:1.6}
   margin:13px 0;
 }
 .card p{margin-bottom:4px}
+.card li{color:var(--muted);line-height:1.8}
 .grid{
   display:grid;
   grid-template-columns:repeat(2,minmax(0,1fr));
@@ -210,6 +210,7 @@ button{
   padding:20px 10px;
 }
 .hidden{display:none!important}
+hr{border:0;border-top:1px solid var(--border);margin:25px 0}
 @media(max-width:420px){
   h1{font-size:25px}
   .grid{gap:8px}
@@ -230,8 +231,9 @@ button{
 
 <main class="container">
 
-<!-- HOME -->
+<!-- HOME PAGE -->
 <section class="page active" id="homePage">
+
   <div class="hero">
     <h1>Welcome to <span class="green">EARNWITHAI</span></h1>
     <p>Explore AI-related tasks, build digital skills and manage your account from one platform.</p>
@@ -279,10 +281,12 @@ button{
   <div class="notice">
     Important: Task availability, rewards and withdrawal services will be announced only when officially launched. No earnings are guaranteed.
   </div>
+
 </section>
 
-<!-- AUTH -->
+<!-- AUTH PAGE -->
 <section class="page" id="authPage">
+
   <h2>Account Access</h2>
 
   <div class="tabs">
@@ -290,10 +294,10 @@ button{
     <button class="secondary" id="signupTab" onclick="switchAuth('signup')">Create Account</button>
   </div>
 
-  <!-- LOGIN FORM -->
   <form id="loginForm">
     <div class="card">
       <h3>Welcome Back</h3>
+
       <label>Email Address</label>
       <input type="email" id="loginEmail" autocomplete="email" required>
 
@@ -305,7 +309,6 @@ button{
     </div>
   </form>
 
-  <!-- SIGNUP FORM -->
   <form id="signupForm" class="hidden">
     <div class="card">
       <h3>Create Your Account</h3>
@@ -355,8 +358,9 @@ button{
   <div id="authMessage"></div>
 </section>
 
-<!-- DASHBOARD -->
+<!-- DASHBOARD PAGE -->
 <section class="page" id="dashboardPage">
+
   <h2>My Dashboard</h2>
 
   <div class="hero">
@@ -398,10 +402,12 @@ button{
   <div id="profileMessage"></div>
 
   <button class="secondary" onclick="logout()">Logout</button>
+
 </section>
 
-<!-- TASKS -->
+<!-- AI TASKS PAGE -->
 <section class="page" id="tasksPage">
+
   <h2>AI Tasks</h2>
   <p>Explore the task categories available on the platform.</p>
 
@@ -440,37 +446,138 @@ button{
     <p>Knowledge and learning quizzes.</p>
     <span class="green">Coming Soon</span>
   </div>
+
 </section>
 
-<!-- WITHDRAWAL -->
+<!-- WITHDRAWAL PAGE -->
 <section class="page" id="withdrawalPage">
+
   <h2>Withdrawal</h2>
+
   <div class="card">
     <h3>Withdrawal Services</h3>
     <p>Withdrawal functionality is currently under development.</p>
     <h2 class="green">Coming Soon</h2>
     <p>Payment methods, eligibility requirements and withdrawal limits will be announced before this service launches.</p>
   </div>
+
 </section>
 
-<!-- ABOUT -->
+<!-- ABOUT US PAGE -->
 <section class="page" id="aboutPage">
+
   <h2>About Us</h2>
+
   <div class="card">
-    <h3 class="green">EARNWITHAI</h3>
-    <p>EARNWITHAI is a digital platform concept focused on AI-related tasks, skill development and online task opportunities.</p>
-    <p>Our goal is to make AI task activities accessible through a simple and user-friendly platform.</p>
+    <h3 class="green">Welcome to EarnWithAI</h3>
+
+    <p>Welcome to <strong>EarnWithAI</strong>, a platform made for people in India who want to learn how to earn online using Artificial Intelligence.</p>
+
+    <p>Our Mission is that peoples and students make their income through our platform without paying charges and work on ai skills then they get income.</p>
+
+    <p>After Some Time This Platform Odfers A Permanent Job Work From Home On AI Skills</p>
+
+    <p>Today, AI is changing the way we work. From creating videos and images to writing content and completing online tasks, AI tools are opening new income opportunities for everyone. But most beginners do not know where to start. EarnWithAI was created to solve this problem.</p>
+
+    <p>Our mission is to teach practical AI skills in simple and easy language, so that students, homemakers, job seekers, and beginners can learn step-by-step and start building an income based on their skills.</p>
   </div>
 
   <div class="card">
-    <h3>Our Mission</h3>
-    <p>To provide a structured platform for exploring AI-based digital activities and learning opportunities.</p>
+    <h3 class="green">What We Do</h3>
+
+    <p>At EarnWithAI, we share guides, tutorials, and useful information about:</p>
+
+    <ul>
+      <li>Best AI tools for earning</li>
+      <li>AI video and image creation</li>
+      <li>AI writing and content creation</li>
+      <li>Skill-based online tasks</li>
+      <li>Work-from-home earning ideas</li>
+    </ul>
+
+    <p>We do not charge any fees for learning on our website. We believe your income should come from your skills and hard work, not from any investment.</p>
+
+    <p>We are also building a community for learners, and in the future, we plan to share skill-based work-from-home opportunities for members who learn and improve their skills. Earning will always depend on your skill, experience, and the type of work you do.</p>
+
+    <p>Our goal is to build a transparent, helpful, and trustworthy platform where anyone can learn AI, practice daily, and grow with confidence.</p>
+
+    <h3 class="green">Learn Skills. Work Smart. Earn With AI.</h3>
+
+    <p>Thank you for visiting EarnWithAI.</p>
   </div>
 
+  <hr>
+
+  <h2>Contact Us</h2>
+
   <div class="card">
-    <h3>Important Information</h3>
-    <p>Some features are still under development. Creating an account does not guarantee tasks, income or payments.</p>
+
+    <p>We would love to hear from you.</p>
+
+    <p>If you have any questions, suggestions, or feedback about EarnWithAI, or if you need help with any tutorial or AI tool we have shared, feel free to contact us.</p>
+
+    <p><strong>Email:</strong> <span class="green">earnwithaisupport@gmail.com</span></p>
+
+    <p>We try to reply to all messages within 24 to 48 hours.</p>
+
+    <p>Please note: EarnWithAI never asks for money, OTP, password, or bank details through email or messages. If anyone asks for money in our name, please do not pay and inform us immediately.</p>
+
+    <p>Thank you for being a part of our community.</p>
+
+    <p><strong>Team EarnWithAI</strong></p>
+
   </div>
+
+  <hr>
+
+  <h2>Privacy Policy</h2>
+
+  <div class="card">
+
+    <p>Welcome to EarnWithAI. Your privacy is important to us.</p>
+
+    <p>This Privacy Policy explains what information we collect and how we use it when you visit our website.</p>
+
+    <h3>1. Information We Collect</h3>
+
+    <p>We may collect basic information such as your name and email address when you contact us. We also collect non-personal information like your browser type, device, and pages visited through cookies and analytics tools.</p>
+
+    <h3>2. How We Use Your Information</h3>
+
+    <p>We use this information to improve our website, understand what content users like, reply to your messages, and show relevant advertisements.</p>
+
+    <h3>3. Cookies</h3>
+
+    <p>Our website uses cookies to improve your experience. Third-party services like Google AdSense may also use cookies to show ads based on your interests. You can disable cookies from your browser settings at any time.</p>
+
+    <h3>4. Third-Party Links</h3>
+
+    <p>Our website may contain links to other websites and AI tools. We are not responsible for the privacy practices of those external websites.</p>
+
+    <h3>5. Data Protection</h3>
+
+    <p>We do not sell your personal information to anyone. We take reasonable steps to protect your data.</p>
+
+    <h3>6. Children's Privacy</h3>
+
+    <p>Our content is made for general audiences. We do not knowingly collect personal information from children under 13.</p>
+
+    <h3>7. Changes to This Policy</h3>
+
+    <p>We may update this Privacy Policy from time to time. Any changes will be posted on this page.</p>
+
+    <h3>8. Government Authorization</h3>
+
+    <p>EarnWithAI does not claim government authorization or certification unless officially obtained and verifiable.</p>
+
+    <h3>9. Contact Us</h3>
+
+    <p>If you have any questions about this Privacy Policy, you can contact us at:</p>
+
+    <p class="green"><strong>earnwithaisupport@gmail.com</strong></p>
+
+  </div>
+
 </section>
 
 <div class="footer">
@@ -482,26 +589,32 @@ button{
 
 <!-- BOTTOM NAVIGATION -->
 <nav class="bottom-nav" id="bottomNav">
+
   <button id="navDashboard" onclick="showPage('dashboard')" class="active">
     <span>⌂</span>Dashboard
   </button>
+
   <button id="navTasks" onclick="showPage('tasks')">
     <span>▣</span>AI Tasks
   </button>
+
   <button id="navWithdrawal" onclick="showPage('withdrawal')">
     <span>＄</span>Withdrawal
   </button>
+
   <button id="navAbout" onclick="showPage('about')">
     <span>ⓘ</span>About Us
   </button>
+
 </nav>
 
-<!-- FIREBASE -->
+<!-- FIREBASE SDK -->
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
 
 <script>
+
 const firebaseConfig = {
   apiKey: "AIzaSyCJ6FTlT-YOr6gkzthYNdv34XNCIqnWQc4",
   authDomain: "earnwithai-a7a3d.firebaseapp.com",
@@ -522,6 +635,7 @@ const $ = id => document.getElementById(id);
 let currentUser = null;
 
 function showPage(page) {
+
   const ids = ["home","dashboard","tasks","withdrawal","about","auth"];
 
   ids.forEach(id => {
@@ -529,13 +643,17 @@ function showPage(page) {
   });
 
   const navPages = ["dashboard","tasks","withdrawal","about"];
+
   $("bottomNav").style.display =
     currentUser && navPages.includes(page) ? "grid" : "none";
 
   ["Dashboard","Tasks","Withdrawal","About"].forEach(name => {
     const key = name.toLowerCase();
     const button = $("nav" + name);
-    if(button) button.classList.toggle("active", key === page);
+
+    if(button) {
+      button.classList.toggle("active", key === page);
+    }
   });
 
   $("headerAuthBtn").style.display = currentUser ? "none" : "block";
@@ -544,6 +662,7 @@ function showPage(page) {
 }
 
 function switchAuth(type) {
+
   const login = type === "login";
 
   $("loginForm").classList.toggle("hidden", !login);
@@ -552,25 +671,30 @@ function switchAuth(type) {
   $("loginTab").className = login ? "selected" : "secondary";
   $("signupTab").className = login ? "secondary" : "selected";
 
-  $("authMessage").innerHTML = "";
+  $("authMessage").textContent = "";
 }
 
-function showMessage(id, message, isError=false) {
+function showMessage(id,message,isError=false) {
+
   const el = $(id);
+
   el.textContent = message;
   el.className = isError ? "status error" : "status";
 }
 
 function clearMessage(id) {
+
   $(id).textContent = "";
   $(id).className = "";
 }
 
 // SIGNUP
-$("signupForm").addEventListener("submit", async function(e) {
+$("signupForm").addEventListener("submit",async function(e) {
+
   e.preventDefault();
 
   const button = $("signupBtn");
+
   button.disabled = true;
   button.textContent = "Creating Account...";
 
@@ -587,6 +711,7 @@ $("signupForm").addEventListener("submit", async function(e) {
   };
 
   try {
+
     const result = await auth.createUserWithEmailAndPassword(
       profile.email,
       $("signupPassword").value
@@ -595,71 +720,103 @@ $("signupForm").addEventListener("submit", async function(e) {
     await db.collection("users").doc(result.user.uid).set(profile);
 
     showMessage("authMessage","Account created successfully!");
+
     $("signupForm").reset();
 
   } catch(error) {
+
     showMessage("authMessage",error.message,true);
+
   } finally {
+
     button.disabled = false;
     button.textContent = "Create Account";
+
   }
+
 });
 
 // LOGIN
-$("loginForm").addEventListener("submit", async function(e) {
+$("loginForm").addEventListener("submit",async function(e) {
+
   e.preventDefault();
 
   const button = $("loginBtn");
+
   button.disabled = true;
   button.textContent = "Logging In...";
 
   try {
+
     await auth.signInWithEmailAndPassword(
       $("loginEmail").value.trim(),
       $("loginPassword").value
     );
+
     showMessage("authMessage","Login successful!");
+
   } catch(error) {
+
     showMessage("authMessage",error.message,true);
+
   } finally {
+
     button.disabled = false;
     button.textContent = "Login";
+
   }
+
 });
 
 // FORGOT PASSWORD
 async function resetPassword() {
+
   const email = $("loginEmail").value.trim();
 
   if(!email) {
+
     showMessage("authMessage","Please enter your email address first.",true);
     return;
+
   }
 
   try {
+
     await auth.sendPasswordResetEmail(email);
+
     showMessage("authMessage","Password reset email sent. Please check your inbox.");
+
   } catch(error) {
+
     showMessage("authMessage",error.message,true);
+
   }
+
 }
 
 // LOAD PROFILE
 async function loadProfile(user) {
+
   clearMessage("profileMessage");
 
   try {
+
     const doc = await db.collection("users").doc(user.uid).get();
 
     if(!doc.exists) {
+
       showMessage("profileMessage","Profile document was not found. Please contact support.",true);
+
       $("welcomeName").textContent = user.email || "User";
+
       return;
+
     }
 
     const data = doc.data();
 
     $("welcomeName").textContent = data.fullName || "User";
+
     $("profileName").textContent = data.fullName || "—";
     $("profileFather").textContent = data.fatherName || "—";
     $("profileMother").textContent = data.motherName || "—";
@@ -670,35 +827,55 @@ async function loadProfile(user) {
     $("profileEmail").textContent = data.email || user.email || "—";
 
   } catch(error) {
+
     showMessage("profileMessage","Profile loading error: " + error.message,true);
+
   }
+
 }
 
 // AUTH STATE
 auth.onAuthStateChanged(async function(user) {
+
   currentUser = user;
 
   if(user) {
+
     $("headerAuthBtn").style.display = "none";
     $("bottomNav").style.display = "grid";
+
     await loadProfile(user);
+
     showPage("dashboard");
+
   } else {
+
     $("bottomNav").style.display = "none";
     $("headerAuthBtn").style.display = "block";
+
     showPage("home");
+
   }
+
 });
 
 // LOGOUT
 async function logout() {
+
   try {
+
     await auth.signOut();
+
     showPage("home");
+
   } catch(error) {
+
     alert("Logout error: " + error.message);
+
   }
+
 }
+
 </script>
 
 </body>
