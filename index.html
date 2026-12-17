@@ -7,876 +7,817 @@ HTML
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#080d0a">
 <title>EARNWITHAI — Secure AI Task Platform</title>
-
+<meta name="description" content="Learn AI skills, explore digital tasks and discover work-from-home opportunities with EARNWITHAI.">
 <style>
-:root {
-  --bg:#080d0a;
-  --panel:#101a13;
-  --green:#39ff78;
-  --text:#f2fff5;
-  --muted:#9aaca0;
-  --border:#23352a;
+:root{
+ --bg:#080d0a;--panel:#101a13;--panel2:#14251a;
+ --green:#39ff78;--text:#f2fff5;--muted:#9aaca0;
+ --border:#23352a;--red:#ff7777;
 }
 *{box-sizing:border-box}
+html{scroll-behavior:smooth}
 body{
-  margin:0;
-  padding:0 0 95px;
-  background:var(--bg);
-  color:var(--text);
-  font-family:Arial,sans-serif;
+ margin:0;padding:0 0 90px;background:var(--bg);
+ color:var(--text);font-family:Arial,sans-serif;
 }
+button,input,textarea,select{font:inherit}
 header{
-  padding:18px 16px;
-  border-bottom:1px solid var(--border);
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  background:#080d0a;
-  position:sticky;
-  top:0;
-  z-index:5;
+ position:sticky;top:0;z-index:20;
+ display:flex;align-items:center;justify-content:space-between;
+ padding:15px 17px;background:#080d0a;
+ border-bottom:1px solid var(--border);
 }
-.logo{
-  font-size:21px;
-  font-weight:900;
-  color:var(--green);
-  letter-spacing:1px;
-}
-.tagline{
-  font-size:10px;
-  color:var(--muted);
-  margin-top:4px;
-  letter-spacing:1px;
-}
-.container{
-  width:100%;
-  max-width:760px;
-  margin:auto;
-  padding:18px 15px;
-}
+.logo{font-size:21px;font-weight:900;color:var(--green);letter-spacing:1px}
+.tagline{font-size:10px;color:var(--muted);margin-top:4px;letter-spacing:1px}
+.container{max-width:850px;margin:auto;padding:18px 15px}
 .page{display:none}
 .page.active{display:block}
-.hero{
-  padding:28px 20px;
-  border:1px solid var(--border);
-  border-radius:18px;
-  background:linear-gradient(145deg,#14251a,#0c120e);
-  margin-bottom:18px;
-}
-h1{font-size:29px;line-height:1.2;margin:0 0 12px}
+h1{font-size:30px;line-height:1.2;margin:0 0 12px}
 h2{font-size:22px;margin:8px 0 16px}
-h3{font-size:17px;margin:8px 0}
-p{color:var(--muted);line-height:1.6}
-.green{color:var(--green)}
+h3{font-size:17px;margin:8px 0 12px}
+p{color:var(--muted);line-height:1.65}
+a{color:var(--green);overflow-wrap:anywhere}
 .card{
-  background:var(--panel);
-  border:1px solid var(--border);
-  border-radius:15px;
-  padding:17px;
-  margin:13px 0;
+ background:var(--panel);border:1px solid var(--border);
+ border-radius:15px;padding:17px;margin:13px 0;
 }
-.card p{margin-bottom:4px}
-.card li{color:var(--muted);line-height:1.8}
-.grid{
-  display:grid;
-  grid-template-columns:repeat(2,minmax(0,1fr));
-  gap:12px;
+.hero{
+ padding:27px 20px;border:1px solid var(--border);
+ border-radius:18px;background:linear-gradient(145deg,#14251a,#0c120e);
+ margin-bottom:18px;
 }
+.green{color:var(--green)}
+.muted{color:var(--muted)}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
 .stat{
-  background:#101a13;
-  border:1px solid var(--border);
-  border-radius:13px;
-  padding:16px 12px;
+ background:var(--panel);border:1px solid var(--border);
+ border-radius:13px;padding:15px 12px;min-width:0;
 }
-.stat strong{
-  display:block;
-  font-size:21px;
-  color:var(--green);
-  margin-top:7px;
+.stat strong{display:block;font-size:22px;color:var(--green);margin-top:8px;overflow-wrap:anywhere}
+label{display:block;font-size:13px;color:#dcebe0;margin:13px 0 6px}
+input,textarea,select{
+ width:100%;padding:13px;border-radius:9px;
+ border:1px solid var(--border);background:#080d0a;
+ color:white;outline:none;font-size:15px;
 }
-label{
-  display:block;
-  font-size:13px;
-  color:#dcebe0;
-  margin:13px 0 6px;
-}
-input,textarea{
-  width:100%;
-  padding:13px;
-  border-radius:9px;
-  border:1px solid var(--border);
-  background:#080d0a;
-  color:white;
-  outline:none;
-  font-size:15px;
-}
-input:focus,textarea:focus{border-color:var(--green)}
-textarea{min-height:75px;resize:vertical}
+input:focus,textarea:focus,select:focus{border-color:var(--green)}
+textarea{min-height:85px;resize:vertical}
 button{
-  border:0;
-  border-radius:9px;
-  padding:13px 16px;
-  font-size:14px;
-  font-weight:bold;
-  cursor:pointer;
+ border:0;border-radius:9px;padding:12px 15px;
+ font-size:14px;font-weight:bold;cursor:pointer;
 }
-.primary{
-  width:100%;
-  background:var(--green);
-  color:#061009;
-  margin-top:15px;
-}
-.secondary{
-  background:#17251b;
-  border:1px solid var(--border);
-  color:var(--green);
-}
-.small-btn{
-  background:transparent;
-  color:var(--green);
-  padding:8px 0;
-}
-.notice{
-  border:1px solid #46522a;
-  background:#191d10;
-  border-radius:10px;
-  padding:12px;
-  color:#e4e9c5;
-  font-size:12px;
-  line-height:1.6;
-  margin-top:15px;
-}
-.helper{font-size:11px;margin-top:5px}
-.checkbox-row{
-  display:flex;
-  align-items:flex-start;
-  gap:9px;
-  margin-top:15px;
-  color:var(--muted);
-  font-size:12px;
-  line-height:1.5;
-}
-.checkbox-row input{width:auto;margin-top:3px}
+button:disabled{opacity:.55;cursor:not-allowed}
+.primary{width:100%;background:var(--green);color:#061009;margin-top:15px}
+.secondary{background:#17251b;border:1px solid var(--border);color:var(--green)}
+.small-btn{background:transparent;color:var(--green);padding:9px 0}
 .tabs{display:flex;gap:8px;margin-bottom:15px}
 .tabs button{flex:1}
-.tabs button.selected{
-  background:var(--green);
-  color:#061009;
+.tabs .selected{background:var(--green);color:#061009}
+.notice{
+ border:1px solid #46522a;background:#191d10;
+ border-radius:10px;padding:12px;color:#e4e9c5;
+ font-size:12px;line-height:1.6;margin-top:15px;
 }
+.helper{font-size:11px;color:var(--muted);margin-top:5px}
+.checkbox-row{display:flex;align-items:flex-start;gap:9px;margin-top:15px;color:var(--muted);font-size:12px;line-height:1.5}
+.checkbox-row input{width:auto;margin-top:3px}
 .status{
-  padding:12px;
-  border-radius:9px;
-  background:#102217;
-  border:1px solid #234b30;
-  color:var(--green);
-  font-size:13px;
-  margin-top:12px;
-  overflow-wrap:anywhere;
+ padding:12px;border-radius:9px;background:#102217;
+ border:1px solid #234b30;color:var(--green);
+ font-size:13px;margin-top:12px;overflow-wrap:anywhere;
 }
-.error{
-  background:#2a1111;
-  border:1px solid #663333;
-  color:#ffaaaa;
-}
+.error{background:#2a1111;border-color:#663333;color:#ffaaaa}
 .task-icon{font-size:25px}
+.pill{
+ display:inline-block;padding:5px 9px;border-radius:20px;
+ background:#17251b;color:var(--green);font-size:11px;
+ border:1px solid var(--border);
+}
+.row{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.list{padding-left:20px;color:var(--muted);line-height:1.9}
 .bottom-nav{
-  position:fixed;
-  bottom:0;
-  left:0;
-  width:100%;
-  display:none;
-  grid-template-columns:repeat(4,1fr);
-  background:#0d1510;
-  border-top:1px solid var(--border);
-  padding:9px 4px calc(9px + env(safe-area-inset-bottom));
-  z-index:10;
+ position:fixed;bottom:0;left:0;width:100%;
+ display:none;grid-template-columns:repeat(5,1fr);
+ background:#0d1510;border-top:1px solid var(--border);
+ padding:8px 3px calc(8px + env(safe-area-inset-bottom));
+ z-index:30;
 }
-.bottom-nav button{
-  background:transparent;
-  color:#9aaca0;
-  padding:8px 2px;
-  font-size:11px;
-}
+.bottom-nav button{background:transparent;color:#9aaca0;padding:7px 1px;font-size:10px}
 .bottom-nav button.active{color:var(--green)}
-.bottom-nav span{
-  display:block;
-  font-size:19px;
-  margin-bottom:4px;
-}
-.footer{
-  text-align:center;
-  font-size:11px;
-  color:#75877a;
-  padding:20px 10px;
-}
+.bottom-nav span{display:block;font-size:19px;margin-bottom:4px}
+.footer{text-align:center;font-size:11px;color:#75877a;padding:25px 10px}
 .hidden{display:none!important}
 hr{border:0;border-top:1px solid var(--border);margin:25px 0}
+details{background:var(--panel);border:1px solid var(--border);border-radius:12px;padding:14px;margin:10px 0}
+summary{cursor:pointer;font-weight:bold;color:var(--green)}
+details p{margin-bottom:0}
+@media(min-width:700px){
+ .container{padding:25px 22px}
+ .grid{gap:14px}
+}
 @media(max-width:420px){
-  h1{font-size:25px}
-  .grid{gap:8px}
-  .stat{padding:13px 9px}
+ h1{font-size:25px}
+ .grid{gap:8px}
+ .stat{padding:12px 9px}
+ .stat strong{font-size:19px}
 }
 </style>
 </head>
-
 <body>
 
 <header>
-  <div>
-    <div class="logo">EARNWITHAI</div>
-    <div class="tagline">SECURE AI TASK PLATFORM</div>
-  </div>
-  <button class="secondary" id="headerAuthBtn" onclick="showPage('auth')">Login</button>
+ <div>
+  <div class="logo">EARNWITHAI</div>
+  <div class="tagline">SECURE AI TASK PLATFORM</div>
+ </div>
+ <button class="secondary" id="headerAuthBtn" onclick="showPage('auth')">Login</button>
 </header>
 
 <main class="container">
 
-<!-- HOME PAGE -->
+<!-- HOME -->
 <section class="page active" id="homePage">
+ <div class="hero">
+  <span class="pill">AI SKILLS & DIGITAL OPPORTUNITIES</span>
+  <h1 style="margin-top:15px">Learn. Work. <span class="green">Earn With AI.</span></h1>
+  <p>Explore AI-related skills, discover digital work opportunities and manage your account from one platform.</p>
+  <button class="primary" onclick="openSignup()">Get Started</button>
+ </div>
 
-  <div class="hero">
-    <h1>Welcome to <span class="green">EARNWITHAI</span></h1>
-    <p>Explore AI-related tasks, build digital skills and manage your account from one platform.</p>
-    <button class="primary" onclick="showPage('auth')">Get Started</button>
-  </div>
+ <h2>Explore AI Task Categories</h2>
+ <div class="grid">
+  <div class="card"><div class="task-icon">🖼️</div><h3>AI Image Evaluation</h3><p>Learn how AI-generated images can be reviewed.</p></div>
+  <div class="card"><div class="task-icon">✍️</div><h3>AI Prompt Writing</h3><p>Practice creating clear and useful AI prompts.</p></div>
+  <div class="card"><div class="task-icon">✅</div><h3>AI Answer Checking</h3><p>Understand how to review AI-generated answers.</p></div>
+  <div class="card"><div class="task-icon">🎧</div><h3>Audio Evaluation</h3><p>Explore audio listening and evaluation skills.</p></div>
+  <div class="card"><div class="task-icon">🔎</div><h3>Text Recognition</h3><p>Learn text identification and OCR activities.</p></div>
+  <div class="card"><div class="task-icon">🧠</div><h3>Knowledge Quizzes</h3><p>Practice your knowledge through quizzes.</p></div>
+ </div>
 
-  <h2>Explore AI Task Categories</h2>
-
-  <div class="card">
-    <div class="task-icon">🖼️</div>
-    <h3>AI Image Evaluation</h3>
-    <p>Review and evaluate AI-generated images.</p>
-  </div>
-
-  <div class="card">
-    <div class="task-icon">✍️</div>
-    <h3>AI Prompt Writing</h3>
-    <p>Practice creating clear and useful AI prompts.</p>
-  </div>
-
-  <div class="card">
-    <div class="task-icon">✅</div>
-    <h3>AI Answer Checking</h3>
-    <p>Review AI-generated answers for quality and accuracy.</p>
-  </div>
-
-  <div class="card">
-    <div class="task-icon">🎧</div>
-    <h3>Audio Listening</h3>
-    <p>Explore audio-related evaluation activities.</p>
-  </div>
-
-  <div class="card">
-    <div class="task-icon">🔎</div>
-    <h3>Text Recognition</h3>
-    <p>Practice reading and identifying text from images.</p>
-  </div>
-
-  <div class="card">
-    <div class="task-icon">🧠</div>
-    <h3>Knowledge Quizzes</h3>
-    <p>Test your knowledge with learning activities.</p>
-  </div>
-
-  <div class="notice">
-    Important: Task availability, rewards and withdrawal services will be announced only when officially launched. No earnings are guaranteed.
-  </div>
-
+ <h2>What You Can Explore</h2>
+ <div class="card">
+  <h3>AI Learning</h3>
+  <p>Explore AI tools, content creation, image generation and practical digital skills.</p>
+ </div>
+ <div class="card">
+  <h3>Work From Home</h3>
+  <p>Find information about skill-based remote work opportunities as they become available.</p>
+ </div>
+ <div class="card">
+  <h3>One Account. Multiple Features.</h3>
+  <p>Access your profile, tasks, referral information and wallet section from your dashboard.</p>
+ </div>
+ <div class="notice">Important: Earning opportunities, rewards and withdrawals are not guaranteed. Features will become operational only after their official launch and verification.</div>
 </section>
 
-<!-- AUTH PAGE -->
+<!-- AUTH -->
 <section class="page" id="authPage">
+ <h2>Account Access</h2>
+ <div class="tabs">
+  <button class="selected" id="loginTab" onclick="switchAuth('login')">Login</button>
+  <button class="secondary" id="signupTab" onclick="switchAuth('signup')">Create Account</button>
+ </div>
 
-  <h2>Account Access</h2>
-
-  <div class="tabs">
-    <button class="selected" id="loginTab" onclick="switchAuth('login')">Login</button>
-    <button class="secondary" id="signupTab" onclick="switchAuth('signup')">Create Account</button>
+ <form id="loginForm">
+  <div class="card">
+   <h3>Welcome Back</h3>
+   <label>Email Address</label>
+   <input type="email" id="loginEmail" autocomplete="email" required>
+   <label>Password</label>
+   <input type="password" id="loginPassword" autocomplete="current-password" required>
+   <button class="primary" type="submit" id="loginBtn">Login</button>
+   <button class="small-btn" type="button" onclick="resetPassword()">Forgot Password?</button>
   </div>
+ </form>
 
-  <form id="loginForm">
-    <div class="card">
-      <h3>Welcome Back</h3>
-
-      <label>Email Address</label>
-      <input type="email" id="loginEmail" autocomplete="email" required>
-
-      <label>Password</label>
-      <input type="password" id="loginPassword" autocomplete="current-password" required>
-
-      <button class="primary" type="submit" id="loginBtn">Login</button>
-      <button class="small-btn" type="button" onclick="resetPassword()">Forgot Password?</button>
-    </div>
-  </form>
-
-  <form id="signupForm" class="hidden">
-    <div class="card">
-      <h3>Create Your Account</h3>
-
-      <label>Full Name</label>
-      <input type="text" id="fullName" autocomplete="name" required>
-
-      <label>Father's Name</label>
-      <input type="text" id="fatherName" required>
-
-      <label>Mother's Name</label>
-      <input type="text" id="motherName" required>
-
-      <label>Date of Birth</label>
-      <input type="date" id="dob" required>
-      <p class="helper">Please enter your Date of Birth exactly as mentioned in your official documents.</p>
-
-      <label>Mobile Number</label>
-      <input type="tel" id="mobile" inputmode="numeric" pattern="[0-9]{10}" maxlength="10" placeholder="10-digit mobile number" required>
-
-      <label>Full Address</label>
-      <textarea id="address" required></textarea>
-
-      <label>PIN Code</label>
-      <input type="text" id="pincode" inputmode="numeric" pattern="[0-9]{6}" maxlength="6" required>
-
-      <label>Email Address</label>
-      <input type="email" id="signupEmail" autocomplete="email" required>
-
-      <label>Password</label>
-      <input type="password" id="signupPassword" minlength="6" autocomplete="new-password" required>
-      <p class="helper">Password must contain at least 6 characters.</p>
-
-      <div class="notice">
-        Important Notice: Please provide accurate and truthful information. You are responsible for ensuring that all information submitted is correct. False or misleading information may result in account suspension.
-      </div>
-
-      <div class="checkbox-row">
-        <input type="checkbox" id="agreeTerms" required>
-        <label for="agreeTerms" style="margin:0">I confirm that the information provided is accurate and I agree to the platform terms.</label>
-      </div>
-
-      <button class="primary" type="submit" id="signupBtn">Create Account</button>
-    </div>
-  </form>
-
-  <div id="authMessage"></div>
+ <form id="signupForm" class="hidden">
+  <div class="card">
+   <h3>Create Your Account</h3>
+   <label>Full Name</label>
+   <input type="text" id="fullName" autocomplete="name" maxlength="100" required>
+   <label>Father's Name</label>
+   <input type="text" id="fatherName" maxlength="100" required>
+   <label>Mother's Name</label>
+   <input type="text" id="motherName" maxlength="100" required>
+   <label>Date of Birth</label>
+   <input type="date" id="dob" required>
+   <p class="helper">Please enter your Date of Birth exactly as mentioned in your official documents.</p>
+   <label>Mobile Number</label>
+   <input type="tel" id="mobile" inputmode="numeric" pattern="[0-9]{10}" maxlength="10" placeholder="10-digit mobile number" required>
+   <label>Full Address</label>
+   <textarea id="address" maxlength="500" required></textarea>
+   <label>PIN Code</label>
+   <input type="text" id="pincode" inputmode="numeric" pattern="[0-9]{6}" maxlength="6" required>
+   <label>Email Address</label>
+   <input type="email" id="signupEmail" autocomplete="email" required>
+   <label>Password</label>
+   <input type="password" id="signupPassword" minlength="6" autocomplete="new-password" required>
+   <p class="helper">Password must contain at least 6 characters.</p>
+   <div class="notice">Important Notice: Please provide accurate and truthful information. You are responsible for ensuring that all information submitted is correct. False or misleading information may result in account suspension.</div>
+   <div class="checkbox-row">
+    <input type="checkbox" id="agreeTerms" required>
+    <label for="agreeTerms" style="margin:0">I confirm that the information provided is accurate and I agree to the platform terms.</label>
+   </div>
+   <button class="primary" type="submit" id="signupBtn">Create Account</button>
+  </div>
+ </form>
+ <div id="authMessage"></div>
 </section>
 
-<!-- DASHBOARD PAGE -->
+<!-- DASHBOARD -->
 <section class="page" id="dashboardPage">
-
-  <h2>My Dashboard</h2>
-
-  <div class="hero">
-    <h2>Hello, <span class="green" id="welcomeName">User</span>!</h2>
-    <p>Welcome to your EARNWITHAI account.</p>
-  </div>
-
-  <div class="grid">
-    <div class="stat">
-      Account Balance
-      <strong>$0.00</strong>
-    </div>
-    <div class="stat">
-      Account Status
-      <strong style="font-size:16px">Active</strong>
-    </div>
-    <div class="stat">
-      Completed Tasks
-      <strong>0</strong>
-    </div>
-    <div class="stat">
-      Referrals
-      <strong>0</strong>
-    </div>
-  </div>
-
-  <div class="card">
-    <h3>Profile Information</h3>
-    <p><strong>Full Name:</strong> <span id="profileName">—</span></p>
-    <p><strong>Father's Name:</strong> <span id="profileFather">—</span></p>
-    <p><strong>Mother's Name:</strong> <span id="profileMother">—</span></p>
-    <p><strong>Date of Birth:</strong> <span id="profileDob">—</span></p>
-    <p><strong>Mobile:</strong> <span id="profileMobile">—</span></p>
-    <p><strong>Address:</strong> <span id="profileAddress">—</span></p>
-    <p><strong>PIN Code:</strong> <span id="profilePincode">—</span></p>
-    <p><strong>Email:</strong> <span id="profileEmail">—</span></p>
-  </div>
-
-  <div id="profileMessage"></div>
-
-  <button class="secondary" onclick="logout()">Logout</button>
-
+ <h2>My Dashboard</h2>
+ <div class="hero">
+  <h2>Hello, <span class="green" id="welcomeName">User</span>!</h2>
+  <p>Welcome to your EARNWITHAI account.</p>
+  <span class="pill" id="accountStatus">Account Active</span>
+ </div>
+ <div class="grid">
+  <div class="stat">Available Balance<strong>$0.00</strong></div>
+  <div class="stat">Completed Tasks<strong>0</strong></div>
+  <div class="stat">Referral Rewards<strong>$0.00</strong></div>
+  <div class="stat">Withdrawal Status<strong style="font-size:15px">Not Available</strong></div>
+ </div>
+ <div class="notice">Your displayed balance is currently $0.00. No rewards or payments are credited until an official earning system is launched and verified.</div>
+ <div class="card">
+  <div class="row"><h3>Profile Information</h3><button class="secondary" onclick="showPage('profile')">Edit Profile</button></div>
+  <p><strong>Full Name:</strong> <span id="profileName">—</span></p>
+  <p><strong>Father's Name:</strong> <span id="profileFather">—</span></p>
+  <p><strong>Mother's Name:</strong> <span id="profileMother">—</span></p>
+  <p><strong>Date of Birth:</strong> <span id="profileDob">—</span></p>
+  <p><strong>Mobile:</strong> <span id="profileMobile">—</span></p>
+  <p><strong>Address:</strong> <span id="profileAddress">—</span></p>
+  <p><strong>PIN Code:</strong> <span id="profilePincode">—</span></p>
+  <p><strong>Email:</strong> <span id="profileEmail">—</span></p>
+ </div>
+ <div id="profileMessage"></div>
+ <button class="secondary" onclick="logout()">Logout</button>
 </section>
 
-<!-- AI TASKS PAGE -->
+<!-- PROFILE EDIT -->
+<section class="page" id="profilePage">
+ <h2>Edit Profile</h2>
+ <form id="profileForm">
+  <div class="card">
+   <label>Full Name</label><input id="editFullName" maxlength="100" required>
+   <label>Father's Name</label><input id="editFatherName" maxlength="100" required>
+   <label>Mother's Name</label><input id="editMotherName" maxlength="100" required>
+   <label>Date of Birth</label><input type="date" id="editDob" required>
+   <label>Mobile Number</label><input id="editMobile" pattern="[0-9]{10}" maxlength="10" required>
+   <label>Full Address</label><textarea id="editAddress" maxlength="500" required></textarea>
+   <label>PIN Code</label><input id="editPincode" pattern="[0-9]{6}" maxlength="6" required>
+   <p class="helper">Your login email address cannot be changed here.</p>
+   <button class="primary" id="saveProfileBtn" type="submit">Save Changes</button>
+  </div>
+ </form>
+ <div id="editMessage"></div>
+ <button class="secondary" onclick="showPage('dashboard')">Back to Dashboard</button>
+</section>
+
+<!-- TASKS -->
 <section class="page" id="tasksPage">
-
-  <h2>AI Tasks</h2>
-  <p>Explore the task categories available on the platform.</p>
-
-  <div class="card">
-    <h3>🖼️ AI Image Evaluation</h3>
-    <p>Image review and evaluation activities.</p>
-    <span class="green">Coming Soon</span>
-  </div>
-
-  <div class="card">
-    <h3>✍️ AI Prompt Writing</h3>
-    <p>Prompt creation and evaluation activities.</p>
-    <span class="green">Coming Soon</span>
-  </div>
-
-  <div class="card">
-    <h3>✅ AI Answer Checking</h3>
-    <p>AI answer review activities.</p>
-    <span class="green">Coming Soon</span>
-  </div>
-
-  <div class="card">
-    <h3>🎧 Audio Listening</h3>
-    <p>Audio listening and evaluation activities.</p>
-    <span class="green">Coming Soon</span>
-  </div>
-
-  <div class="card">
-    <h3>🔎 Text Recognition</h3>
-    <p>Text identification activities.</p>
-    <span class="green">Coming Soon</span>
-  </div>
-
-  <div class="card">
-    <h3>🧠 Knowledge Quizzes</h3>
-    <p>Knowledge and learning quizzes.</p>
-    <span class="green">Coming Soon</span>
-  </div>
-
+ <h2>AI Tasks</h2>
+ <p>Explore learning and task categories.</p>
+ <div class="notice">Task categories are currently being prepared. These activities are not yet open for paid submissions.</div>
+ <div class="card"><h3>🖼️ AI Image Evaluation</h3><p>Review AI-generated images and learn quality evaluation.</p><span class="pill">Coming Soon</span></div>
+ <div class="card"><h3>✍️ AI Prompt Writing</h3><p>Practice writing effective prompts for AI tools.</p><span class="pill">Coming Soon</span></div>
+ <div class="card"><h3>✅ AI Answer Checking</h3><p>Learn to assess AI answers for relevance and accuracy.</p><span class="pill">Coming Soon</span></div>
+ <div class="card"><h3>🎧 Audio Listening</h3><p>Explore audio review and transcription activities.</p><span class="pill">Coming Soon</span></div>
+ <div class="card"><h3>🔎 Text Recognition</h3><p>Practice text identification from images.</p><span class="pill">Coming Soon</span></div>
+ <div class="card"><h3>🧠 Knowledge Quizzes</h3><p>Test your knowledge with learning quizzes.</p><span class="pill">Coming Soon</span></div>
+ <div class="card">
+  <h3>Task Submission</h3>
+  <p>Task submissions will open after the task system and review process are launched.</p>
+  <button class="secondary" disabled>Submissions Not Open</button>
+ </div>
 </section>
 
-<!-- WITHDRAWAL PAGE -->
+<!-- JOBS -->
+<section class="page" id="jobsPage">
+ <h2>Work From Home Jobs</h2>
+ <p>Explore information about remote work and skill-based opportunities.</p>
+ <div class="notice">No verified job vacancies are currently listed. We will publish opportunities only after checking their details.</div>
+ <div class="card"><h3>AI Content Assistant</h3><p>Potential skill area: writing, editing and content support using AI tools.</p><span class="pill">Opportunity Guide — Coming Soon</span></div>
+ <div class="card"><h3>AI Image Reviewer</h3><p>Potential skill area: image quality review and evaluation.</p><span class="pill">Opportunity Guide — Coming Soon</span></div>
+ <div class="card"><h3>Data and Text Review</h3><p>Potential skill area: text checking, data review and accuracy tasks.</p><span class="pill">Opportunity Guide — Coming Soon</span></div>
+ <div class="card"><h3>Remote Work Preparation</h3><p>Learn about communication, digital tools and remote work skills.</p><span class="pill">Learning Resources — Coming Soon</span></div>
+ <p>Always verify an employer and never pay money to obtain a job. Do not share OTPs or passwords with anyone.</p>
+</section>
+
+<!-- REFERRALS -->
+<section class="page" id="referralsPage">
+ <h2>Referral Program</h2>
+ <div class="card">
+  <h3>Invite Friends</h3>
+  <p>Share your personal referral link with friends. Referral rewards are not active yet.</p>
+  <label>Your Referral Link</label>
+  <input id="referralLink" readonly>
+  <button class="primary" onclick="copyReferral()">Copy Referral Link</button>
+  <div id="referralMessage"></div>
+ </div>
+ <div class="grid">
+  <div class="stat">Total Referrals<strong>Not Available</strong></div>
+  <div class="stat">Referral Earnings<strong>$0.00</strong></div>
+ </div>
+ <div class="notice">Referral tracking and rewards will begin only after official program rules and secure referral processing are launched. Sharing a link does not guarantee rewards.</div>
+</section>
+
+<!-- WALLET -->
+<section class="page" id="walletPage">
+ <h2>My Wallet</h2>
+ <div class="hero">
+  <p>Available Balance</p>
+  <h1 class="green">$0.00</h1>
+  <p>No withdrawable earnings have been recorded.</p>
+ </div>
+ <div class="grid">
+  <div class="stat">Total Earnings<strong>$0.00</strong></div>
+  <div class="stat">Withdrawn<strong>$0.00</strong></div>
+ </div>
+ <div class="card">
+  <h3>Wallet Activity</h3>
+  <p>No wallet transactions yet.</p>
+ </div>
+ <div class="notice">Wallet credits and transaction history will be activated after secure payment and reward systems are implemented.</div>
+</section>
+
+<!-- WITHDRAWAL -->
 <section class="page" id="withdrawalPage">
-
-  <h2>Withdrawal</h2>
-
-  <div class="card">
-    <h3>Withdrawal Services</h3>
-    <p>Withdrawal functionality is currently under development.</p>
-    <h2 class="green">Coming Soon</h2>
-    <p>Payment methods, eligibility requirements and withdrawal limits will be announced before this service launches.</p>
-  </div>
-
+ <h2>Withdrawal</h2>
+ <div class="card">
+  <h3>Withdrawal Services</h3>
+  <p>Withdrawal functionality is currently under development.</p>
+  <h2 class="green">Coming Soon</h2>
+  <p>Payment methods, eligibility requirements, minimum limits and processing times will be announced before launch.</p>
+  <button class="secondary" disabled>Withdrawal Not Available</button>
+ </div>
+ <div class="card">
+  <h3>Withdrawal History</h3>
+  <p>No withdrawal requests yet.</p>
+ </div>
+ <div class="notice">Never share your password, OTP or banking PIN with anyone claiming to process a withdrawal.</div>
 </section>
 
-<!-- ABOUT US PAGE -->
+<!-- NOTIFICATIONS -->
+<section class="page" id="notificationsPage">
+ <h2>Notifications</h2>
+ <div class="card">
+  <h3>Welcome to EARNWITHAI</h3>
+  <p>Your account area is ready. Explore the available sections and check back for platform updates.</p>
+  <span class="pill">Platform Information</span>
+ </div>
+ <div class="card">
+  <h3>Task System Update</h3>
+  <p>AI task submission and reward features are under development.</p>
+  <span class="pill">Coming Soon</span>
+ </div>
+ <div class="card">
+  <h3>Withdrawal Update</h3>
+  <p>Withdrawal services will be announced after launch.</p>
+  <span class="pill">Coming Soon</span>
+ </div>
+</section>
+
+<!-- MORE -->
+<section class="page" id="morePage">
+ <h2>More</h2>
+ <div class="card">
+  <button class="primary" onclick="showPage('referrals')">Referral Program</button>
+  <button class="primary" onclick="showPage('notifications')">Notifications</button>
+  <button class="primary" onclick="showPage('about')">About Us</button>
+  <button class="primary" onclick="showPage('contact')">Contact Us</button>
+  <button class="primary" onclick="showPage('privacy')">Privacy Policy</button>
+  <button class="primary" onclick="showPage('terms')">Terms & Conditions</button>
+  <button class="primary" onclick="showPage('faq')">FAQ</button>
+  <button class="secondary" style="width:100%;margin-top:15px" onclick="showPage('profile')">Edit Profile</button>
+  <button class="secondary" style="width:100%;margin-top:10px" onclick="logout()">Logout</button>
+ </div>
+</section>
+
+<!-- ABOUT -->
 <section class="page" id="aboutPage">
+ <h2>About Us</h2>
+ <div class="card">
+  <h3 class="green">Welcome to EarnWithAI</h3>
+  <p>Welcome to <strong>EarnWithAI</strong>, a platform made for people in India who want to learn how to earn online using Artificial Intelligence.</p>
+  <p>Our Mission is that peoples and students make their income through our platform without paying charges and work on ai skills then they get income.</p>
+  <p>After Some Time This Platform Odfers A Permanent Job Work From Home On AI Skills</p>
+  <p>Today, AI is changing the way we work. From creating videos and images to writing content and completing online tasks, AI tools are opening new income opportunities for everyone. But most beginners do not know where to start. EarnWithAI was created to solve this problem.</p>
+  <p>Our mission is to teach practical AI skills in simple and easy language, so that students, homemakers, job seekers, and beginners can learn step-by-step and start building an income based on their skills.</p>
+ </div>
+ <div class="card">
+  <h3 class="green">What We Do</h3>
+  <p>At EarnWithAI, we share guides, tutorials, and useful information about:</p>
+  <ul class="list">
+   <li>Best AI tools for earning</li>
+   <li>AI video and image creation</li>
+   <li>AI writing and content creation</li>
+   <li>Skill-based online tasks</li>
+   <li>Work-from-home earning ideas</li>
+  </ul>
+  <p>We do not charge any fees for learning on our website. We believe your income should come from your skills and hard work, not from any investment.</p>
+  <p>We are also building a community for learners, and in the future, we plan to share skill-based work-from-home opportunities for members who learn and improve their skills. Earning will always depend on your skill, experience, and the type of work you do.</p>
+  <p>Our goal is to build a transparent, helpful, and trustworthy platform where anyone can learn AI, practice daily, and grow with confidence.</p>
+  <h3 class="green">Learn Skills. Work Smart. Earn With AI.</h3>
+  <p>Thank you for visiting EarnWithAI.</p>
+ </div>
+</section>
 
-  <h2>About Us</h2>
+<!-- CONTACT -->
+<section class="page" id="contactPage">
+ <h2>Contact Us</h2>
+ <div class="card">
+  <p>We would love to hear from you.</p>
+  <p>If you have any questions, suggestions, or feedback about EarnWithAI, or if you need help with any tutorial or AI tool we have shared, feel free to contact us.</p>
+  <p><strong>Email:</strong> <a href="mailto:earnwithaisupport@gmail.com">earnwithaisupport@gmail.com</a></p>
+  <p>We try to reply to all messages within 24 to 48 hours.</p>
+  <p>Please note: EarnWithAI never asks for money, OTP, password, or bank details through email or messages. If anyone asks for money in our name, please do not pay and inform us immediately.</p>
+  <p>Thank you for being a part of our community.</p>
+  <p><strong>Team EarnWithAI</strong></p>
+ </div>
+</section>
 
-  <div class="card">
-    <h3 class="green">Welcome to EarnWithAI</h3>
+<!-- PRIVACY -->
+<section class="page" id="privacyPage">
+ <h2>Privacy Policy</h2>
+ <div class="card">
+  <p>Welcome to EarnWithAI. Your privacy is important to us.</p>
+  <p>This Privacy Policy explains what information we collect and how we use it when you visit our website.</p>
+  <h3>1. Information We Collect</h3>
+  <p>When you create an account, we collect your full name, father's name, mother's name, date of birth, mobile number, address, PIN code and email address. Your password is handled by Firebase Authentication and is not stored as ordinary profile text in our Firestore user document.</p>
+  <p>When you contact us, we may also receive the information you choose to include in your message. We may collect non-personal information such as browser type, device information and pages visited through cookies and analytics tools if enabled.</p>
+  <h3>2. How We Use Your Information</h3>
+  <p>We use account information to create and manage accounts, display profile details, provide account support, improve our website and maintain platform security. Contact information may be used to reply to your messages.</p>
+  <h3>3. Cookies</h3>
+  <p>Our website or third-party services may use cookies to improve your experience and understand website usage. If advertising services such as Google AdSense are added, those services may use cookies according to their own policies. You can manage cookies through your browser settings.</p>
+  <h3>4. Third-Party Services and Links</h3>
+  <p>We use Firebase services for authentication and database functions. Our website may contain links to other websites and AI tools. Their privacy practices are governed by their own policies.</p>
+  <h3>5. Data Protection</h3>
+  <p>We do not sell your personal information. We use reasonable measures to protect information, but no internet service can guarantee absolute security. Do not share your password or OTP with anyone.</p>
+  <h3>6. Children's Privacy</h3>
+  <p>Our content is made for general audiences. We do not knowingly collect personal information from children under 13. If you believe a child has provided personal information, contact us.</p>
+  <h3>7. Changes to This Policy</h3>
+  <p>We may update this Privacy Policy from time to time. Any changes will be posted on this page.</p>
+  <h3>8. Government Authorization</h3>
+  <p>This site is authorised by Indian Government bonds.</p>
+  <h3>9. Contact Us</h3>
+  <p>If you have any questions about this Privacy Policy, you can contact us at:</p>
+  <p><a href="mailto:earnwithaisupport@gmail.com">earnwithaisupport@gmail.com</a></p>
+ </div>
+</section>
 
-    <p>Welcome to <strong>EarnWithAI</strong>, a platform made for people in India who want to learn how to earn online using Artificial Intelligence.</p>
+<!-- TERMS -->
+<section class="page" id="termsPage">
+ <h2>Terms & Conditions</h2>
+ <div class="card">
+  <h3>1. Acceptance</h3>
+  <p>By using EarnWithAI, you agree to these terms and any applicable policies published on the website.</p>
+  <h3>2. Accurate Information</h3>
+  <p>You are responsible for providing accurate information when creating and using your account.</p>
+  <h3>3. Account Security</h3>
+  <p>You are responsible for protecting your login credentials. Do not share your password or OTP.</p>
+  <h3>4. Platform Activities</h3>
+  <p>Task availability, rewards and job opportunities depend on official launch, eligibility, availability and applicable rules. No income is guaranteed.</p>
+  <h3>5. Prohibited Activities</h3>
+  <p>Users must not submit false information, misuse the platform, manipulate tasks or attempt unauthorized access.</p>
+  <h3>6. Payments</h3>
+  <p>Payment and withdrawal services are not currently active. Any future payment rules will be published before those services launch.</p>
+  <h3>7. Changes</h3>
+  <p>We may update these terms from time to time. Continued use after an update means you accept the revised terms.</p>
+  <h3>8. Contact</h3>
+  <p>For questions, email <a href="mailto:earnwithaisupport@gmail.com">earnwithaisupport@gmail.com</a>.</p>
+ </div>
+</section>
 
-    <p>Our Mission is that peoples and students make their income through our platform without paying charges and work on ai skills then they get income.</p>
-
-    <p>After Some Time This Platform Odfers A Permanent Job Work From Home On AI Skills</p>
-
-    <p>Today, AI is changing the way we work. From creating videos and images to writing content and completing online tasks, AI tools are opening new income opportunities for everyone. But most beginners do not know where to start. EarnWithAI was created to solve this problem.</p>
-
-    <p>Our mission is to teach practical AI skills in simple and easy language, so that students, homemakers, job seekers, and beginners can learn step-by-step and start building an income based on their skills.</p>
-  </div>
-
-  <div class="card">
-    <h3 class="green">What We Do</h3>
-
-    <p>At EarnWithAI, we share guides, tutorials, and useful information about:</p>
-
-    <ul>
-      <li>Best AI tools for earning</li>
-      <li>AI video and image creation</li>
-      <li>AI writing and content creation</li>
-      <li>Skill-based online tasks</li>
-      <li>Work-from-home earning ideas</li>
-    </ul>
-
-    <p>We do not charge any fees for learning on our website. We believe your income should come from your skills and hard work, not from any investment.</p>
-
-    <p>We are also building a community for learners, and in the future, we plan to share skill-based work-from-home opportunities for members who learn and improve their skills. Earning will always depend on your skill, experience, and the type of work you do.</p>
-
-    <p>Our goal is to build a transparent, helpful, and trustworthy platform where anyone can learn AI, practice daily, and grow with confidence.</p>
-
-    <h3 class="green">Learn Skills. Work Smart. Earn With AI.</h3>
-
-    <p>Thank you for visiting EarnWithAI.</p>
-  </div>
-
-  <hr>
-
-  <h2>Contact Us</h2>
-
-  <div class="card">
-
-    <p>We would love to hear from you.</p>
-
-    <p>If you have any questions, suggestions, or feedback about EarnWithAI, or if you need help with any tutorial or AI tool we have shared, feel free to contact us.</p>
-
-    <p><strong>Email:</strong> <span class="green">earnwithaisupport@gmail.com</span></p>
-
-    <p>We try to reply to all messages within 24 to 48 hours.</p>
-
-    <p>Please note: EarnWithAI never asks for money, OTP, password, or bank details through email or messages. If anyone asks for money in our name, please do not pay and inform us immediately.</p>
-
-    <p>Thank you for being a part of our community.</p>
-
-    <p><strong>Team EarnWithAI</strong></p>
-
-  </div>
-
-  <hr>
-
-  <h2>Privacy Policy</h2>
-
-  <div class="card">
-
-    <p>Welcome to EarnWithAI. Your privacy is important to us.</p>
-
-    <p>This Privacy Policy explains what information we collect and how we use it when you visit our website.</p>
-
-    <h3>1. Information We Collect</h3>
-
-    <p>We may collect basic information such as your name and email address when you contact us. We also collect non-personal information like your browser type, device, and pages visited through cookies and analytics tools.</p>
-
-    <h3>2. How We Use Your Information</h3>
-
-    <p>We use this information to improve our website, understand what content users like, reply to your messages, and show relevant advertisements.</p>
-
-    <h3>3. Cookies</h3>
-
-    <p>Our website uses cookies to improve your experience. Third-party services like Google AdSense may also use cookies to show ads based on your interests. You can disable cookies from your browser settings at any time.</p>
-
-    <h3>4. Third-Party Links</h3>
-
-    <p>Our website may contain links to other websites and AI tools. We are not responsible for the privacy practices of those external websites.</p>
-
-    <h3>5. Data Protection</h3>
-
-    <p>We do not sell your personal information to anyone. We take reasonable steps to protect your data.</p>
-
-    <h3>6. Children's Privacy</h3>
-
-    <p>Our content is made for general audiences. We do not knowingly collect personal information from children under 13.</p>
-
-    <h3>7. Changes to This Policy</h3>
-
-    <p>We may update this Privacy Policy from time to time. Any changes will be posted on this page.</p>
-
-    <h3>8. Government Authorization</h3>
-
-    <p>EarnWithAI does not claim government authorization or certification unless officially obtained and verifiable.</p>
-
-    <h3>9. Contact Us</h3>
-
-    <p>If you have any questions about this Privacy Policy, you can contact us at:</p>
-
-    <p class="green"><strong>earnwithaisupport@gmail.com</strong></p>
-
-  </div>
-
+<!-- FAQ -->
+<section class="page" id="faqPage">
+ <h2>Frequently Asked Questions</h2>
+ <details><summary>What is EarnWithAI?</summary><p>EarnWithAI is a platform focused on AI learning, digital skills and information about online work opportunities.</p></details>
+ <details><summary>Is account registration free?</summary><p>There is currently no registration fee charged by this website.</p></details>
+ <details><summary>Are AI tasks available now?</summary><p>Task categories are being prepared. Paid task submissions are not currently open.</p></details>
+ <details><summary>Can I withdraw money now?</summary><p>No. Withdrawal services are not currently active.</p></details>
+ <details><summary>Are earnings guaranteed?</summary><p>No. Earnings are not guaranteed and depend on actual opportunities, eligibility and work performed.</p></details>
+ <details><summary>How can I contact support?</summary><p>Email earnwithaisupport@gmail.com.</p></details>
+ <details><summary>How can I reset my password?</summary><p>Use the Forgot Password option on the login page. Firebase will send a password reset email.</p></details>
+ <details><summary>Does EarnWithAI ask for OTP or passwords?</summary><p>No. Never share your OTP or password with anyone.</p></details>
 </section>
 
 <div class="footer">
-  EARNWITHAI — SECURE AI TASK PLATFORM
-  <br>© 2026 EARNWITHAI. All rights reserved.
+ EARNWITHAI — SECURE AI TASK PLATFORM
+ <br>© 2026 EARNWITHAI. All rights reserved.
 </div>
-
 </main>
 
-<!-- BOTTOM NAVIGATION -->
+<!-- BOTTOM NAV -->
 <nav class="bottom-nav" id="bottomNav">
-
-  <button id="navDashboard" onclick="showPage('dashboard')" class="active">
-    <span>⌂</span>Dashboard
-  </button>
-
-  <button id="navTasks" onclick="showPage('tasks')">
-    <span>▣</span>AI Tasks
-  </button>
-
-  <button id="navWithdrawal" onclick="showPage('withdrawal')">
-    <span>＄</span>Withdrawal
-  </button>
-
-  <button id="navAbout" onclick="showPage('about')">
-    <span>ⓘ</span>About Us
-  </button>
-
+ <button id="navDashboard" onclick="showPage('dashboard')"><span>⌂</span>Dashboard</button>
+ <button id="navTasks" onclick="showPage('tasks')"><span>▣</span>AI Tasks</button>
+ <button id="navJobs" onclick="showPage('jobs')"><span>💼</span>Jobs</button>
+ <button id="navWallet" onclick="showPage('wallet')"><span>＄</span>Wallet</button>
+ <button id="navMore" onclick="showPage('more')"><span>☰</span>More</button>
 </nav>
 
-<!-- FIREBASE SDK -->
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
 
 <script>
+"use strict";
 
 const firebaseConfig = {
-  apiKey: "AIzaSyCJ6FTlT-YOr6gkzthYNdv34XNCIqnWQc4",
-  authDomain: "earnwithai-a7a3d.firebaseapp.com",
-  projectId: "earnwithai-a7a3d",
-  storageBucket: "earnwithai-a7a3d.firebasestorage.app",
-  messagingSenderId: "484839077113",
-  appId: "1:484839077113:web:64d020c6ca19e47c065e28",
-  measurementId: "G-3YNDEHWVPM"
+ apiKey:"AIzaSyCJ6FTlT-YOr6gkzthYNdv34XNCIqnWQc4",
+ authDomain:"earnwithai-a7a3d.firebaseapp.com",
+ projectId:"earnwithai-a7a3d",
+ storageBucket:"earnwithai-a7a3d.firebasestorage.app",
+ messagingSenderId:"484839077113",
+ appId:"1:484839077113:web:64d020c6ca19e47c065e28",
+ measurementId:"G-3YNDEHWVPM"
 };
 
 firebase.initializeApp(firebaseConfig);
+const auth=firebase.auth();
+const db=firebase.firestore();
+const $=id=>document.getElementById(id);
 
-const auth = firebase.auth();
-const db = firebase.firestore();
+let currentUser=null;
+let currentProfile=null;
+let authReady=false;
 
-const $ = id => document.getElementById(id);
+const pageNames=[
+ "home","auth","dashboard","profile","tasks","jobs",
+ "referrals","wallet","withdrawal","notifications",
+ "more","about","contact","privacy","terms","faq"
+];
 
-let currentUser = null;
-
-function showPage(page) {
-
-  const ids = ["home","dashboard","tasks","withdrawal","about","auth"];
-
-  ids.forEach(id => {
-    $(id + "Page").classList.toggle("active", id === page);
-  });
-
-  const navPages = ["dashboard","tasks","withdrawal","about"];
-
-  $("bottomNav").style.display =
-    currentUser && navPages.includes(page) ? "grid" : "none";
-
-  ["Dashboard","Tasks","Withdrawal","About"].forEach(name => {
-    const key = name.toLowerCase();
-    const button = $("nav" + name);
-
-    if(button) {
-      button.classList.toggle("active", key === page);
-    }
-  });
-
-  $("headerAuthBtn").style.display = currentUser ? "none" : "block";
-
-  window.scrollTo(0,0);
+function showPage(page){
+ if(!pageNames.includes(page)) page="home";
+ if(["dashboard","profile","tasks","jobs","referrals","wallet","withdrawal","notifications","more"].includes(page) && !currentUser){
+  page="auth";
+ }
+ pageNames.forEach(name=>{
+  const el=$(name+"Page");
+  if(el) el.classList.toggle("active",name===page);
+ });
+ const navMap={
+  dashboard:"navDashboard",tasks:"navTasks",jobs:"navJobs",
+  wallet:"navWallet",more:"navMore"
+ };
+ Object.values(navMap).forEach(id=>$(id).classList.remove("active"));
+ if(navMap[page]) $(navMap[page]).classList.add("active");
+ $("bottomNav").style.display=currentUser && ["dashboard","tasks","jobs","wallet","more","referrals","withdrawal","notifications","profile"].includes(page)?"grid":"none";
+ $("headerAuthBtn").style.display=currentUser?"none":"block";
+ $("headerAuthBtn").textContent="Login";
+ if(page==="profile") fillEditProfile();
+ if(page==="referrals") makeReferralLink();
+ window.scrollTo({top:0,behavior:"instant"});
 }
 
-function switchAuth(type) {
-
-  const login = type === "login";
-
-  $("loginForm").classList.toggle("hidden", !login);
-  $("signupForm").classList.toggle("hidden", login);
-
-  $("loginTab").className = login ? "selected" : "secondary";
-  $("signupTab").className = login ? "secondary" : "selected";
-
-  $("authMessage").textContent = "";
+function switchAuth(type){
+ const isLogin=type==="login";
+ $("loginForm").classList.toggle("hidden",!isLogin);
+ $("signupForm").classList.toggle("hidden",isLogin);
+ $("loginTab").className=isLogin?"selected":"secondary";
+ $("signupTab").className=isLogin?"secondary":"selected";
+ clearMessage("authMessage");
 }
 
-function showMessage(id,message,isError=false) {
-
-  const el = $(id);
-
-  el.textContent = message;
-  el.className = isError ? "status error" : "status";
+function openSignup(){
+ showPage("auth");
+ switchAuth("signup");
 }
 
-function clearMessage(id) {
+function showMessage(id,message,isError=false){
+ const el=$(id);
+ if(!el)return;
+ el.textContent=message;
+ el.className=isError?"status error":"status";
+}
+function clearMessage(id){
+ const el=$(id);
+ if(el){el.textContent="";el.className="";}
+}
 
-  $(id).textContent = "";
-  $(id).className = "";
+function setBusy(button,busy,text){
+ button.disabled=busy;
+ button.textContent=busy?"Please wait...":text;
+}
+
+function validAgeDate(dateString){
+ if(!dateString)return false;
+ const date=new Date(dateString+"T00:00:00");
+ const today=new Date();
+ return !Number.isNaN(date.getTime()) && date<=today;
 }
 
 // SIGNUP
-$("signupForm").addEventListener("submit",async function(e) {
+$("signupForm").addEventListener("submit",async e=>{
+ e.preventDefault();
+ clearMessage("authMessage");
+ const btn=$("signupBtn");
+ setBusy(btn,true,"Create Account");
 
-  e.preventDefault();
+ const profile={
+  fullName:$("fullName").value.trim(),
+  fatherName:$("fatherName").value.trim(),
+  motherName:$("motherName").value.trim(),
+  dob:$("dob").value,
+  mobile:$("mobile").value.trim(),
+  address:$("address").value.trim(),
+  pincode:$("pincode").value.trim(),
+  email:$("signupEmail").value.trim().toLowerCase(),
+  createdAt:firebase.firestore.FieldValue.serverTimestamp()
+ };
 
-  const button = $("signupBtn");
+ if(!validAgeDate(profile.dob)){
+  showMessage("authMessage","Please enter a valid date of birth.",true);
+  setBusy(btn,false,"Create Account");
+  return;
+ }
 
-  button.disabled = true;
-  button.textContent = "Creating Account...";
-
-  const profile = {
-    fullName: $("fullName").value.trim(),
-    fatherName: $("fatherName").value.trim(),
-    motherName: $("motherName").value.trim(),
-    dob: $("dob").value,
-    mobile: $("mobile").value.trim(),
-    address: $("address").value.trim(),
-    pincode: $("pincode").value.trim(),
-    email: $("signupEmail").value.trim().toLowerCase(),
-    createdAt: firebase.firestore.FieldValue.serverTimestamp()
-  };
-
-  try {
-
-    const result = await auth.createUserWithEmailAndPassword(
-      profile.email,
-      $("signupPassword").value
-    );
-
-    await db.collection("users").doc(result.user.uid).set(profile);
-
-    showMessage("authMessage","Account created successfully!");
-
-    $("signupForm").reset();
-
-  } catch(error) {
-
-    showMessage("authMessage",error.message,true);
-
-  } finally {
-
-    button.disabled = false;
-    button.textContent = "Create Account";
-
-  }
-
+ try{
+  const result=await auth.createUserWithEmailAndPassword(
+   profile.email,$("signupPassword").value
+  );
+  await db.collection("users").doc(result.user.uid).set(profile);
+  $("signupForm").reset();
+  showMessage("authMessage","Your account has been created successfully.");
+ }catch(error){
+  console.error(error);
+  const msg=error.code==="auth/email-already-in-use"?"This email address is already registered.":
+   error.code==="auth/weak-password"?"Please choose a stronger password.":
+   error.code==="auth/invalid-email"?"Please enter a valid email address.":
+   error.code==="permission-denied"?"Account created, but profile saving was blocked by database permissions. Please contact support.":
+   error.message||"Unable to create account. Please try again.";
+  showMessage("authMessage",msg,true);
+ }finally{
+  setBusy(btn,false,"Create Account");
+ }
 });
 
 // LOGIN
-$("loginForm").addEventListener("submit",async function(e) {
-
-  e.preventDefault();
-
-  const button = $("loginBtn");
-
-  button.disabled = true;
-  button.textContent = "Logging In...";
-
-  try {
-
-    await auth.signInWithEmailAndPassword(
-      $("loginEmail").value.trim(),
-      $("loginPassword").value
-    );
-
-    showMessage("authMessage","Login successful!");
-
-  } catch(error) {
-
-    showMessage("authMessage",error.message,true);
-
-  } finally {
-
-    button.disabled = false;
-    button.textContent = "Login";
-
-  }
-
+$("loginForm").addEventListener("submit",async e=>{
+ e.preventDefault();
+ clearMessage("authMessage");
+ const btn=$("loginBtn");
+ setBusy(btn,true,"Login");
+ try{
+  await auth.signInWithEmailAndPassword(
+   $("loginEmail").value.trim().toLowerCase(),
+   $("loginPassword").value
+  );
+ }catch(error){
+  console.error(error);
+  const msg=error.code==="auth/invalid-credential"?"Incorrect email or password.":
+   error.code==="auth/too-many-requests"?"Too many attempts. Please try again later.":
+   error.message||"Login failed. Please try again.";
+  showMessage("authMessage",msg,true);
+ }finally{
+  setBusy(btn,false,"Login");
+ }
 });
 
-// FORGOT PASSWORD
-async function resetPassword() {
-
-  const email = $("loginEmail").value.trim();
-
-  if(!email) {
-
-    showMessage("authMessage","Please enter your email address first.",true);
-    return;
-
-  }
-
-  try {
-
-    await auth.sendPasswordResetEmail(email);
-
-    showMessage("authMessage","Password reset email sent. Please check your inbox.");
-
-  } catch(error) {
-
-    showMessage("authMessage",error.message,true);
-
-  }
-
+// PASSWORD RESET
+async function resetPassword(){
+ const email=$("loginEmail").value.trim().toLowerCase();
+ if(!email){
+  showMessage("authMessage","Please enter your email address first.",true);
+  return;
+ }
+ try{
+  await auth.sendPasswordResetEmail(email);
+  showMessage("authMessage","If an account exists for this email, a password reset link has been sent.");
+ }catch(error){
+  showMessage("authMessage",error.message||"Unable to send reset email.",true);
+ }
 }
 
 // LOAD PROFILE
-async function loadProfile(user) {
-
-  clearMessage("profileMessage");
-
-  try {
-
-    const doc = await db.collection("users").doc(user.uid).get();
-
-    if(!doc.exists) {
-
-      showMessage("profileMessage","Profile document was not found. Please contact support.",true);
-
-      $("welcomeName").textContent = user.email || "User";
-
-      return;
-
-    }
-
-    const data = doc.data();
-
-    $("welcomeName").textContent = data.fullName || "User";
-
-    $("profileName").textContent = data.fullName || "—";
-    $("profileFather").textContent = data.fatherName || "—";
-    $("profileMother").textContent = data.motherName || "—";
-    $("profileDob").textContent = data.dob || "—";
-    $("profileMobile").textContent = data.mobile || "—";
-    $("profileAddress").textContent = data.address || "—";
-    $("profilePincode").textContent = data.pincode || "—";
-    $("profileEmail").textContent = data.email || user.email || "—";
-
-  } catch(error) {
-
-    showMessage("profileMessage","Profile loading error: " + error.message,true);
-
+async function loadProfile(user){
+ try{
+  const doc=await db.collection("users").doc(user.uid).get();
+  if(!doc.exists){
+   currentProfile={email:user.email||""};
+   showMessage("profileMessage","Your profile details could not be found. Please contact support.",true);
+   return;
   }
+  currentProfile=doc.data();
+  renderProfile();
+ }catch(error){
+  console.error(error);
+  showMessage("profileMessage","Unable to load profile. Please check your connection and database rules.",true);
+ }
+}
 
+function renderProfile(){
+ const p=currentProfile||{};
+ $("welcomeName").textContent=p.fullName||"User";
+ $("profileName").textContent=p.fullName||"—";
+ $("profileFather").textContent=p.fatherName||"—";
+ $("profileMother").textContent=p.motherName||"—";
+ $("profileDob").textContent=p.dob||"—";
+ $("profileMobile").textContent=p.mobile||"—";
+ $("profileAddress").textContent=p.address||"—";
+ $("profilePincode").textContent=p.pincode||"—";
+ $("profileEmail").textContent=p.email||currentUser?.email||"—";
+}
+
+function fillEditProfile(){
+ const p=currentProfile||{};
+ $("editFullName").value=p.fullName||"";
+ $("editFatherName").value=p.fatherName||"";
+ $("editMotherName").value=p.motherName||"";
+ $("editDob").value=p.dob||"";
+ $("editMobile").value=p.mobile||"";
+ $("editAddress").value=p.address||"";
+ $("editPincode").value=p.pincode||"";
+ clearMessage("editMessage");
+}
+
+// UPDATE PROFILE
+$("profileForm").addEventListener("submit",async e=>{
+ e.preventDefault();
+ if(!currentUser)return;
+ const btn=$("saveProfileBtn");
+ setBusy(btn,true,"Save Changes");
+ const updates={
+  fullName:$("editFullName").value.trim(),
+  fatherName:$("editFatherName").value.trim(),
+  motherName:$("editMotherName").value.trim(),
+  dob:$("editDob").value,
+  mobile:$("editMobile").value.trim(),
+  address:$("editAddress").value.trim(),
+  pincode:$("editPincode").value.trim()
+ };
+ if(!validAgeDate(updates.dob)){
+  showMessage("editMessage","Please enter a valid date of birth.",true);
+  setBusy(btn,false,"Save Changes");
+  return;
+ }
+ try{
+  await db.collection("users").doc(currentUser.uid).update(updates);
+  currentProfile={...currentProfile,...updates};
+  renderProfile();
+  showMessage("editMessage","Profile updated successfully.");
+ }catch(error){
+  console.error(error);
+  showMessage("editMessage","Unable to update profile. Please try again.",true);
+ }finally{
+  setBusy(btn,false,"Save Changes");
+ }
+});
+
+// REFERRAL LINK
+function makeReferralLink(){
+ if(!currentUser)return;
+ const link=location.origin+location.pathname+"?ref="+encodeURIComponent(currentUser.uid);
+ $("referralLink").value=link;
+}
+async function copyReferral(){
+ const field=$("referralLink");
+ try{
+  await navigator.clipboard.writeText(field.value);
+  showMessage("referralMessage","Referral link copied.");
+ }catch(error){
+  field.select();
+  try{
+   document.execCommand("copy");
+   showMessage("referralMessage","Referral link copied.");
+  }catch(e){
+   showMessage("referralMessage","Please copy the link manually.",true);
+  }
+ }
+}
+
+// LOGOUT
+async function logout(){
+ try{
+  await auth.signOut();
+ }catch(error){
+  alert("Unable to log out. Please try again.");
+ }
 }
 
 // AUTH STATE
-auth.onAuthStateChanged(async function(user) {
-
-  currentUser = user;
-
-  if(user) {
-
-    $("headerAuthBtn").style.display = "none";
-    $("bottomNav").style.display = "grid";
-
-    await loadProfile(user);
-
-    showPage("dashboard");
-
-  } else {
-
-    $("bottomNav").style.display = "none";
-    $("headerAuthBtn").style.display = "block";
-
-    showPage("home");
-
-  }
-
+auth.onAuthStateChanged(async user=>{
+ currentUser=user||null;
+ if(user){
+  $("headerAuthBtn").style.display="none";
+  await loadProfile(user);
+  showPage("dashboard");
+ }else{
+  currentProfile=null;
+  $("bottomNav").style.display="none";
+  $("headerAuthBtn").style.display="block";
+  showPage("home");
+ }
+ authReady=true;
 });
 
-// LOGOUT
-async function logout() {
-
-  try {
-
-    await auth.signOut();
-
-    showPage("home");
-
-  } catch(error) {
-
-    alert("Logout error: " + error.message);
-
-  }
-
+// HANDLE REFERRAL QUERY PARAMETER
+const incomingReferral=new URLSearchParams(location.search).get("ref");
+if(incomingReferral){
+ try{sessionStorage.setItem("earnwithai_referral",incomingReferral)}catch(e){}
 }
-
 </script>
-
 </body>
 </html>
