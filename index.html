@@ -5,290 +5,202 @@ HTML
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#080d09">
-<title>EARNWITHAI - Earn with AI</title>
-
+<meta name="theme-color" content="#080d0a">
+<title>EARNWITHAI — Secure AI Task Platform</title>
 <style>
-:root {
-  --bg:#080d09;
-  --panel:#111a13;
-  --green:#9cff35;
-  --text:#f4f8f3;
-  --muted:#9aab9c;
-  --border:#29392c;
+:root{
+  --bg:#080d0a;--panel:#101a13;--green:#39ff75;
+  --muted:#a1b2a5;--border:#263b2c;--white:#f3fff5;
 }
-*{box-sizing:border-box}
-body{
-  margin:0;
-  background:radial-gradient(ellipse at top,#17351c,transparent 45%),var(--bg);
-  color:var(--text);
-  font-family:Arial,sans-serif;
-}
-.container{width:92%;max-width:1100px;margin:auto}
-header{
-  display:flex;justify-content:space-between;align-items:center;
-  padding:20px 0;border-bottom:1px solid var(--border);
-}
-.logo{font-size:24px;font-weight:900}
-.logo span{color:var(--green)}
-button{cursor:pointer;font-weight:bold}
-.btn{
-  background:var(--green);color:#10170c;border:0;
-  border-radius:10px;padding:13px 19px;
-}
-.btn2{
-  background:#1b2a1e;color:white;border:1px solid var(--border);
-  border-radius:10px;padding:12px 18px;
-}
-.hero{
-  display:grid;grid-template-columns:1.2fr .8fr;
-  gap:30px;align-items:center;padding:65px 0 45px;
-}
-.hero h1{font-size:clamp(38px,6vw,65px);line-height:1.08;margin:15px 0}
-.green{color:var(--green)}
-p{color:var(--muted);line-height:1.7}
-.panel,.card{
-  background:linear-gradient(145deg,#142017,#0d140f);
-  border:1px solid var(--border);border-radius:18px;padding:22px;
-}
-.stat{
-  display:flex;justify-content:space-between;
-  padding:14px 0;border-bottom:1px solid var(--border);
-  color:var(--muted)
-}
-.stat strong{color:var(--green)}
-.actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:25px}
-.section{padding:25px 0}
-.section h2{font-size:28px}
-.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
-.card h3{margin-bottom:8px}
-.card p{font-size:14px}
-.notice{
-  background:#111b11;border:1px solid #40552b;
-  padding:15px;border-radius:12px;color:#cbd9c5;
-  font-size:13px;line-height:1.6;margin-top:20px;
-}
-footer{
-  border-top:1px solid var(--border);margin-top:45px;
-  padding:25px 0;color:var(--muted);font-size:13px;
-}
-.modal{
-  display:none;position:fixed;inset:0;background:#000c;
-  z-index:10;align-items:center;justify-content:center;
-  padding:15px;overflow:auto;
-}
-.modal.show{display:flex}
-.auth-card{
-  width:100%;max-width:440px;background:#111a13;
-  border:1px solid var(--border);border-radius:18px;
-  padding:25px;position:relative;margin:auto;
-}
-.close{
-  position:absolute;right:16px;top:12px;
-  background:none;border:0;color:white;font-size:25px;
-}
-.tabs{display:flex;gap:5px;background:#080e09;padding:5px;border-radius:10px;margin:20px 0}
-.tab{
-  flex:1;padding:11px;border:0;border-radius:8px;
-  color:var(--muted);background:transparent;
-}
-.tab.active{background:#263a24;color:var(--green)}
-label{display:block;margin:14px 0 7px;font-size:13px;color:#d1dfd0}
-input{
-  width:100%;padding:13px;border-radius:10px;
-  border:1px solid #354637;background:#080e09;
-  color:white;outline:none;font-size:15px;
-}
-input:focus{border-color:var(--green)}
-.wide{width:100%;margin-top:18px}
-.captcha-row{display:flex;gap:9px;align-items:center}
-.captcha{
-  min-width:125px;text-align:center;padding:12px 8px;
-  background:#baf28d;color:#15200e;border-radius:9px;
-  font-size:21px;font-weight:900;letter-spacing:5px;
-  text-decoration:line-through;font-style:italic;
-}
-.refresh{
-  background:#1b2b1d;color:var(--green);
-  border:1px solid var(--border);padding:12px;border-radius:9px;
-}
-.msg{font-size:13px;min-height:20px;margin-top:12px;line-height:1.5}
-.error{color:#ff7777}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Arial,sans-serif;background:var(--bg);color:var(--white);line-height:1.6}
+button,input,textarea{font:inherit}
+button{cursor:pointer}
+.container{width:min(1050px,92%);margin:auto}
+header{border-bottom:1px solid var(--border);position:sticky;top:0;background:#080d0af5;z-index:5}
+.nav{min-height:75px;display:flex;justify-content:space-between;align-items:center;gap:10px}
+.brand{font-size:23px;font-weight:900;color:var(--green)}
+.brand span{color:white}
+.tagline{font-size:10px;letter-spacing:1.3px;color:var(--muted)}
+.btn{background:var(--green);color:#061109;border:1px solid var(--green);padding:11px 17px;border-radius:8px;font-weight:bold}
+.btn:hover{background:#8affaa}
+.outline{background:transparent;color:var(--green)}
+.hero{text-align:center;padding:75px 0}
+.eyebrow{color:var(--green);border:1px solid #285d39;border-radius:30px;padding:6px 14px;font-size:12px;display:inline-block;margin-bottom:18px}
+h1{font-size:clamp(36px,7vw,62px);line-height:1.1;margin-bottom:18px}
+h1 span{color:var(--green)}
+.hero p{max-width:650px;margin:0 auto 25px;color:var(--muted)}
+.actions{display:flex;justify-content:center;gap:12px;flex-wrap:wrap}
+section{padding:40px 0}
+.section-title{text-align:center;font-size:29px;margin-bottom:8px}
+.section-sub{text-align:center;color:var(--muted);margin-bottom:28px}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.card,.account-box,.dash-card{background:var(--panel);border:1px solid var(--border);border-radius:14px;padding:22px}
+.card h3{margin:8px 0}
+.card p{font-size:14px;color:var(--muted)}
+.card-icon{font-size:27px}
+.account-section{padding:50px 0}
+.account-box{max-width:720px;margin:auto}
+.tabs{display:flex;gap:10px;margin-bottom:22px}
+.tab{flex:1;background:#080f0a;color:var(--muted);border:1px solid var(--border);padding:12px;border-radius:8px;font-weight:bold}
+.tab.active{background:var(--green);color:#061109}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.field{display:flex;flex-direction:column;gap:6px}
+.full{grid-column:1/-1}
+label{font-size:13px;font-weight:bold}
+input,textarea{width:100%;padding:12px;background:#080f0a;border:1px solid var(--border);border-radius:8px;color:white;outline:none}
+input:focus,textarea:focus{border-color:var(--green)}
+textarea{min-height:85px;resize:vertical}
+.hint{font-size:11px;color:var(--muted)}
+.notice{background:#172319;border:1px solid #38513d;padding:13px;border-radius:9px;font-size:12px;color:#c9d9cd;margin:17px 0}
+.checkline{display:flex;gap:9px;align-items:flex-start;color:var(--muted);font-size:12px}
+.checkline input{width:auto;margin-top:4px}
+.submit{width:100%;margin-top:17px}
+.message{font-size:13px;margin-top:13px;overflow-wrap:anywhere}
 .success{color:var(--green)}
-.link{background:none;border:0;color:var(--green);text-decoration:underline;padding:0}
+.error{color:#ff6565}
+.dashboard{display:none}
+.dash-card{margin-top:15px}
+.dash-card h3{color:var(--green);margin-bottom:10px}
+.profile-line{padding:8px 0;border-bottom:1px solid var(--border);font-size:14px;overflow-wrap:anywhere}
+.profile-line strong{color:var(--muted);display:inline-block;min-width:135px}
 .hidden{display:none!important}
-.dashboard{display:none;padding:35px 0}
-.dashboard.show{display:block}
-.dashhead{display:flex;justify-content:space-between;align-items:center;gap:15px;flex-wrap:wrap}
-.userbox{background:#101a12;border:1px solid var(--border);padding:16px;border-radius:12px;margin:20px 0}
-.badge{color:var(--green);border:1px solid #45652d;padding:5px 10px;border-radius:20px;font-size:12px}
-@media(max-width:750px){
-  .hero{grid-template-columns:1fr;padding-top:40px}
-  .grid{grid-template-columns:1fr}
-  header{gap:10px}
-  .logo{font-size:20px}
+footer{margin-top:40px;border-top:1px solid var(--border);padding:25px 0;text-align:center;color:var(--muted);font-size:12px}
+a{color:var(--green)}
+@media(max-width:700px){
+ .cards{grid-template-columns:1fr}
+ .form-grid{grid-template-columns:1fr}
+ .full{grid-column:auto}
+ .hero{padding:55px 0}
+ .account-box{padding:17px}
+ .brand{font-size:19px}
+ .nav .btn{padding:8px 11px;font-size:12px}
 }
 </style>
 </head>
-
 <body>
-<div class="container">
 
 <header>
+<div class="container nav">
   <div>
-    <div class="logo">EARN<span>WITH</span>AI</div>
-    <small style="color:#9aab9c">AI TASK PLATFORM</small>
+    <div class="brand">EARN<span>WITH</span>AI</div>
+    <div class="tagline">SECURE AI TASK PLATFORM</div>
   </div>
-  <button class="btn" id="headerAuth">Login / Sign Up</button>
+  <div>
+    <button class="btn outline" onclick="showAccount('login')">Login</button>
+    <button class="btn" onclick="showAccount('signup')">Sign Up</button>
+  </div>
+</div>
 </header>
 
-<main id="publicPage">
-  <div class="hero">
-    <div>
-      <div class="green">WELCOME TO EARNWITHAI</div>
-      <h1>Work Smart.<br><span class="green">Earn with AI.</span></h1>
-      <p>
-        Complete simple AI-based tasks, improve your skills
-        and explore new opportunities with EARNWITHAI.
-      </p>
-      <div class="actions">
-        <button class="btn" id="heroSignup">Create Free Account</button>
-        <button class="btn2" id="heroLogin">Login</button>
-      </div>
-    </div>
-
-    <div class="panel">
-      <h2>Platform Features</h2>
-      <div class="stat"><span>AI Tasks</span><strong>Coming Soon</strong></div>
-      <div class="stat"><span>Voice Tasks</span><strong>Coming Soon</strong></div>
-      <div class="stat"><span>Referral System</span><strong>Coming Soon</strong></div>
-      <div class="stat"><span>Withdrawals</span><strong>Coming Soon</strong></div>
-    </div>
+<main>
+<section class="hero">
+<div class="container">
+  <div class="eyebrow">WELCOME TO EARNWITHAI</div>
+  <h1>Explore the Future of<br><span>AI Tasks</span></h1>
+  <p>Discover online task opportunities, improve your skills, and explore the world of artificial intelligence.</p>
+  <div class="actions">
+    <button class="btn" onclick="showAccount('signup')">Create Your Account</button>
+    <button class="btn outline" onclick="document.getElementById('tasks').scrollIntoView({behavior:'smooth'})">Explore Tasks</button>
   </div>
-
-  <section class="section">
-    <h2>How It Works</h2>
-    <div class="grid">
-      <div class="card">
-        <h3>01. Create Account</h3>
-        <p>Register with your email address and create your account.</p>
-      </div>
-      <div class="card">
-        <h3>02. Complete Tasks</h3>
-        <p>Explore AI writing, voice listening and other task categories.</p>
-      </div>
-      <div class="card">
-        <h3>03. Track Progress</h3>
-        <p>Check your account dashboard for platform updates.</p>
-      </div>
-    </div>
-  </section>
-
-  <div class="notice">
-    EARNWITHAI is currently under development. Task payments,
-    referral rewards and withdrawals are not active yet.
-    Never pay anyone to create an account.
-  </div>
-</main>
-
-<section class="dashboard" id="dashboard">
-  <div class="dashhead">
-    <div>
-      <div class="green">YOUR ACCOUNT</div>
-      <h1>Dashboard</h1>
-    </div>
-    <button class="btn2" id="logoutBtn">Logout</button>
-  </div>
-
-  <div class="userbox">
-    <span class="badge">ACCOUNT ACTIVE</span>
-    <p>Logged in as:</p>
-    <strong id="userEmail"></strong>
-  </div>
-
-  <h2>Welcome to EARNWITHAI</h2>
-  <p>Your account has been created successfully.</p>
-
-  <div class="grid">
-    <div class="card">
-      <h3>Available Tasks</h3>
-      <p>Tasks will be added soon.</p>
-    </div>
-    <div class="card">
-      <h3>My Earnings</h3>
-      <p>Earnings feature is coming soon.</p>
-    </div>
-    <div class="card">
-      <h3>Withdrawals</h3>
-      <p>Withdrawal feature is coming soon.</p>
-    </div>
-  </div>
-
-  <div class="notice">
-    Your dashboard is currently in development.
-    No real balance or payment has been credited.
-  </div>
+</div>
 </section>
 
+<section id="tasks">
+<div class="container">
+<h2 class="section-title">Explore AI Task Categories</h2>
+<p class="section-sub">Discover different types of AI-related activities.</p>
+<div class="cards">
+  <div class="card"><div class="card-icon">🖼️</div><h3>AI Image Evaluation</h3><p>Review and evaluate AI-generated images based on task instructions.</p></div>
+  <div class="card"><div class="card-icon">✍️</div><h3>AI Prompt Writing</h3><p>Practice writing clear and useful prompts for artificial intelligence tools.</p></div>
+  <div class="card"><div class="card-icon">🤖</div><h3>AI Answer Checking</h3><p>Review AI-generated answers and provide feedback according to guidelines.</p></div>
+  <div class="card"><div class="card-icon">🎧</div><h3>Audio Listening</h3><p>Listen to audio samples and complete listening-based activities.</p></div>
+  <div class="card"><div class="card-icon">📝</div><h3>Text Recognition</h3><p>Read text from provided images and complete text recognition activities.</p></div>
+  <div class="card"><div class="card-icon">📚</div><h3>Knowledge Quizzes</h3><p>Complete quizzes and other learning-based activities.</p></div>
+</div>
+</div>
+</section>
+
+<section class="account-section" id="account">
+<div class="container">
+<div class="account-box" id="authBox">
+<h2 class="section-title">Your Account</h2>
+<p class="section-sub">Create an account or log in to continue.</p>
+
+<div class="tabs">
+<button class="tab active" id="signupTab" onclick="showAccount('signup')">Sign Up</button>
+<button class="tab" id="loginTab" onclick="showAccount('login')">Login</button>
+</div>
+
+<form id="authForm">
+<div id="profileFields">
+<div class="form-grid">
+  <div class="field"><label for="fullName">Full Name</label><input id="fullName" type="text" placeholder="Enter your full name"></div>
+  <div class="field"><label for="fatherName">Father's Name</label><input id="fatherName" type="text" placeholder="Enter father's name"></div>
+  <div class="field"><label for="motherName">Mother's Name</label><input id="motherName" type="text" placeholder="Enter mother's name"></div>
+  <div class="field"><label for="dob">Date of Birth</label><input id="dob" type="date"><div class="hint">Please enter your Date of Birth exactly as mentioned in your official documents.</div></div>
+  <div class="field"><label for="mobile">Mobile Number</label><input id="mobile" type="tel" maxlength="10" inputmode="numeric" placeholder="Enter 10-digit mobile number"></div>
+  <div class="field"><label for="pinCode">PIN Code</label><input id="pinCode" type="text" maxlength="6" inputmode="numeric" placeholder="Enter 6-digit PIN code"></div>
+  <div class="field full"><label for="address">Full Address</label><textarea id="address" placeholder="Enter your complete address"></textarea></div>
+</div>
+<div class="notice"><strong>Important Notice:</strong> Please provide accurate and truthful information. You are responsible for ensuring that all information submitted is correct. False or misleading information may result in account suspension.</div>
+</div>
+
+<div class="form-grid">
+<div class="field full"><label for="email">Email Address</label><input id="email" type="email" placeholder="Enter your email address" required></div>
+<div class="field full"><label for="password">Password</label><input id="password" type="password" minlength="6" placeholder="At least 6 characters" required></div>
+</div>
+
+<label class="checkline" id="termsLine"><input type="checkbox" id="agree"><span>I confirm that the information provided is accurate and I agree to the platform terms.</span></label>
+
+<button class="btn submit" id="submitBtn" type="submit">Create Account</button>
+<div class="message" id="authMessage" role="status"></div>
+<p id="forgotLine" style="text-align:center;margin-top:14px;font-size:13px"><a href="#" onclick="showForgot(event)">Forgot your password?</a></p>
+</form>
+
+<div id="forgotBox" class="hidden">
+<h3 style="color:var(--green);margin-bottom:10px">Reset Your Password</h3>
+<p style="color:var(--muted);font-size:13px;margin-bottom:15px">Enter the email address registered with your account. We will send you a password reset link.</p>
+<form id="resetForm">
+<div class="field"><label for="resetEmail">Registered Email Address</label><input id="resetEmail" type="email" placeholder="Enter your registered email" required></div>
+<button class="btn submit" id="resetBtn" type="submit">Send Reset Link</button>
+<div class="message" id="resetMessage" role="status"></div>
+</form>
+<p style="text-align:center;margin-top:15px;font-size:13px"><a href="#" onclick="backToLogin(event)">Back to Login</a></p>
+</div>
+</div>
+
+<div class="account-box dashboard" id="dashboard">
+<h2 class="section-title">My Dashboard</h2>
+<p class="section-sub">Welcome to your EARNWITHAI account.</p>
+<div class="dash-card">
+<h3>Account Profile</h3>
+<div id="profileDisplay"></div>
+</div>
+<div class="dash-card">
+<h3>Account Status</h3>
+<p style="color:var(--muted);font-size:14px">Your account has been created successfully. More platform features will be available as they are developed.</p>
+</div>
+<button class="btn outline submit" onclick="logoutUser()">Logout</button>
+<div class="message" id="dashMessage"></div>
+</div>
+</div>
+</section>
+</main>
+
 <footer>
-  <div class="logo">EARN<span>WITH</span>AI</div>
-  <p>Learn. Complete Tasks. Grow.</p>
-  <p>© 2026 EARNWITHAI. All rights reserved.</p>
+<div class="container">
+<div class="brand">EARNWITHAI</div>
+<p>Secure AI Task Platform</p>
+<p style="margin-top:8px">© 2026 EARNWITHAI. All rights reserved.</p>
+</div>
 </footer>
-</div>
 
-<!-- AUTH MODAL -->
-<div class="modal" id="authModal">
-  <div class="auth-card">
-    <button class="close" id="closeModal">&times;</button>
-
-    <div class="logo">EARN<span>WITH</span>AI</div>
-    <p>Create your account or login to continue.</p>
-
-    <div class="tabs">
-      <button class="tab active" id="loginTab">Login</button>
-      <button class="tab" id="signupTab">Sign Up</button>
-    </div>
-
-    <form id="authForm">
-      <label for="email">Email Address</label>
-      <input id="email" type="email" placeholder="Enter your email" required autocomplete="email">
-
-      <label for="password">Password</label>
-      <input id="password" type="password" placeholder="Enter password" required minlength="6" autocomplete="current-password">
-
-      <div id="captchaArea" class="hidden">
-        <label>Security Check</label>
-        <div class="captcha-row">
-          <div class="captcha" id="captchaText">ABCDE</div>
-          <button type="button" class="refresh" id="refreshCaptcha">Refresh</button>
-        </div>
-        <label for="captchaInput">Enter the code shown above</label>
-        <input id="captchaInput" type="text" placeholder="Enter security code" autocomplete="off">
-      </div>
-
-      <button type="submit" class="btn wide" id="submitBtn">Login</button>
-    </form>
-
-    <div class="msg" id="authMessage"></div>
-
-    <div id="forgotArea">
-      <button class="link" id="forgotBtn">Forgot Password?</button>
-    </div>
-
-    <p id="switchHint" style="font-size:13px">
-      Don't have an account?
-      <button class="link" id="switchSignup">Create Account</button>
-    </p>
-  </div>
-</div>
-
-<!-- FIREBASE SDK -->
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
 
 <script>
-/* FIREBASE CONFIGURATION */
 const firebaseConfig = {
   apiKey: "AIzaSyCJ6FTlT-YOr6gkzthYNdv34XNCIqnWQc4",
   authDomain: "earnwithai-a7a3d.firebaseapp.com",
@@ -299,214 +211,213 @@ const firebaseConfig = {
   measurementId: "G-3YNDEHWVPM"
 };
 
+firebase.initializeApp(firebaseConfig);
+const auth = firebase.auth();
+const db = firebase.firestore();
+let currentMode = "signup";
+
 const $ = id => document.getElementById(id);
 
-let auth = null;
-let currentMode = "login";
-let captchaCode = "";
-
-function setMessage(message,type=""){
-  $("authMessage").textContent = message;
-  $("authMessage").className = "msg " + type;
+function setMessage(id,text,type=""){
+  $(id).className="message "+type;
+  $(id).textContent=text;
 }
 
-function openModal(mode="login"){
-  $("authModal").classList.add("show");
-  setMode(mode);
-}
+function showAccount(mode){
+  currentMode=mode;
+  $("authBox").style.display="block";
+  $("dashboard").style.display="none";
+  $("forgotBox").classList.add("hidden");
+  $("authForm").classList.remove("hidden");
 
-function closeModal(){
-  $("authModal").classList.remove("show");
-  setMessage("");
-}
-
-function makeCaptcha(){
-  const chars = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
-  captchaCode = "";
-  for(let i=0;i<5;i++){
-    captchaCode += chars[Math.floor(Math.random()*chars.length)];
-  }
-  $("captchaText").textContent = captchaCode;
-  $("captchaInput").value = "";
-}
-
-function setMode(mode){
-  currentMode = mode;
-  const signup = mode === "signup";
-
-  $("loginTab").classList.toggle("active",!signup);
+  const signup=mode==="signup";
+  $("profileFields").classList.toggle("hidden",!signup);
+  $("termsLine").classList.toggle("hidden",!signup);
+  $("forgotLine").classList.toggle("hidden",signup);
   $("signupTab").classList.toggle("active",signup);
-  $("captchaArea").classList.toggle("hidden",!signup);
-  $("forgotArea").classList.toggle("hidden",signup);
+  $("loginTab").classList.toggle("active",!signup);
+  $("submitBtn").textContent=signup?"Create Account":"Login";
+  $("authForm").reset();
+  setMessage("authMessage","");
 
-  $("submitBtn").textContent = signup ? "Create Account" : "Login";
-
-  $("password").autocomplete = signup ? "new-password" : "current-password";
-
-  $("switchHint").innerHTML = signup
-    ? 'Already have an account? <button class="link" id="switchLogin">Login</button>'
-    : 'Don\'t have an account? <button class="link" id="switchSignup">Create Account</button>';
-
-  if(signup) makeCaptcha();
-  setMessage("");
-}
-
-function showDashboard(user){
-  $("publicPage").classList.add("hidden");
-  $("dashboard").classList.add("show");
-  $("headerAuth").classList.add("hidden");
-  $("userEmail").textContent = user.email || "User";
-  closeModal();
-}
-
-function showPublicPage(){
-  $("publicPage").classList.remove("hidden");
-  $("dashboard").classList.remove("show");
-  $("headerAuth").classList.remove("hidden");
-}
-
-function friendlyError(error){
-  const code = error.code || "";
-  const messages = {
-    "auth/email-already-in-use":"This email is already registered. Please login.",
-    "auth/invalid-email":"Please enter a valid email address.",
-    "auth/weak-password":"Password must be at least 6 characters.",
-    "auth/user-not-found":"No account found with this email.",
-    "auth/wrong-password":"Incorrect password. Please try again.",
-    "auth/invalid-credential":"Incorrect email or password.",
-    "auth/too-many-requests":"Too many attempts. Please try again later.",
-    "auth/network-request-failed":"Network error. Check your internet connection.",
-    "auth/operation-not-allowed":"Email/Password login is not enabled in Firebase.",
-    "auth/unauthorized-domain":"This website domain is not authorized in Firebase."
-  };
-  return messages[code] || error.message || "Something went wrong. Please try again.";
-}
-
-/* INITIALIZE FIREBASE */
-try{
-  firebase.initializeApp(firebaseConfig);
-  auth = firebase.auth();
-  auth.onAuthStateChanged(user=>{
-    if(user){
-      showDashboard(user);
-    }else{
-      showPublicPage();
-    }
+  document.querySelectorAll("#profileFields input,#profileFields textarea").forEach(field=>{
+    field.required=signup;
+    field.disabled=!signup;
   });
-}catch(error){
-  console.error("Firebase initialization error:",error);
-  showPublicPage();
+  $("agree").required=signup;
+  $("dob").max=new Date().toISOString().split("T")[0];
+  $("account").scrollIntoView({behavior:"smooth"});
 }
 
-/* OPEN AND CLOSE */
-$("headerAuth").addEventListener("click",()=>openModal("login"));
-$("heroLogin").addEventListener("click",()=>openModal("login"));
-$("heroSignup").addEventListener("click",()=>openModal("signup"));
-$("closeModal").addEventListener("click",closeModal);
+function showForgot(event){
+  event.preventDefault();
+  $("authForm").classList.add("hidden");
+  $("forgotBox").classList.remove("hidden");
+  $("resetEmail").value=$("email").value.trim();
+  setMessage("resetMessage","");
+}
 
-$("authModal").addEventListener("click",event=>{
-  if(event.target === $("authModal")) closeModal();
-});
+function backToLogin(event){
+  event.preventDefault();
+  showAccount("login");
+}
 
-/* TABS */
-$("loginTab").addEventListener("click",()=>setMode("login"));
-$("signupTab").addEventListener("click",()=>setMode("signup"));
+function validateSignup(){
+  const ids=["fullName","fatherName","motherName","dob","mobile","pinCode","address"];
+  for(const id of ids){
+    if(!$(id).value.trim()) throw new Error("Please complete all profile fields.");
+  }
+  if(!/^[0-9]{10}$/.test($("mobile").value.trim()))
+    throw new Error("Please enter a valid 10-digit mobile number.");
+  if(!/^[0-9]{6}$/.test($("pinCode").value.trim()))
+    throw new Error("Please enter a valid 6-digit PIN code.");
+  const birth=new Date($("dob").value+"T00:00:00");
+  if(!Number.isFinite(birth.getTime())||birth>new Date())
+    throw new Error("Please enter a valid Date of Birth.");
+  if(!$("agree").checked)
+    throw new Error("Please accept the terms and confirm your information.");
+}
 
-$("switchHint").addEventListener("click",event=>{
-  if(event.target.id === "switchSignup") setMode("signup");
-  if(event.target.id === "switchLogin") setMode("login");
-});
+function getProfile(){
+  return {
+    fullName:$("fullName").value.trim(),
+    fatherName:$("fatherName").value.trim(),
+    motherName:$("motherName").value.trim(),
+    dob:$("dob").value,
+    mobile:$("mobile").value.trim(),
+    pinCode:$("pinCode").value.trim(),
+    address:$("address").value.trim()
+  };
+}
 
-$("refreshCaptcha").addEventListener("click",makeCaptcha);
-
-/* LOGIN AND SIGNUP */
 $("authForm").addEventListener("submit",async event=>{
   event.preventDefault();
-
-  if(!auth){
-    setMessage("Firebase could not start. Please check your Firebase configuration.","error");
-    return;
-  }
-
-  const email = $("email").value.trim();
-  const password = $("password").value;
-
-  if(!email || !password){
-    setMessage("Please enter your email and password.","error");
-    return;
-  }
-
-  if(password.length < 6){
-    setMessage("Password must be at least 6 characters.","error");
-    return;
-  }
-
-  if(currentMode === "signup"){
-    const enteredCaptcha = $("captchaInput").value.trim().toUpperCase();
-
-    if(enteredCaptcha !== captchaCode){
-      setMessage("Incorrect security code. Please try again.","error");
-      makeCaptcha();
-      return;
-    }
-  }
-
-  $("submitBtn").disabled = true;
-  $("submitBtn").textContent = "Please wait...";
-  setMessage("");
+  const btn=$("submitBtn");
+  btn.disabled=true;
+  btn.textContent="Please wait...";
+  setMessage("authMessage","");
 
   try{
-    if(currentMode === "signup"){
-      await auth.createUserWithEmailAndPassword(email,password);
-      setMessage("Account created successfully!","success");
+    const email=$("email").value.trim();
+    const password=$("password").value;
+
+    if(currentMode==="signup"){
+      validateSignup();
+      const profile=getProfile();
+      const credential=await auth.createUserWithEmailAndPassword(email,password);
+
+      try{
+        await db.collection("users").doc(credential.user.uid).set({
+          ...profile,
+          email:email,
+          createdAt:firebase.firestore.FieldValue.serverTimestamp()
+        });
+        setMessage("authMessage","Your account has been created successfully!","success");
+        await showDashboard(credential.user);
+      }catch(profileError){
+        setMessage("authMessage","Your login account was created, but profile saving failed. Please do not sign up again. Database rules may need configuration. "+profileError.message,"error");
+      }
     }else{
       await auth.signInWithEmailAndPassword(email,password);
-      setMessage("Login successful!","success");
+      setMessage("authMessage","Login successful.","success");
     }
   }catch(error){
-    setMessage(friendlyError(error),"error");
-    if(currentMode === "signup") makeCaptcha();
+    let message=error.message||"Something went wrong.";
+    if(error.code==="auth/email-already-in-use")message="This email is already registered. Please log in.";
+    if(error.code==="auth/invalid-email")message="Please enter a valid email address.";
+    if(error.code==="auth/weak-password")message="Please use a stronger password.";
+    if(error.code==="auth/invalid-credential"||error.code==="auth/wrong-password")message="Incorrect email or password.";
+    if(error.code==="auth/network-request-failed")message="Network error. Please check your connection.";
+    setMessage("authMessage",message,"error");
   }finally{
-    $("submitBtn").disabled = false;
-    $("submitBtn").textContent =
-      currentMode === "signup" ? "Create Account" : "Login";
+    btn.disabled=false;
+    btn.textContent=currentMode==="signup"?"Create Account":"Login";
   }
 });
 
-/* PASSWORD RESET */
-$("forgotBtn").addEventListener("click",async()=>{
-  if(!auth){
-    setMessage("Firebase is not connected.","error");
-    return;
-  }
+$("resetForm").addEventListener("submit",async event=>{
+  event.preventDefault();
+  const btn=$("resetBtn");
+  const email=$("resetEmail").value.trim();
 
-  const email = $("email").value.trim();
-
-  if(!email){
-    setMessage("Enter your email address first.","error");
-    $("email").focus();
-    return;
-  }
+  btn.disabled=true;
+  btn.textContent="Sending...";
+  setMessage("resetMessage","");
 
   try{
     await auth.sendPasswordResetEmail(email);
-    setMessage("Password reset email sent. Check your inbox.","success");
+    setMessage("resetMessage","If an account exists for this email, a password reset link has been sent. Please check your inbox and spam folder.","success");
   }catch(error){
-    setMessage(friendlyError(error),"error");
+    let message="Unable to process the request. Please try again later.";
+    if(error.code==="auth/invalid-email")message="Please enter a valid email address.";
+    if(error.code==="auth/too-many-requests")message="Too many attempts. Please try again later.";
+    if(error.code==="auth/network-request-failed")message="Network error. Please check your internet connection.";
+    setMessage("resetMessage",message,"error");
+  }finally{
+    btn.disabled=false;
+    btn.textContent="Send Reset Link";
   }
 });
 
-/* LOGOUT */
-$("logoutBtn").addEventListener("click",async()=>{
-  if(!auth) return;
+async function showDashboard(user){
+  $("authBox").style.display="none";
+  $("dashboard").style.display="block";
+  $("profileDisplay").textContent="Loading profile...";
 
   try{
-    await auth.signOut();
-    showPublicPage();
+    const doc=await db.collection("users").doc(user.uid).get();
+    if(!doc.exists){
+      $("profileDisplay").textContent="Your profile information is not available yet.";
+      return;
+    }
+
+    const data=doc.data();
+    const rows=[
+      ["Full Name",data.fullName],
+      ["Father's Name",data.fatherName],
+      ["Mother's Name",data.motherName],
+      ["Date of Birth",data.dob],
+      ["Mobile Number",data.mobile],
+      ["Full Address",data.address],
+      ["PIN Code",data.pinCode],
+      ["Email Address",data.email||user.email]
+    ];
+
+    $("profileDisplay").replaceChildren();
+    rows.forEach(([label,value])=>{
+      const line=document.createElement("div");
+      line.className="profile-line";
+      const strong=document.createElement("strong");
+      strong.textContent=label+":";
+      const span=document.createElement("span");
+      span.textContent=value||"Not available";
+      line.append(strong,span);
+      $("profileDisplay").appendChild(line);
+    });
   }catch(error){
-    alert(friendlyError(error));
+    $("profileDisplay").textContent="Could not load profile. Please check your Firestore security rules.";
+  }
+}
+
+auth.onAuthStateChanged(user=>{
+  if(user)showDashboard(user);
+  else{
+    $("dashboard").style.display="none";
+    $("authBox").style.display="block";
   }
 });
+
+async function logoutUser(){
+  try{
+    await auth.signOut();
+    showAccount("login");
+    setMessage("dashMessage","You have been logged out.","success");
+  }catch(error){
+    setMessage("dashMessage",error.message,"error");
+  }
+}
+
+showAccount("signup");
 </script>
 </body>
 </html>
