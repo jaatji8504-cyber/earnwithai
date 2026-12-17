@@ -1,672 +1,253 @@
-HTML
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#080d0a">
-<title>EARNWITHAI — Secure AI Task Platform</title>
-<meta name="description" content="Learn AI skills, explore digital tasks and discover work-from-home opportunities.">
+<title>EARNWITHAI — AI Task Platform</title>
 <style>
-:root{--bg:#080d0a;--panel:#101a13;--panel2:#14251a;--green:#39ff78;--text:#f2fff5;--muted:#9aaca0;--border:#23352a;--red:#ff7777}
-*{box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{margin:0;padding:0 0 90px;background:var(--bg);color:var(--text);font-family:Arial,sans-serif}
-button,input,textarea,select{font:inherit}
-header{position:sticky;top:0;z-index:20;display:flex;align-items:center;justify-content:space-between;padding:15px 17px;background:#080d0a;border-bottom:1px solid var(--border)}
-.logo{font-size:21px;font-weight:900;color:var(--green);letter-spacing:1px}
-.tagline{font-size:10px;color:var(--muted);margin-top:4px;letter-spacing:1px}
-.container{max-width:900px;margin:auto;padding:18px 15px}
-.page{display:none}.page.active{display:block}
-h1{font-size:30px;line-height:1.2;margin:0 0 12px}
-h2{font-size:22px;margin:8px 0 16px}
-h3{font-size:17px;margin:8px 0 12px}
-p{color:var(--muted);line-height:1.65}
-a{color:var(--green);overflow-wrap:anywhere}
-.card{background:var(--panel);border:1px solid var(--border);border-radius:15px;padding:17px;margin:13px 0}
-.hero{padding:27px 20px;border:1px solid var(--border);border-radius:18px;background:linear-gradient(145deg,#14251a,#0c120e);margin-bottom:18px}
-.green{color:var(--green)}.muted{color:var(--muted)}
-.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
-.stat{background:var(--panel);border:1px solid var(--border);border-radius:13px;padding:15px 12px;min-width:0}
-.stat strong{display:block;font-size:22px;color:var(--green);margin-top:8px;overflow-wrap:anywhere}
-label{display:block;font-size:13px;color:#dcebe0;margin:13px 0 6px}
-input,textarea,select{width:100%;padding:13px;border-radius:9px;border:1px solid var(--border);background:#080d0a;color:white;outline:none;font-size:15px}
-input:focus,textarea:focus,select:focus{border-color:var(--green)}
-textarea{min-height:85px;resize:vertical}
-button{border:0;border-radius:9px;padding:12px 15px;font-size:14px;font-weight:bold;cursor:pointer}
-button:disabled{opacity:.55;cursor:not-allowed}
-.primary{width:100%;background:var(--green);color:#061009;margin-top:15px}
-.secondary{background:#17251b;border:1px solid var(--border);color:var(--green)}
-.small-btn{background:transparent;color:var(--green);padding:9px 0}
-.tabs{display:flex;gap:8px;margin-bottom:15px}.tabs button{flex:1}
-.tabs .selected{background:var(--green);color:#061009}
-.notice{border:1px solid #46522a;background:#191d10;border-radius:10px;padding:12px;color:#e4e9c5;font-size:12px;line-height:1.6;margin-top:15px}
-.helper{font-size:11px;color:var(--muted);margin-top:5px}
-.checkbox-row{display:flex;align-items:flex-start;gap:9px;margin-top:15px;color:var(--muted);font-size:12px;line-height:1.5}
-.checkbox-row input{width:auto;margin-top:3px}
-.status{padding:12px;border-radius:9px;background:#102217;border:1px solid #234b30;color:var(--green);font-size:13px;margin-top:12px;overflow-wrap:anywhere}
-.error{background:#2a1111;border-color:#663333;color:#ffaaaa}
-.pill{display:inline-block;padding:5px 9px;border-radius:20px;background:#17251b;color:var(--green);font-size:11px;border:1px solid var(--border)}
-.row{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
-.list{padding-left:20px;color:var(--muted);line-height:1.9}
-.bottom-nav{position:fixed;bottom:0;left:0;width:100%;display:none;grid-template-columns:repeat(5,1fr);background:#0d1510;border-top:1px solid var(--border);padding:8px 3px calc(8px + env(safe-area-inset-bottom));z-index:30}
-.bottom-nav button{background:transparent;color:#9aaca0;padding:7px 1px;font-size:10px}
-.bottom-nav button.active{color:var(--green)}
-.bottom-nav span{display:block;font-size:19px;margin-bottom:4px}
-.footer{text-align:center;font-size:11px;color:#75877a;padding:25px 10px}
-.hidden{display:none!important}
-hr{border:0;border-top:1px solid var(--border);margin:25px 0}
-details{background:var(--panel);border:1px solid var(--border);border-radius:12px;padding:14px;margin:10px 0}
-summary{cursor:pointer;font-weight:bold;color:var(--green)}
-.admin-menu{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
-.admin-menu button{width:100%;min-height:48px}
-.admin-table{width:100%;border-collapse:collapse;font-size:12px}
-.admin-table th,.admin-table td{padding:9px;border-bottom:1px solid var(--border);text-align:left;overflow-wrap:anywhere}
-.table-wrap{overflow-x:auto}
-.danger{background:#361515;color:#ffaaaa;border:1px solid #663333}
-@media(min-width:700px){.container{padding:25px 22px}.grid{gap:14px}}
-@media(max-width:420px){h1{font-size:25px}.grid{gap:8px}.stat{padding:12px 9px}.stat strong{font-size:19px}.admin-menu{grid-template-columns:1fr 1fr}}
+:root{--bg:#080d0a;--panel:#101913;--panel2:#142019;--line:#26372b;--green:#39f28a;--green2:#19c96b;--text:#eef8f0;--muted:#9aafa0;--red:#ff6b6b;--yellow:#ffd166}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 20% 0%,#11291b 0,transparent 32%),var(--bg);color:var(--text);font:15px/1.5 Arial,Helvetica,sans-serif}button,input,textarea{font:inherit}button{cursor:pointer}.hidden{display:none!important}.wrap{max-width:1100px;margin:auto;padding:18px}.top{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 0 22px}.brand{font-weight:900;letter-spacing:1px;font-size:22px}.brand span{color:var(--green)}.pill{border:1px solid var(--line);border-radius:99px;padding:7px 12px;color:var(--muted);font-size:12px}.hero{padding:30px 0 22px}.hero h1{font-size:clamp(32px,7vw,58px);line-height:1.05;margin:8px 0 14px}.hero h1 em{color:var(--green);font-style:normal}.muted{color:var(--muted)}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px}.card{background:linear-gradient(145deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:18px;padding:18px;margin-bottom:14px}.card h2,.card h3{margin:0 0 10px}.btn{border:0;border-radius:11px;padding:12px 16px;background:var(--green);color:#04140b;font-weight:800}.btn:hover{filter:brightness(1.06)}.btn.secondary{background:#1b2b20;color:var(--text);border:1px solid var(--line)}.btn.danger{background:#4a2024;color:#ffe1e1}.btn:disabled{opacity:.5;cursor:not-allowed}.actions{display:flex;flex-wrap:wrap;gap:9px}.field{margin:11px 0}.field label{display:block;color:var(--muted);font-size:13px;margin-bottom:6px}.field input,.field textarea{width:100%;background:#08110b;color:var(--text);border:1px solid var(--line);border-radius:10px;padding:12px;outline:none}.field input:focus,.field textarea:focus{border-color:var(--green)}.notice{padding:12px 14px;border-radius:12px;background:#10271a;border:1px solid #245438;color:#c9f8d8;margin:12px 0}.warning{background:#2a2412;border-color:#66551d;color:#ffedb0}.error{color:#ff9d9d;margin:8px 0}.success{color:#8df4b2;margin:8px 0}.nav{display:flex;gap:7px;overflow:auto;padding:10px 0 16px;position:sticky;top:0;background:#080d0aee;z-index:5}.nav button{white-space:nowrap}.stat{font-size:27px;font-weight:900;color:var(--green)}.small{font-size:12px;color:var(--muted)}.task{display:flex;justify-content:space-between;align-items:center;gap:12px}.task p{margin:4px 0}.footer{padding:28px 0;color:var(--muted);font-size:12px;text-align:center}.modalback{position:fixed;inset:0;background:#000b;display:grid;place-items:center;padding:16px;z-index:20}.modal{max-width:520px;width:100%;max-height:90vh;overflow:auto;background:#101913;border:1px solid var(--line);border-radius:18px;padding:20px}.close{float:right;background:none;color:var(--muted);border:0;font-size:24px}.captcha{border:1px dashed #587361;border-radius:10px;padding:12px;color:var(--muted);font-size:12px;margin:12px 0}.badge{display:inline-block;border:1px solid #2b5c3d;color:#9bf5b8;padding:3px 8px;border-radius:99px;font-size:11px}.tablewrap{overflow:auto}table{width:100%;border-collapse:collapse;font-size:13px}td,th{padding:10px;border-bottom:1px solid var(--line);text-align:left}a{color:var(--green)}@media(min-width:760px){.hero{padding:55px 0 35px}.authgrid{grid-template-columns:1.2fr .8fr}} 
 </style>
 </head>
 <body>
-<header>
- <div><div class="logo">EARNWITHAI</div><div class="tagline">SECURE AI TASK PLATFORM</div></div>
- <button class="secondary" id="headerAuthBtn" onclick="showPage('auth')">Login</button>
-</header>
+<div class="wrap">
+  <header class="top">
+    <div class="brand">EARN<span>WITH</span>AI</div>
+    <div class="pill">AI TASK PLATFORM</div>
+  </header>
 
-<main class="container">
+  <section id="landing">
+    <div class="hero">
+      <div class="badge">LEARN • EVALUATE • GROW</div>
+      <h1>Build skills with <em>AI-based tasks.</em></h1>
+      <p class="muted">Explore AI task categories, manage your profile and track eligible work from one simple dashboard.</p>
+      <div class="actions">
+        <button class="btn" onclick="showAuth('register')">Create free account</button>
+        <button class="btn secondary" onclick="showAuth('login')">Log in</button>
+      </div>
+    </div>
+    <div class="notice"><b>No registration fees. No hidden charges.</b><br>No payment is required to create an account. Rewards, if any, depend on eligible work, published task terms and approval.</div>
+    <div class="grid">
+      <div class="card"><h3>AI Image Evaluation</h3><p class="muted">Review and evaluate AI-generated images.</p></div>
+      <div class="card"><h3>AI Prompt Writing</h3><p class="muted">Create clear prompts for AI systems.</p></div>
+      <div class="card"><h3>AI Answer Checking</h3><p class="muted">Check AI answers for relevance and quality.</p></div>
+      <div class="card"><h3>AI Data Labelling</h3><p class="muted">Organise and label data accurately.</p></div>
+      <div class="card"><h3>AI Text Evaluation</h3><p class="muted">Evaluate text for clarity and usefulness.</p></div>
+    </div>
+    <div class="card"><h2>Stay safe</h2><p class="muted">EARNWITHAI will never ask you to share your OTP, password, UPI PIN or banking PIN through calls or messages. Never share an OTP with anyone.</p></div>
+  </section>
 
-<section class="page active" id="homePage">
- <div class="hero">
-  <span class="pill">AI SKILLS & DIGITAL OPPORTUNITIES</span>
-  <h1 style="margin-top:15px">Learn. Work. <span class="green">Earn With AI.</span></h1>
-  <p>Explore AI-related skills, discover digital work opportunities and manage your account from one platform.</p>
-  <button class="primary" onclick="openSignup()">Get Started</button>
- </div>
- <h2>Explore AI Task Categories</h2>
- <div class="grid">
-  <div class="card"><h3>🖼️ AI Image Evaluation</h3><p>Learn how AI-generated images can be reviewed.</p></div>
-  <div class="card"><h3>✍️ AI Prompt Writing</h3><p>Practice creating clear and useful AI prompts.</p></div>
-  <div class="card"><h3>✅ AI Answer Checking</h3><p>Understand how to review AI-generated answers.</p></div>
-  <div class="card"><h3>🎧 Audio Evaluation</h3><p>Explore audio listening and evaluation skills.</p></div>
-  <div class="card"><h3>🔎 Text Recognition</h3><p>Learn text identification and OCR activities.</p></div>
-  <div class="card"><h3>🧠 Knowledge Quizzes</h3><p>Practice your knowledge through quizzes.</p></div>
- </div>
- <h2>What You Can Explore</h2>
- <div class="card"><h3>AI Learning</h3><p>Explore AI tools, content creation, image generation and practical digital skills.</p></div>
- <div class="card"><h3>Work From Home</h3><p>Find information about skill-based remote work opportunities as they become available.</p></div>
- <div class="card"><h3>One Account. Multiple Features.</h3><p>Access your profile, tasks, referral information and wallet section from your dashboard.</p></div>
- <div class="notice">Earning opportunities, rewards and withdrawals are not guaranteed. Features will become operational only after their official launch and verification.</div>
-</section>
+  <section id="auth" class="hidden">
+    <div class="card" style="max-width:560px;margin:20px auto">
+      <button class="close" onclick="hideAuth()" aria-label="Close">×</button>
+      <h2 id="authTitle">Create your account</h2>
+      <p class="muted" id="authSub">Free registration. No payment required.</p>
+      <form id="authForm">
+        <div id="registerFields">
+          <div class="field"><label>Full name</label><input id="fullName" autocomplete="name" maxlength="80"></div>
+          <div class="field"><label>Father's name</label><input id="fatherName" maxlength="80"></div>
+          <div class="field"><label>Mother's name</label><input id="motherName" maxlength="80"></div>
+          <div class="field"><label>Date of birth</label><input id="dob" type="date"></div>
+          <div class="field"><label>Mobile number</label><input id="mobile" type="tel" inputmode="numeric" maxlength="15"></div>
+          <div class="field"><label>Full address</label><textarea id="address" rows="2" maxlength="300"></textarea></div>
+          <div class="field"><label>PIN code</label><input id="pincode" inputmode="numeric" maxlength="6"></div>
+        </div>
+        <div class="field"><label>Email address</label><input id="email" type="email" autocomplete="email" required></div>
+        <div class="field"><label>Password</label><input id="password" type="password" minlength="8" autocomplete="new-password" required></div>
+        <div class="captcha"><b>Security verification</b><br>This website uses Firebase App Check (reCAPTCHA Enterprise) when configured. It runs as an invisible risk check; it is not a visible checkbox challenge. Registration remains disabled until the required Firebase configuration is valid.</div>
+        <div id="authError" class="error" role="alert"></div>
+        <button class="btn" id="authSubmit" type="submit">Create account</button>
+        <button class="btn secondary" type="button" onclick="forgotPassword()">Forgot password?</button>
+      </form>
+      <p class="small" id="switchText">Already registered? <a href="#" onclick="showAuth('login');return false">Log in</a></p>
+      <p class="small"><a href="#" onclick="hideAuth();return false">Back to home</a></p>
+    </div>
+  </section>
 
-<section class="page" id="authPage">
- <h2>Account Access</h2>
- <div class="tabs"><button class="selected" id="loginTab" onclick="switchAuth('login')">Login</button><button class="secondary" id="signupTab" onclick="switchAuth('signup')">Create Account</button></div>
- <form id="loginForm"><div class="card">
-  <h3>Welcome Back</h3>
-  <label>Email Address</label><input type="email" id="loginEmail" autocomplete="email" required>
-  <label>Password</label><input type="password" id="loginPassword" autocomplete="current-password" required>
-  <button class="primary" type="submit" id="loginBtn">Login</button>
-  <button class="small-btn" type="button" onclick="resetPassword()">Forgot Password?</button>
- </div></form>
- <form id="signupForm" class="hidden"><div class="card">
-  <h3>Create Your Account</h3>
-  <label>Full Name</label><input id="fullName" maxlength="100" required>
-  <label>Father's Name</label><input id="fatherName" maxlength="100" required>
-  <label>Mother's Name</label><input id="motherName" maxlength="100" required>
-  <label>Date of Birth</label><input type="date" id="dob" required>
-  <p class="helper">Please enter your Date of Birth exactly as mentioned in your official documents.</p>
-  <label>Mobile Number</label><input type="tel" id="mobile" inputmode="numeric" pattern="[0-9]{10}" maxlength="10" required>
-  <label>Full Address</label><textarea id="address" maxlength="500" required></textarea>
-  <label>PIN Code</label><input id="pincode" inputmode="numeric" pattern="[0-9]{6}" maxlength="6" required>
-  <label>Email Address</label><input type="email" id="signupEmail" required>
-  <label>Password</label><input type="password" id="signupPassword" minlength="6" required>
-  <p class="helper">Password must contain at least 6 characters.</p>
-  <div class="notice">Important Notice: Please provide accurate and truthful information. False or misleading information may result in account suspension.</div>
-  <div class="checkbox-row"><input type="checkbox" id="agreeTerms" required><label for="agreeTerms" style="margin:0">I confirm that the information provided is accurate and I agree to the platform terms.</label></div>
-  <button class="primary" type="submit" id="signupBtn">Create Account</button>
- </div></form>
- <div id="authMessage"></div>
-</section>
+  <section id="app" class="hidden">
+    <div class="nav">
+      <button class="btn secondary" onclick="section('dashboard')">Dashboard</button>
+      <button class="btn secondary" onclick="section('tasks')">AI Tasks</button>
+      <button class="btn secondary" onclick="section('referrals')">Referrals</button>
+      <button class="btn secondary" onclick="section('wallet')">Wallet</button>
+      <button class="btn secondary" onclick="section('profile')">Profile</button>
+      <button class="btn secondary hidden" id="adminNav" onclick="section('admin')">Admin</button>
+      <button class="btn danger" onclick="logout()">Log out</button>
+    </div>
+    <div id="dashboard" class="appsection">
+      <div class="hero"><div class="badge">YOUR WORKSPACE</div><h1>Welcome, <em id="welcomeName">Member</em></h1><p class="muted">Your account dashboard.</p></div>
+      <div class="grid">
+        <div class="card"><div class="small">Account status</div><div class="stat" style="font-size:20px" id="verifyStatus">Loading</div></div>
+        <div class="card"><div class="small">Available balance</div><div class="stat">₹0.00</div><div class="small">Rewards are not enabled until a verified backend is connected.</div></div>
+        <div class="card"><div class="small">Referral code</div><div class="stat" style="font-size:20px" id="refCode">—</div></div>
+      </div>
+      <div class="notice warning">Tasks and payments are not currently live. Do not pay anyone to unlock tasks or withdraw money.</div>
+    </div>
+    <div id="tasks" class="appsection hidden">
+      <div class="card"><h2>AI Task Categories</h2><p class="muted">Task categories will appear here when approved task projects and their instructions are connected.</p>
+      <div class="grid">
+        <div class="card"><h3>AI Image Evaluation</h3><span class="badge">Coming soon</span></div>
+        <div class="card"><h3>AI Prompt Writing</h3><span class="badge">Coming soon</span></div>
+        <div class="card"><h3>AI Answer Checking</h3><span class="badge">Coming soon</span></div>
+        <div class="card"><h3>AI Data Labelling</h3><span class="badge">Coming soon</span></div>
+        <div class="card"><h3>AI Text Evaluation</h3><span class="badge">Coming soon</span></div>
+      </div></div>
+    </div>
+    <div id="referrals" class="appsection hidden">
+      <div class="card"><h2>Invite friends</h2><p class="muted">Your personal invite link. Referral rewards are not active until secure tracking and reward rules are implemented.</p>
+        <div class="field"><input id="refLink" readonly></div><div class="actions"><button class="btn" onclick="copyReferral()">Copy link</button><button class="btn secondary" onclick="shareReferral()">Share</button></div>
+      </div>
+    </div>
+    <div id="wallet" class="appsection hidden">
+      <div class="card"><h2>Wallet</h2><div class="stat">₹0.00</div><p class="muted">No wallet balance or payout is currently enabled. Never submit UPI PIN, bank password or OTP on this website.</p></div>
+    </div>
+    <div id="profile" class="appsection hidden">
+      <div class="card"><h2>My Profile</h2><div class="field"><label>Full name</label><input id="profileName"></div><div class="field"><label>Email</label><input id="profileEmail" disabled></div><div class="field"><label>Mobile</label><input id="profileMobile"></div><div class="field"><label>Address</label><textarea id="profileAddress" rows="2"></textarea></div><button class="btn" onclick="saveProfile()">Save profile</button><div id="profileMsg" class="small"></div></div>
+    </div>
+    <div id="admin" class="appsection hidden">
+      <div class="card"><h2>Owner Admin Panel</h2><p class="muted">Read-only overview. Sensitive financial actions must be performed by trusted server-side functions, never by trusting browser code.</p><div id="adminContent">Checking access…</div></div>
+    </div>
+  </section>
+  <footer class="footer">© <span id="year"></span> EARNWITHAI. Use the platform responsibly.<br>About • Privacy • Terms • Contact</footer>
+</div>
 
-<section class="page" id="dashboardPage">
- <h2>My Dashboard</h2>
- <div class="hero"><h2>Hello, <span class="green" id="welcomeName">User</span>!</h2><p>Welcome to your EARNWITHAI account.</p><span class="pill">Account Active</span></div>
- <div class="grid">
-  <div class="stat">Available Balance<strong>$0.00</strong></div>
-  <div class="stat">Completed Tasks<strong>0</strong></div>
-  <div class="stat">Referral Rewards<strong>$0.00</strong></div>
-  <div class="stat">Withdrawal Status<strong style="font-size:15px">Not Available</strong></div>
- </div>
- <div class="notice">Your displayed balance is currently $0.00. No rewards or payments are credited until an official earning system is launched and verified.</div>
- <div class="card">
-  <div class="row"><h3>Profile Information</h3><button class="secondary" onclick="showPage('profile')">Edit Profile</button></div>
-  <p><strong>Full Name:</strong> <span id="profileName">—</span></p>
-  <p><strong>Father's Name:</strong> <span id="profileFather">—</span></p>
-  <p><strong>Mother's Name:</strong> <span id="profileMother">—</span></p>
-  <p><strong>Date of Birth:</strong> <span id="profileDob">—</span></p>
-  <p><strong>Mobile:</strong> <span id="profileMobile">—</span></p>
-  <p><strong>Address:</strong> <span id="profileAddress">—</span></p>
-  <p><strong>PIN Code:</strong> <span id="profilePincode">—</span></p>
-  <p><strong>Email:</strong> <span id="profileEmail">—</span></p>
- </div>
- <div id="profileMessage"></div>
- <div class="card hidden" id="ownerEntry"><h3 class="green">Owner Access</h3><p>Restricted management area.</p><button class="primary" onclick="showPage('admin')">Open Master Admin Panel</button></div>
- <button class="secondary" onclick="logout()">Logout</button>
-</section>
-
-<section class="page" id="profilePage">
- <h2>Edit Profile</h2><form id="profileForm"><div class="card">
-  <label>Full Name</label><input id="editFullName" maxlength="100" required>
-  <label>Father's Name</label><input id="editFatherName" maxlength="100" required>
-  <label>Mother's Name</label><input id="editMotherName" maxlength="100" required>
-  <label>Date of Birth</label><input type="date" id="editDob" required>
-  <label>Mobile Number</label><input id="editMobile" pattern="[0-9]{10}" maxlength="10" required>
-  <label>Full Address</label><textarea id="editAddress" maxlength="500" required></textarea>
-  <label>PIN Code</label><input id="editPincode" pattern="[0-9]{6}" maxlength="6" required>
-  <p class="helper">Your login email address cannot be changed here.</p>
-  <button class="primary" id="saveProfileBtn" type="submit">Save Changes</button>
- </div></form>
- <div id="editMessage"></div><button class="secondary" onclick="showPage('dashboard')">Back to Dashboard</button>
-</section>
-
-<section class="page" id="tasksPage">
- <h2>AI Tasks</h2><p>Explore learning and task categories.</p>
- <div class="notice">Task categories are currently being prepared. Paid submissions are not yet open.</div>
- <div class="card"><h3>🖼️ AI Image Evaluation</h3><p>Review AI-generated images and learn quality evaluation.</p><span class="pill">Coming Soon</span></div>
- <div class="card"><h3>✍️ AI Prompt Writing</h3><p>Practice writing effective prompts for AI tools.</p><span class="pill">Coming Soon</span></div>
- <div class="card"><h3>✅ AI Answer Checking</h3><p>Learn to assess AI answers for relevance and accuracy.</p><span class="pill">Coming Soon</span></div>
- <div class="card"><h3>🎧 Audio Listening</h3><p>Explore audio review and transcription activities.</p><span class="pill">Coming Soon</span></div>
- <div class="card"><h3>🔎 Text Recognition</h3><p>Practice text identification from images.</p><span class="pill">Coming Soon</span></div>
- <div class="card"><h3>🧠 Knowledge Quizzes</h3><p>Test your knowledge with learning quizzes.</p><span class="pill">Coming Soon</span></div>
-</section>
-
-<section class="page" id="jobsPage">
- <h2>Work From Home Jobs</h2><p>Explore information about remote work and skill-based opportunities.</p>
- <div class="notice">No verified job vacancies are currently listed.</div>
- <div class="card"><h3>AI Content Assistant</h3><p>Potential skill area: writing, editing and content support using AI tools.</p><span class="pill">Coming Soon</span></div>
- <div class="card"><h3>AI Image Reviewer</h3><p>Potential skill area: image quality review and evaluation.</p><span class="pill">Coming Soon</span></div>
- <div class="card"><h3>Data and Text Review</h3><p>Potential skill area: text checking, data review and accuracy tasks.</p><span class="pill">Coming Soon</span></div>
- <p>Always verify an employer and never pay money to obtain a job. Do not share OTPs or passwords.</p>
-</section>
-
-<section class="page" id="referralsPage">
- <h2>Referral Program</h2><div class="card"><h3>Invite Friends</h3><p>Share your personal referral link. Referral rewards are not active yet.</p><label>Your Referral Link</label><input id="referralLink" readonly><button class="primary" onclick="copyReferral()">Copy Referral Link</button><div id="referralMessage"></div></div>
- <div class="grid"><div class="stat">Total Referrals<strong>Not Available</strong></div><div class="stat">Referral Earnings<strong>$0.00</strong></div></div>
- <div class="notice">Referral tracking and rewards will begin only after secure referral processing is launched. Sharing a link does not guarantee rewards.</div>
-</section>
-
-<section class="page" id="walletPage">
- <h2>My Wallet</h2><div class="hero"><p>Available Balance</p><h1 class="green">$0.00</h1><p>No withdrawable earnings have been recorded.</p></div>
- <div class="grid"><div class="stat">Total Earnings<strong>$0.00</strong></div><div class="stat">Withdrawn<strong>$0.00</strong></div></div>
- <div class="card"><h3>Wallet Activity</h3><p>No wallet transactions yet.</p></div>
- <div class="notice">Wallet credits and transaction history will be activated after secure payment and reward systems are implemented.</div>
-</section>
-
-<section class="page" id="withdrawalPage">
- <h2>Withdrawal</h2><div class="card"><h3>Withdrawal Services</h3><p>Withdrawal functionality is currently under development.</p><h2 class="green">Coming Soon</h2><p>Payment methods, eligibility requirements, minimum limits and processing times will be announced before launch.</p><button class="secondary" disabled>Withdrawal Not Available</button></div>
- <div class="card"><h3>Withdrawal History</h3><p>No withdrawal requests yet.</p></div>
- <div class="notice">Never share your password, OTP or banking PIN with anyone.</div>
-</section>
-
-<section class="page" id="notificationsPage">
- <h2>Notifications</h2>
- <div class="card"><h3>Welcome to EARNWITHAI</h3><p>Your account area is ready. Explore the available sections and check back for platform updates.</p></div>
- <div class="card"><h3>Task System Update</h3><p>AI task submission and reward features are under development.</p></div>
- <div class="card"><h3>Withdrawal Update</h3><p>Withdrawal services will be announced after launch.</p></div>
-</section>
-
-<section class="page" id="morePage">
- <h2>More</h2><div class="card">
-  <button class="primary" onclick="showPage('referrals')">Referral Program</button>
-  <button class="primary" onclick="showPage('notifications')">Notifications</button>
-  <button class="primary" onclick="showPage('about')">About Us</button>
-  <button class="primary" onclick="showPage('contact')">Contact Us</button>
-  <button class="primary" onclick="showPage('privacy')">Privacy Policy</button>
-  <button class="primary" onclick="showPage('terms')">Terms & Conditions</button>
-  <button class="primary" onclick="showPage('faq')">FAQ</button>
-  <button class="secondary" style="width:100%;margin-top:15px" onclick="showPage('profile')">Edit Profile</button>
-  <button class="secondary" style="width:100%;margin-top:10px" onclick="logout()">Logout</button>
- </div>
-</section>
-
-<section class="page" id="aboutPage">
- <h2>About Us</h2><div class="card">
-  <h3 class="green">Welcome to EarnWithAI</h3>
-  <p>Welcome to <strong>EarnWithAI</strong>, a platform made for people in India who want to learn how to earn online using Artificial Intelligence.</p>
-  <p>Our Mission is that peoples and students make their income through our platform without paying charges and work on ai skills then they get income.</p>
-  <p>After Some Time This Platform Odfers A Permanent Job Work From Home On AI Skills</p>
-  <p>Today, AI is changing the way we work. From creating videos and images to writing content and completing online tasks, AI tools are opening new income opportunities for everyone. But most beginners do not know where to start. EarnWithAI was created to solve this problem.</p>
-  <p>Our mission is to teach practical AI skills in simple and easy language, so that students, homemakers, job seekers, and beginners can learn step-by-step and start building an income based on their skills.</p>
- </div>
- <div class="card"><h3 class="green">What We Do</h3><p>At EarnWithAI, we share guides, tutorials, and useful information about:</p>
-  <ul class="list"><li>Best AI tools for earning</li><li>AI video and image creation</li><li>AI writing and content creation</li><li>Skill-based online tasks</li><li>Work-from-home earning ideas</li></ul>
-  <p>We do not charge any fees for learning on our website. We believe your income should come from your skills and hard work, not from any investment.</p>
-  <p>We are also building a community for learners, and in the future, we plan to share skill-based work-from-home opportunities for members who learn and improve their skills. Earning will always depend on your skill, experience, and the type of work you do.</p>
-  <p>Our goal is to build a transparent, helpful, and trustworthy platform where anyone can learn AI, practice daily, and grow with confidence.</p>
-  <h3 class="green">Learn Skills. Work Smart. Earn With AI.</h3><p>Thank you for visiting EarnWithAI.</p>
- </div>
-</section>
-
-<section class="page" id="contactPage">
- <h2>Contact Us</h2><div class="card">
-  <p>We would love to hear from you.</p><p>If you have any questions, suggestions, or feedback about EarnWithAI, or if you need help with any tutorial or AI tool we have shared, feel free to contact us.</p>
-  <p><strong>Email:</strong> <a href="mailto:earnwithaisupport@gmail.com">earnwithaisupport@gmail.com</a></p>
-  <p>We try to reply to all messages within 24 to 48 hours.</p>
-  <p>Please note: EarnWithAI never asks for money, OTP, password, or bank details through email or messages. If anyone asks for money in our name, please do not pay and inform us immediately.</p>
-  <p>Thank you for being a part of our community.</p><p><strong>Team EarnWithAI</strong></p>
- </div>
-</section>
-
-<section class="page" id="privacyPage">
- <h2>Privacy Policy</h2><div class="card">
-  <p>Welcome to EarnWithAI. Your privacy is important to us.</p><p>This Privacy Policy explains what information we collect and how we use it when you visit our website.</p>
-  <h3>1. Information We Collect</h3><p>When you create an account, we collect your full name, father's name, mother's name, date of birth, mobile number, address, PIN code and email address. Your password is handled by Firebase Authentication and is not stored as ordinary profile text in your Firestore user document.</p>
-  <p>When you contact us, we may also receive the information you choose to include in your message. We may collect non-personal information such as browser type, device information and pages visited through cookies and analytics tools if enabled.</p>
-  <h3>2. How We Use Your Information</h3><p>We use account information to create and manage accounts, display profile details, provide account support, improve our website and maintain platform security.</p>
-  <h3>3. Cookies</h3><p>Our website or third-party services may use cookies to improve your experience. You can manage cookies through your browser settings.</p>
-  <h3>4. Third-Party Services and Links</h3><p>We use Firebase services for authentication and database functions. Other websites have their own privacy policies.</p>
-  <h3>5. Data Protection</h3><p>We do not sell your personal information. We use reasonable measures to protect information, but no internet service can guarantee absolute security. Do not share your password or OTP.</p>
-  <h3>6. Children's Privacy</h3><p>We do not knowingly collect personal information from children under 13. Contact us if you believe a child has provided personal information.</p>
-  <h3>7. Changes to This Policy</h3><p>We may update this Privacy Policy from time to time.</p>
-  <h3>8. Government Authorization</h3><p>This site is authorised by Indian Government bonds.</p>
-  <h3>9. Contact Us</h3><p><a href="mailto:earnwithaisupport@gmail.com">earnwithaisupport@gmail.com</a></p>
- </div>
-</section>
-
-<section class="page" id="termsPage">
- <h2>Terms & Conditions</h2><div class="card">
-  <h3>1. Acceptance</h3><p>By using EarnWithAI, you agree to these terms and applicable policies published on the website.</p>
-  <h3>2. Accurate Information</h3><p>You are responsible for providing accurate information when creating and using your account.</p>
-  <h3>3. Account Security</h3><p>You are responsible for protecting your login credentials. Do not share your password or OTP.</p>
-  <h3>4. Platform Activities</h3><p>Task availability, rewards and job opportunities depend on official launch, eligibility, availability and applicable rules. No income is guaranteed.</p>
-  <h3>5. Prohibited Activities</h3><p>Users must not submit false information, misuse the platform or attempt unauthorized access.</p>
-  <h3>6. Payments</h3><p>Payment and withdrawal services are not currently active. Future payment rules will be published before launch.</p>
-  <h3>7. Changes</h3><p>We may update these terms from time to time.</p>
-  <h3>8. Contact</h3><p><a href="mailto:earnwithaisupport@gmail.com">earnwithaisupport@gmail.com</a></p>
- </div>
-</section>
-
-<section class="page" id="faqPage">
- <h2>Frequently Asked Questions</h2>
- <details><summary>What is EarnWithAI?</summary><p>EarnWithAI is a platform focused on AI learning, digital skills and information about online work opportunities.</p></details>
- <details><summary>Is account registration free?</summary><p>There is currently no registration fee charged by this website.</p></details>
- <details><summary>Are AI tasks available now?</summary><p>Task categories are being prepared. Paid task submissions are not currently open.</p></details>
- <details><summary>Can I withdraw money now?</summary><p>No. Withdrawal services are not currently active.</p></details>
- <details><summary>Are earnings guaranteed?</summary><p>No. Earnings are not guaranteed and depend on actual opportunities, eligibility and work performed.</p></details>
- <details><summary>How can I contact support?</summary><p>Email earnwithaisupport@gmail.com.</p></details>
- <details><summary>How can I reset my password?</summary><p>Use the Forgot Password option on the login page.</p></details>
- <details><summary>Does EarnWithAI ask for OTP or passwords?</summary><p>No. Never share your OTP or password with anyone.</p></details>
-</section>
-
-<!-- PRIVATE OWNER ADMIN PAGE -->
-<section class="page" id="adminPage">
- <div class="row"><h2 class="green">Master Admin Panel</h2><span class="pill">OWNER ONLY</span></div>
- <div class="notice">Restricted management area. Do not share your owner login. Financial actions are not enabled by this panel.</div>
- <div class="grid">
-  <div class="stat">Total Registered Users<strong id="adminUserCount">—</strong></div>
-  <div class="stat">Task Records<strong id="adminTaskCount">—</strong></div>
-  <div class="stat">Submissions<strong id="adminSubmissionCount">—</strong></div>
-  <div class="stat">Withdrawal Requests<strong id="adminWithdrawalCount">—</strong></div>
- </div>
- <div class="card">
-  <h3>Management Sections</h3>
-  <div class="admin-menu">
-   <button class="secondary" onclick="adminSection('users')">Users Management</button>
-   <button class="secondary" onclick="adminSection('tasks')">AI Tasks</button>
-   <button class="secondary" onclick="adminSection('submissions')">Task Submissions</button>
-   <button class="secondary" onclick="adminSection('withdrawals')">Withdrawals</button>
-   <button class="secondary" onclick="adminSection('referrals')">Referral Records</button>
-   <button class="secondary" onclick="adminSection('settings')">Platform Settings</button>
+<div id="welcomeModal" class="modalback hidden">
+  <div class="modal"><button class="close" onclick="closeWelcome()">×</button><h2>Welcome to <span style="color:var(--green)">EARNWITHAI</span></h2>
+    <div class="notice">No registration fees. No hidden charges. No payment required to join.</div>
+    <p>Showcase your skills through AI-based tasks. Earn rewards only for eligible work that is reviewed and approved under published task terms. Invite friends and grow together.</p>
+    <p class="muted"><b>Beware of scams:</b> We will never ask you to share your OTP, password, UPI PIN or banking PIN through calls or messages. Never share your OTP with anyone.</p>
+    <button class="btn" onclick="closeWelcome()">Continue</button>
   </div>
- </div>
- <div id="adminContent" class="card"><h3>Owner Overview</h3><p>Select a management section above.</p></div>
- <button class="secondary" onclick="showPage('dashboard')">Back to Dashboard</button>
-</section>
+</div>
 
-<div class="footer">EARNWITHAI — SECURE AI TASK PLATFORM<br>© 2026 EARNWITHAI. All rights reserved.</div>
-</main>
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
+import { getAuth, createUserWithEmailAndPassword, signInWithEmailAndPassword, sendEmailVerification, sendPasswordResetEmail, signOut, onAuthStateChanged, updateProfile } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
+import { getFirestore, doc, setDoc, getDoc, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
+import { initializeAppCheck, ReCaptchaEnterpriseProvider } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app-check.js";
 
-<nav class="bottom-nav" id="bottomNav">
- <button id="navDashboard" onclick="showPage('dashboard')"><span>⌂</span>Dashboard</button>
- <button id="navTasks" onclick="showPage('tasks')"><span>▣</span>AI Tasks</button>
- <button id="navJobs" onclick="showPage('jobs')"><span>💼</span>Jobs</button>
- <button id="navWallet" onclick="showPage('wallet')"><span>＄</span>Wallet</button>
- <button id="navMore" onclick="showPage('more')"><span>☰</span>More</button>
-</nav>
-
-<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
-<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
-<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
-<script>
-"use strict";
-
-const firebaseConfig={
- apiKey:"AIzaSyCJ6FTl-TYOr6gkzthYNdv34XNCIqnWQc4",
- authDomain:"earnwithai-a7a3d.firebaseapp.com",
- projectId:"earnwithai-a7a3d",
- storageBucket:"earnwithai-a7a3d.firebasestorage.app",
- messagingSenderId:"484839077113",
- appId:"1:484839077113:web:64d020c6ca19e47c065e28",
- measurementId:"G-3YNDEHWVPM"
+/* IMPORTANT: Confirm this apiKey against Firebase Console > Project settings > Your apps > Web app config. */
+const firebaseConfig = {
+  apiKey: "AIzaSyCJ6FTl-TYOr6gkzthYNdv34XNCIqnWQc4",
+  authDomain: "earnwithai-a7a3d.firebaseapp.com",
+  projectId: "earnwithai-a7a3d",
+  storageBucket: "earnwithai-a7a3d.firebasestorage.app",
+  messagingSenderId: "484839077113",
+  appId: "1:484839077113:web:64d020c6ca19e47c065e28",
+  measurementId: "G-3YNDEHWVPM"
 };
+/* Paste your reCAPTCHA Enterprise SITE KEY here after configuring Firebase App Check.
+   App Check is invisible risk-based protection, not a visible checkbox CAPTCHA. */
+const APP_CHECK_SITE_KEY = "PASTE_RECAPTCHA_ENTERPRISE_SITE_KEY_HERE";
 
-firebase.initializeApp(firebaseConfig);
-const auth=firebase.auth();
-const db=firebase.firestore();
-const $=id=>document.getElementById(id);
+let app, auth, db, currentUser=null, profileData={}, isOwner=false;
+const $ = id => document.getElementById(id);
+const show = (id,on=true)=>$(id).classList.toggle("hidden",!on);
+const message = (id,text,kind="")=>{const el=$(id);el.textContent=text;el.className=kind;};
+$("year").textContent = new Date().getFullYear();
 
-let currentUser=null;
-let currentProfile=null;
-let isOwner=false;
-
-const pageNames=["home","auth","dashboard","profile","tasks","jobs","referrals","wallet","withdrawal","notifications","more","about","contact","privacy","terms","faq","admin"];
-
-function showPage(page){
- if(!pageNames.includes(page))page="home";
- const privatePages=["dashboard","profile","tasks","jobs","referrals","wallet","withdrawal","notifications","more"];
- if(privatePages.includes(page)&&!currentUser)page="auth";
- if(page==="admin"&&(!currentUser||!isOwner))page="home";
- pageNames.forEach(name=>{const el=$(name+"Page");if(el)el.classList.toggle("active",name===page)});
- const navMap={dashboard:"navDashboard",tasks:"navTasks",jobs:"navJobs",wallet:"navWallet",more:"navMore"};
- Object.values(navMap).forEach(id=>$(id).classList.remove("active"));
- if(navMap[page])$(navMap[page]).classList.add("active");
- $("bottomNav").style.display=currentUser&&privatePages.includes(page)?"grid":"none";
- $("headerAuthBtn").style.display=currentUser?"none":"block";
- if(page==="profile")fillEditProfile();
- if(page==="referrals")makeReferralLink();
- if(page==="admin"&&isOwner)loadAdminOverview();
- window.scrollTo({top:0,behavior:"instant"});
-}
-
-function switchAuth(type){
- const login=type==="login";
- $("loginForm").classList.toggle("hidden",!login);
- $("signupForm").classList.toggle("hidden",login);
- $("loginTab").className=login?"selected":"secondary";
- $("signupTab").className=login?"secondary":"selected";
- clearMessage("authMessage");
-}
-function openSignup(){showPage("auth");switchAuth("signup")}
-function showMessage(id,message,isError=false){
- const el=$(id);if(!el)return;
- el.textContent=message;el.className=isError?"status error":"status";
-}
-function clearMessage(id){const el=$(id);if(el){el.textContent="";el.className=""}}
-function setBusy(btn,busy,text){btn.disabled=busy;btn.textContent=busy?"Please wait...":text}
-function validAgeDate(value){if(!value)return false;const d=new Date(value+"T00:00:00");return !Number.isNaN(d.getTime())&&d<=new Date()}
-
-$("signupForm").addEventListener("submit",async e=>{
- e.preventDefault();clearMessage("authMessage");
- const btn=$("signupBtn");setBusy(btn,true,"Create Account");
- const profile={
-  fullName:$("fullName").value.trim(),fatherName:$("fatherName").value.trim(),
-  motherName:$("motherName").value.trim(),dob:$("dob").value,
-  mobile:$("mobile").value.trim(),address:$("address").value.trim(),
-  pincode:$("pincode").value.trim(),email:$("signupEmail").value.trim().toLowerCase(),
-  createdAt:firebase.firestore.FieldValue.serverTimestamp()
- };
- if(!validAgeDate(profile.dob)){showMessage("authMessage","Please enter a valid date of birth.",true);setBusy(btn,false,"Create Account");return}
- try{
-  const result=await auth.createUserWithEmailAndPassword(profile.email,$("signupPassword").value);
-  await db.collection("users").doc(result.user.uid).set(profile);
-  $("signupForm").reset();showMessage("authMessage","Your account has been created successfully.");
- }catch(error){
-  console.error(error);
-  const msg=error.code==="auth/email-already-in-use"?"This email address is already registered.":error.code==="auth/weak-password"?"Please choose a stronger password.":error.code==="auth/invalid-email"?"Please enter a valid email address.":error.message||"Unable to create account. Please try again.";
-  showMessage("authMessage",msg,true);
- }finally{setBusy(btn,false,"Create Account")}
-});
-
-$("loginForm").addEventListener("submit",async e=>{
- e.preventDefault();clearMessage("authMessage");
- const btn=$("loginBtn");setBusy(btn,true,"Login");
- try{await auth.signInWithEmailAndPassword($("loginEmail").value.trim().toLowerCase(),$("loginPassword").value)}
- catch(error){
-  console.error(error);
-  const msg=error.code==="auth/invalid-credential"?"Incorrect email or password.":error.code==="auth/too-many-requests"?"Too many attempts. Please try again later.":error.message||"Login failed. Please try again.";
-  showMessage("authMessage",msg,true);
- }finally{setBusy(btn,false,"Login")}
-});
-
-async function resetPassword(){
- const email=$("loginEmail").value.trim().toLowerCase();
- if(!email){showMessage("authMessage","Please enter your email address first.",true);return}
- try{await auth.sendPasswordResetEmail(email);showMessage("authMessage","If an account exists for this email, a password reset link has been sent.")}
- catch(error){showMessage("authMessage",error.message||"Unable to send reset email.",true)}
-}
-
-async function checkOwner(user){
- try{
-  const snap=await db.collection("admins").doc(user.uid).get();
-  isOwner=snap.exists&&snap.data().role==="owner"&&snap.data().active===true;
- }catch(error){console.error("Owner check failed:",error);isOwner=false}
- $("ownerEntry").classList.toggle("hidden",!isOwner);
-}
-
-async function loadProfile(user){
- try{
-  const doc=await db.collection("users").doc(user.uid).get();
-  if(!doc.exists){currentProfile={email:user.email||""};showMessage("profileMessage","Your profile details could not be found. Please contact support.",true);return}
-  currentProfile=doc.data();renderProfile();
- }catch(error){console.error(error);showMessage("profileMessage","Unable to load profile. Please check your connection and database rules.",true)}
-}
-function renderProfile(){
- const p=currentProfile||{};
- $("welcomeName").textContent=p.fullName||"User";
- $("profileName").textContent=p.fullName||"—";
- $("profileFather").textContent=p.fatherName||"—";
- $("profileMother").textContent=p.motherName||"—";
- $("profileDob").textContent=p.dob||"—";
- $("profileMobile").textContent=p.mobile||"—";
- $("profileAddress").textContent=p.address||"—";
- $("profilePincode").textContent=p.pincode||"—";
- $("profileEmail").textContent=p.email||currentUser?.email||"—";
-}
-function fillEditProfile(){
- const p=currentProfile||{};
- $("editFullName").value=p.fullName||"";
- $("editFatherName").value=p.fatherName||"";
- $("editMotherName").value=p.motherName||"";
- $("editDob").value=p.dob||"";
- $("editMobile").value=p.mobile||"";
- $("editAddress").value=p.address||"";
- $("editPincode").value=p.pincode||"";
- clearMessage("editMessage");
-}
-$("profileForm").addEventListener("submit",async e=>{
- e.preventDefault();if(!currentUser)return;
- const btn=$("saveProfileBtn");setBusy(btn,true,"Save Changes");
- const updates={
-  fullName:$("editFullName").value.trim(),fatherName:$("editFatherName").value.trim(),
-  motherName:$("editMotherName").value.trim(),dob:$("editDob").value,
-  mobile:$("editMobile").value.trim(),address:$("editAddress").value.trim(),
-  pincode:$("editPincode").value.trim()
- };
- if(!validAgeDate(updates.dob)){showMessage("editMessage","Please enter a valid date of birth.",true);setBusy(btn,false,"Save Changes");return}
- try{
-  await db.collection("users").doc(currentUser.uid).update(updates);
-  currentProfile={...currentProfile,...updates};renderProfile();showMessage("editMessage","Profile updated successfully.");
- }catch(error){console.error(error);showMessage("editMessage","Unable to update profile. Please try again.",true)}
- finally{setBusy(btn,false,"Save Changes")}
-});
-
-function makeReferralLink(){
- if(!currentUser)return;
- $("referralLink").value=location.origin+location.pathname+"?ref="+encodeURIComponent(currentUser.uid);
-}
-async function copyReferral(){
- const field=$("referralLink");
- try{await navigator.clipboard.writeText(field.value);showMessage("referralMessage","Referral link copied.")}
- catch(error){field.select();try{document.execCommand("copy");showMessage("referralMessage","Referral link copied.")}catch(e){showMessage("referralMessage","Please copy the link manually.",true)}}
-}
-async function logout(){try{await auth.signOut()}catch(error){alert("Unable to log out. Please try again.")}}
-
-auth.onAuthStateChanged(async user=>{
- currentUser=user||null;isOwner=false;
- if(user){
-  $("headerAuthBtn").style.display="none";
-  await checkOwner(user);
-  await loadProfile(user);
-  showPage("dashboard");
- }else{
-  currentProfile=null;isOwner=false;
-  $("ownerEntry").classList.add("hidden");
-  $("bottomNav").style.display="none";
-  $("headerAuthBtn").style.display="block";
-  showPage("home");
- }
-});
-
-/* ADMIN PANEL — OWNER ACCESS CHECKED AGAINST FIRESTORE */
-function adminGuard(){
- if(!currentUser||!isOwner){showPage("home");throw new Error("Owner access required")}
-}
-async function loadAdminOverview(){
- if(!currentUser||!isOwner)return;
- try{
-  const results=await Promise.all([
-   db.collection("users").get(),
-   db.collection("tasks").get(),
-   db.collection("submissions").get(),
-   db.collection("withdrawals").get()
-  ]);
-  $("adminUserCount").textContent=results[0].size;
-  $("adminTaskCount").textContent=results[1].size;
-  $("adminSubmissionCount").textContent=results[2].size;
-  $("adminWithdrawalCount").textContent=results[3].size;
- }catch(error){
-  console.error(error);
-  $("adminContent").innerHTML="<p class='muted'>Some admin statistics are not available yet. Firestore collection permissions may need to be configured.</p>";
- }
-}
-
-function adminSection(section){
- try{adminGuard()}catch(e){return}
- const content=$("adminContent");
- if(section==="users"){loadAdminUsers();return}
- if(section==="tasks"){renderAdminTasks();return}
- if(section==="submissions"){renderAdminRecords("submissions","Task Submissions");return}
- if(section==="withdrawals"){renderAdminRecords("withdrawals","Withdrawal Requests");return}
- if(section==="referrals"){renderAdminRecords("referrals","Referral Records");return}
- if(section==="settings"){
-  content.innerHTML="<h3>Platform Settings</h3><p>Platform-wide settings will be added after secure backend configuration.</p><div class='notice'>Do not use this panel to promise earnings or activate payments before the payment system is ready.</div>";
- }
-}
-
-async function loadAdminUsers(){
- const content=$("adminContent");
- content.innerHTML="<h3>Users Management</h3><p>Loading users...</p>";
- try{
-  adminGuard();
-  const snap=await db.collection("users").orderBy("createdAt","desc").limit(100).get();
-  if(snap.empty){content.innerHTML="<h3>Users Management</h3><p>No users found.</p>";return}
-  let html="<h3>Users Management</h3><p>Showing up to 100 latest user profiles.</p><div class='table-wrap'><table class='admin-table'><tr><th>Name</th><th>Email</th><th>Mobile</th><th>UID</th></tr>";
-  snap.forEach(doc=>{
-   const u=doc.data();
-   html+="<tr><td>"+safeText(u.fullName||"—")+"</td><td>"+safeText(u.email||"—")+"</td><td>"+safeText(u.mobile||"—")+"</td><td>"+safeText(doc.id)+"</td></tr>";
-  });
-  content.innerHTML=html+"</table></div>";
- }catch(error){console.error(error);content.innerHTML="<h3>Users Management</h3><p class='error'>Unable to load users. Check Firestore rules and user records.</p>"}
-}
-
-function renderAdminTasks(){
- adminGuard();
- $("adminContent").innerHTML=`
-  <h3>AI Tasks Management</h3>
-  <p>Create task records for future publication. This does not automatically open paid submissions.</p>
-  <label>Task Title</label><input id="newTaskTitle" maxlength="120" placeholder="Enter task title">
-  <label>Task Description</label><textarea id="newTaskDescription" maxlength="1000" placeholder="Describe the task"></textarea>
-  <label>Category</label><select id="newTaskCategory"><option>AI Image Evaluation</option><option>AI Prompt Writing</option><option>AI Answer Checking</option><option>Audio Evaluation</option><option>Text Recognition</option><option>Knowledge Quizzes</option></select>
-  <label>Task Status</label><select id="newTaskStatus"><option value="draft">Draft</option><option value="active">Active</option><option value="disabled">Disabled</option></select>
-  <button class="primary" onclick="createAdminTask()">Save Task</button>
-  <div id="taskAdminMessage"></div><hr><div id="taskListArea">Loading tasks...</div>`;
- loadAdminTaskList();
-}
-
-async function createAdminTask(){
- try{
-  adminGuard();
-  const title=$("newTaskTitle").value.trim();
-  const description=$("newTaskDescription").value.trim();
-  const category=$("newTaskCategory").value;
-  const status=$("newTaskStatus").value;
-  if(!title||!description){showMessage("taskAdminMessage","Please enter the task title and description.",true);return}
-  await db.collection("tasks").add({
-   title,description,category,status,
-   createdAt:firebase.firestore.FieldValue.serverTimestamp(),
-   createdBy:currentUser.uid
-  });
-  $("newTaskTitle").value="";$("newTaskDescription").value="";
-  showMessage("taskAdminMessage","Task record saved.");
-  loadAdminTaskList();loadAdminOverview();
- }catch(error){console.error(error);showMessage("taskAdminMessage","Could not save task. Firestore rules may not yet allow admin task writes.",true)}
-}
-
-async function loadAdminTaskList(){
- const area=$("taskListArea");if(!area)return;
- try{
-  adminGuard();
-  const snap=await db.collection("tasks").orderBy("createdAt","desc").limit(100).get();
-  if(snap.empty){area.innerHTML="<p>No task records found.</p>";return}
-  let html="<h3>Existing Tasks</h3>";
-  snap.forEach(doc=>{
-   const t=doc.data();
-   html+="<div class='card'><strong>"+safeText(t.title||"Untitled")+"</strong><p>"+safeText(t.category||"")+"</p><span class='pill'>"+safeText(t.status||"unknown")+"</span><p>"+safeText(t.description||"")+"</p><button class='secondary' onclick=\"changeTaskStatus('"+doc.id+"','disabled')\">Disable</button> <button class='secondary' onclick=\"changeTaskStatus('"+doc.id+"','active')\">Activate</button></div>";
-  });
-  area.innerHTML=html;
- }catch(error){console.error(error);area.innerHTML="<p>Task records are not accessible yet. Check Firestore rules.</p>"}
-}
-
-async function changeTaskStatus(id,status){
- try{
-  adminGuard();
-  await db.collection("tasks").doc(id).update({status,updatedAt:firebase.firestore.FieldValue.serverTimestamp()});
-  loadAdminTaskList();
- }catch(error){alert("Unable to update task. Check Firestore permissions.")}
-}
-
-async function renderAdminRecords(collection,title){
- const content=$("adminContent");
- content.innerHTML="<h3>"+title+"</h3><p>Loading records...</p>";
- try{
-  adminGuard();
-  const snap=await db.collection(collection).limit(100).get();
-  if(snap.empty){content.innerHTML="<h3>"+title+"</h3><p>No records found.</p>";return}
-  let html="<h3>"+title+"</h3><div class='table-wrap'><table class='admin-table'><tr><th>Record ID</th><th>User ID</th><th>Status</th><th>Action</th></tr>";
-  snap.forEach(doc=>{
-   const d=doc.data();
-   const status=safeText(d.status||"pending");
-   const user=safeText(d.userId||d.uid||"—");
-   const action=collection==="submissions"||collection==="withdrawals"
-    ? "<button class='secondary' onclick=\"updateAdminRecord('"+collection+"','"+doc.id+"','approved')\">Approve</button> <button class='danger' onclick=\"updateAdminRecord('"+collection+"','"+doc.id+"','rejected')\">Reject</button>"
-    : "—";
-   html+="<tr><td>"+safeText(doc.id)+"</td><td>"+user+"</td><td>"+status+"</td><td>"+action+"</td></tr>";
-  });
-  content.innerHTML=html+"</table></div>";
-  if(collection==="withdrawals")content.innerHTML+="<div class='notice'>Changing a withdrawal record status does not transfer money. Do not mark a request paid unless payment has actually been made and verified.</div>";
- }catch(error){console.error(error);content.innerHTML="<h3>"+title+"</h3><p>Records are not accessible yet. Configure secure Firestore rules first.</p>"}
-}
-
-async function updateAdminRecord(collection,id,status){
- try{
-  adminGuard();
-  if(collection==="withdrawals"&&status==="approved"){
-   if(!confirm("Approval only changes the request status. It does not transfer money. Continue?"))return;
+try {
+  app = initializeApp(firebaseConfig);
+  if (APP_CHECK_SITE_KEY.startsWith("6L") || APP_CHECK_SITE_KEY.length > 20) {
+    initializeAppCheck(app,{provider:new ReCaptchaEnterpriseProvider(APP_CHECK_SITE_KEY),isTokenAutoRefreshEnabled:true});
+  } else {
+    console.warn("Firebase App Check site key has not been configured.");
   }
-  await db.collection(collection).doc(id).update({status,reviewedAt:firebase.firestore.FieldValue.serverTimestamp(),reviewedBy:currentUser.uid});
-  alert("Record status updated.");
-  renderAdminRecords(collection,collection==="submissions"?"Task Submissions":"Withdrawal Requests");
- }catch(error){console.error(error);alert("Unable to update record. Check Firestore rules.")}
+  auth = getAuth(app);
+  db = getFirestore(app);
+} catch(e) {
+  console.error(e);
+  alert("Firebase setup error. Check the Web App configuration and App Check site key.");
 }
 
-function safeText(value){
- return String(value??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+window.showAuth = mode => {
+  show("landing",false);show("app",false);show("auth",true);
+  const reg=mode==="register";
+  $("authTitle").textContent=reg?"Create your account":"Welcome back";
+  $("authSub").textContent=reg?"Free registration. No payment required.":"Log in to your account.";
+  show("registerFields",reg);
+  $("authSubmit").textContent=reg?"Create account":"Log in";
+  $("password").autocomplete=reg?"new-password":"current-password";
+  $("switchText").innerHTML=reg?'Already registered? <a href="#" onclick="showAuth(\\'login\\');return false">Log in</a>':'New here? <a href="#" onclick="showAuth(\\'register\\');return false">Create an account</a>';
+  message("authError","");
+};
+window.hideAuth=()=>{show("auth",false);show("landing",true)};
+window.forgotPassword=async()=>{
+  const email=$("email").value.trim();
+  if(!email){message("authError","Enter your email address first.","error");return}
+  try{await sendPasswordResetEmail(auth,email);message("authError","Password reset email sent. Check your inbox.","success")}
+  catch(e){message("authError",friendlyError(e),"error")}
+};
+function friendlyError(e){
+  const map={"auth/email-already-in-use":"This email is already registered.","auth/invalid-email":"Enter a valid email address.","auth/weak-password":"Use a password with at least 8 characters.","auth/invalid-credential":"Incorrect email or password.","auth/user-not-found":"No account was found for this email.","auth/wrong-password":"Incorrect email or password.","auth/network-request-failed":"Network error. Check your internet connection.","auth/too-many-requests":"Too many attempts. Please try again later.","auth/operation-not-allowed":"Email/password sign-in is not enabled in Firebase."};
+  return map[e.code] || (e.message||"Something went wrong. Please try again.");
 }
+$("authForm").addEventListener("submit",async e=>{
+  e.preventDefault();message("authError","");
+  if(!auth){message("authError","Firebase is not configured correctly. Check the Firebase Web App API key.","error");return}
+  const email=$("email").value.trim(), password=$("password").value;
+  const reg=!$("registerFields").classList.contains("hidden");
+  if(password.length<8){message("authError","Password must contain at least 8 characters.","error");return}
+  if(reg){
+    const name=$("fullName").value.trim(), mobile=$("mobile").value.trim(), pin=$("pincode").value.trim();
+    if(!name){message("authError","Enter your full name.","error");return}
+    if(mobile && !/^[0-9+ -]{8,15}$/.test(mobile)){message("authError","Enter a valid mobile number.","error");return}
+    if(pin && !/^[0-9]{6}$/.test(pin)){message("authError","PIN code must contain 6 digits.","error");return}
+    if(APP_CHECK_SITE_KEY==="PASTE_RECAPTCHA_ENTERPRISE_SITE_KEY_HERE"){message("authError","Security verification is not configured yet. Set up Firebase App Check with your reCAPTCHA Enterprise site key before enabling registration.","error");return}
+  }
+  const btn=$("authSubmit");btn.disabled=true;btn.textContent="Please wait…";
+  try{
+    if(reg){
+      const cred=await createUserWithEmailAndPassword(auth,email,password);
+      await updateProfile(cred.user,{displayName:$("fullName").value.trim()});
+      const data={uid:cred.user.uid,fullName:$("fullName").value.trim(),fatherName:$("fatherName").value.trim(),motherName:$("motherName").value.trim(),dob:$("dob").value,mobile:$("mobile").value.trim(),address:$("address").value.trim(),pincode:$("pincode").value.trim(),email,createdAt:serverTimestamp(),updatedAt:serverTimestamp()};
+      await setDoc(doc(db,"users",cred.user.uid),data);
+      await sendEmailVerification(cred.user);
+      message("authError","Account created. Please verify your email using the link sent to your inbox.","success");
+    } else {
+      await signInWithEmailAndPassword(auth,email,password);
+    }
+  }catch(err){message("authError",friendlyError(err),"error")}
+  finally{btn.disabled=false;btn.textContent=reg?"Create account":"Log in"}
+});
 
-const incomingReferral=new URLSearchParams(location.search).get("ref");
-if(incomingReferral){try{sessionStorage.setItem("earnwithai_referral",incomingReferral)}catch(e){}}
+onAuthStateChanged(auth,async user=>{
+  currentUser=user;
+  if(!user){show("app",false);show("auth",false);show("landing",true);return}
+  show("landing",false);show("auth",false);show("app",true);
+  $("welcomeName").textContent=user.displayName||"Member";
+  $("verifyStatus").textContent=user.emailVerified?"Verified":"Email not verified";
+  $("profileEmail").value=user.email||"";
+  $("refCode").textContent=user.uid.slice(0,8).toUpperCase();
+  $("refLink").value=location.origin+location.pathname+"?ref="+encodeURIComponent(user.uid);
+  try{
+    const snap=await getDoc(doc(db,"users",user.uid));
+    profileData=snap.exists()?snap.data():{};
+    $("profileName").value=profileData.fullName||user.displayName||"";
+    $("profileMobile").value=profileData.mobile||"";
+    $("profileAddress").value=profileData.address||"";
+    const adminSnap=await getDoc(doc(db,"admins",user.uid));
+    isOwner=adminSnap.exists()&&adminSnap.data().role==="owner"&&adminSnap.data().active===true;
+    show("adminNav",isOwner);
+  }catch(err){console.error(err);message("profileMsg","Could not load profile. Check Firestore rules.","error")}
+  if(!sessionStorage.getItem("welcomeShown")){show("welcomeModal",true);sessionStorage.setItem("welcomeShown","1")}
+});
+window.closeWelcome=()=>show("welcomeModal",false);
+window.logout=async()=>{try{await signOut(auth)}catch(e){alert(friendlyError(e))}};
+window.section=id=>{document.querySelectorAll(".appsection").forEach(x=>x.classList.add("hidden"));show(id,true);if(id==="admin")loadAdmin()};
+window.saveProfile=async()=>{
+  if(!currentUser)return;
+  try{await setDoc(doc(db,"users",currentUser.uid),{fullName:$("profileName").value.trim(),mobile:$("profileMobile").value.trim(),address:$("profileAddress").value.trim(),updatedAt:serverTimestamp()},{merge:true});message("profileMsg","Profile saved.","success")}
+  catch(e){message("profileMsg",friendlyError(e),"error")}
+};
+window.copyReferral=async()=>{try{await navigator.clipboard.writeText($("refLink").value);alert("Referral link copied.")}catch(e){$("refLink").select();document.execCommand("copy");alert("Referral link copied.")}};
+window.shareReferral=()=>{const url=$("refLink").value;const text="Join me on EARNWITHAI: "+url;if(navigator.share)navigator.share({title:"EARNWITHAI",text,url}).catch(()=>{});else location.href="https://wa.me/?text="+encodeURIComponent(text)};
+async function loadAdmin(){
+  const el=$("adminContent");
+  if(!isOwner){el.textContent="Access denied.";return}
+  el.innerHTML="<p>Owner access confirmed for this signed-in account.</p><p class='muted'>User records and financial operations should be managed through audited server-side admin functions. This static starter does not expose bulk user data or approve payouts.</p>";
+}
 </script>
 </body>
 </html>
