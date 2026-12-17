@@ -6,129 +6,215 @@ HTML
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#080d0a">
-<title>EARNWITHAI - Secure AI Task Platform</title>
+<title>EARNWITHAI — Secure AI Task Platform</title>
 
 <style>
-:root{
+:root {
   --bg:#080d0a;
-  --card:#101a13;
+  --panel:#101a13;
   --green:#39ff78;
-  --text:#f3fff5;
-  --muted:#9aaba0;
-  --border:#24372a;
+  --text:#f2fff5;
+  --muted:#9aaca0;
+  --border:#23352a;
+  --danger:#ff6262;
 }
 *{box-sizing:border-box}
 body{
   margin:0;
+  padding:0 0 95px;
   background:var(--bg);
   color:var(--text);
   font-family:Arial,sans-serif;
-  padding-bottom:95px;
 }
-button,input,textarea{font:inherit}
-button{cursor:pointer}
 header{
-  padding:17px 16px;
+  padding:18px 16px;
+  border-bottom:1px solid var(--border);
   display:flex;
   align-items:center;
   justify-content:space-between;
-  border-bottom:1px solid var(--border);
+  background:#080d0a;
   position:sticky;
   top:0;
-  z-index:10;
-  background:#080d0af2;
+  z-index:5;
 }
-.logo{font-size:21px;font-weight:900;color:var(--green)}
-.tagline{font-size:10px;color:var(--muted);letter-spacing:2px;margin-top:4px}
-.container{max-width:700px;margin:auto;padding:18px}
+.logo{
+  font-size:21px;
+  font-weight:900;
+  color:var(--green);
+  letter-spacing:1px;
+}
+.tagline{
+  font-size:10px;
+  color:var(--muted);
+  margin-top:4px;
+  letter-spacing:1px;
+}
+.container{
+  width:100%;
+  max-width:760px;
+  margin:auto;
+  padding:18px 15px;
+}
 .page{display:none}
 .page.active{display:block}
 .hero{
-  text-align:center;
-  padding:40px 12px 25px;
-}
-.hero h1{font-size:35px;margin:0 0 12px}
-.green{color:var(--green)}
-.hero p{color:var(--muted);line-height:1.6}
-.card{
-  background:var(--card);
+  padding:28px 20px;
   border:1px solid var(--border);
-  border-radius:16px;
-  padding:19px;
-  margin:15px 0;
+  border-radius:18px;
+  background:linear-gradient(145deg,#14251a,#0c120e);
+  margin-bottom:18px;
 }
-.card h3{margin-top:0}
-.muted{color:var(--muted);font-size:13px;line-height:1.6}
-.btn{
-  width:100%;
-  padding:14px;
-  border:0;
-  border-radius:10px;
-  background:var(--green);
-  color:#061009;
-  font-weight:800;
-  margin-top:12px;
+h1{font-size:29px;line-height:1.2;margin:0 0 12px}
+h2{font-size:22px;margin:8px 0 16px}
+h3{font-size:17px;margin:8px 0}
+p{color:var(--muted);line-height:1.6}
+.green{color:var(--green)}
+.card{
+  background:var(--panel);
+  border:1px solid var(--border);
+  border-radius:15px;
+  padding:17px;
+  margin:13px 0;
 }
-.btn.secondary{
-  background:transparent;
-  border:1px solid var(--green);
+.card p{margin-bottom:4px}
+.grid{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:12px;
+}
+.stat{
+  background:#101a13;
+  border:1px solid var(--border);
+  border-radius:13px;
+  padding:16px 12px;
+}
+.stat strong{
+  display:block;
+  font-size:21px;
   color:var(--green);
+  margin-top:7px;
 }
-.btn:disabled{opacity:.5;cursor:not-allowed}
+label{
+  display:block;
+  font-size:13px;
+  color:#dcebe0;
+  margin:13px 0 6px;
+}
 input,textarea{
   width:100%;
   padding:13px;
-  margin:7px 0 13px;
-  background:#080f0a;
-  color:white;
-  border:1px solid var(--border);
   border-radius:9px;
+  border:1px solid var(--border);
+  background:#080d0a;
+  color:white;
   outline:none;
+  font-size:15px;
 }
 input:focus,textarea:focus{border-color:var(--green)}
-label{font-size:13px;color:#d8e8dc}
-small{color:var(--muted);font-size:11px}
+textarea{min-height:75px;resize:vertical}
+button{
+  border:0;
+  border-radius:9px;
+  padding:13px 16px;
+  font-size:14px;
+  font-weight:bold;
+  cursor:pointer;
+}
+.primary{
+  width:100%;
+  background:var(--green);
+  color:#061009;
+  margin-top:15px;
+}
+.secondary{
+  background:#17251b;
+  border:1px solid var(--border);
+  color:var(--green);
+}
+.small-btn{
+  background:transparent;
+  color:var(--green);
+  padding:8px 0;
+}
 .notice{
-  padding:13px;
-  border:1px solid #536b32;
+  border:1px solid #46522a;
+  background:#191d10;
   border-radius:10px;
-  color:#d9e9c9;
+  padding:12px;
+  color:#e4e9c5;
   font-size:12px;
   line-height:1.6;
-  margin:12px 0;
+  margin-top:15px;
 }
-.tabs{display:flex;gap:8px;margin:15px 0}
-.tabs button{
-  flex:1;padding:12px;border:1px solid var(--border);
-  background:#101a13;color:white;border-radius:9px;
+.helper{font-size:11px;margin-top:5px}
+.checkbox-row{
+  display:flex;
+  align-items:flex-start;
+  gap:9px;
+  margin-top:15px;
+  color:var(--muted);
+  font-size:12px;
+  line-height:1.5;
 }
-.tabs button.selected{background:var(--green);color:#061009;font-weight:bold}
-.task-icon{font-size:28px}
-.status{color:var(--green);font-size:12px}
+.checkbox-row input{width:auto;margin-top:3px}
+.tabs{display:flex;gap:8px;margin-bottom:15px}
+.tabs button{flex:1}
+.tabs button.selected{
+  background:var(--green);
+  color:#061009;
+}
+.status{
+  padding:12px;
+  border-radius:9px;
+  background:#102217;
+  border:1px solid #234b30;
+  color:var(--green);
+  font-size:13px;
+  margin-top:12px;
+  overflow-wrap:anywhere;
+}
+.error{
+  background:#2a1111;
+  border:1px solid #663333;
+  color:#ffaaaa;
+}
+.task-icon{font-size:25px}
 .bottom-nav{
   position:fixed;
   bottom:0;
   left:0;
-  right:0;
-  z-index:20;
+  width:100%;
   display:none;
   grid-template-columns:repeat(4,1fr);
-  background:#0b120d;
+  background:#0d1510;
   border-top:1px solid var(--border);
   padding:9px 4px calc(9px + env(safe-area-inset-bottom));
+  z-index:10;
 }
 .bottom-nav button{
-  background:none;border:0;color:var(--muted);
-  font-size:11px;padding:7px 2px;
+  background:transparent;
+  color:#9aaca0;
+  padding:8px 2px;
+  font-size:11px;
 }
-.bottom-nav button span{display:block;font-size:19px;margin-bottom:4px}
 .bottom-nav button.active{color:var(--green)}
-.link{
-  color:var(--green);background:none;border:0;
-  padding:8px 0;text-decoration:underline;
+.bottom-nav span{
+  display:block;
+  font-size:19px;
+  margin-bottom:4px;
+}
+.footer{
+  text-align:center;
+  font-size:11px;
+  color:#75877a;
+  padding:20px 10px;
 }
 .hidden{display:none!important}
-footer{text-align:center;color:var(--muted);font-size:11px;padding:20px}
+@media(max-width:420px){
+  h1{font-size:25px}
+  .grid{gap:8px}
+  .stat{padding:13px 9px}
+}
 </style>
 </head>
 
@@ -139,191 +225,278 @@ footer{text-align:center;color:var(--muted);font-size:11px;padding:20px}
     <div class="logo">EARNWITHAI</div>
     <div class="tagline">SECURE AI TASK PLATFORM</div>
   </div>
-  <button class="link" id="headerLogin" onclick="openAuth('login')">Login / Signup</button>
-  <button class="link hidden" id="headerLogout" onclick="logout()">Logout</button>
+  <button class="secondary" id="headerAuthBtn" onclick="showPage('auth')">Login</button>
 </header>
 
 <main class="container">
 
-  <!-- HOME -->
-  <section id="homePage" class="page active">
-    <div class="hero">
-      <h1>Earn With <span class="green">AI</span></h1>
-      <p>Explore digital tasks, improve your skills and discover opportunities in the world of Artificial Intelligence.</p>
-      <button class="btn" onclick="openAuth('signup')">Create Your Account</button>
-      <button class="btn secondary" onclick="openAuth('login')">Login to Your Account</button>
-    </div>
+<!-- HOME -->
+<section class="page active" id="homePage">
+  <div class="hero">
+    <h1>Welcome to <span class="green">EARNWITHAI</span></h1>
+    <p>Explore AI-related tasks, build digital skills and manage your account from one platform.</p>
+    <button class="primary" onclick="showPage('auth')">Get Started</button>
+  </div>
 
+  <h2>Explore AI Task Categories</h2>
+
+  <div class="card">
+    <div class="task-icon">🖼️</div>
+    <h3>AI Image Evaluation</h3>
+    <p>Review and evaluate AI-generated images.</p>
+  </div>
+
+  <div class="card">
+    <div class="task-icon">✍️</div>
+    <h3>AI Prompt Writing</h3>
+    <p>Practice creating clear and useful AI prompts.</p>
+  </div>
+
+  <div class="card">
+    <div class="task-icon">✅</div>
+    <h3>AI Answer Checking</h3>
+    <p>Review AI-generated answers for quality and accuracy.</p>
+  </div>
+
+  <div class="card">
+    <div class="task-icon">🎧</div>
+    <h3>Audio Listening</h3>
+    <p>Explore audio-related evaluation activities.</p>
+  </div>
+
+  <div class="card">
+    <div class="task-icon">🔎</div>
+    <h3>Text Recognition</h3>
+    <p>Practice reading and identifying text from images.</p>
+  </div>
+
+  <div class="card">
+    <div class="task-icon">🧠</div>
+    <h3>Knowledge Quizzes</h3>
+    <p>Test your knowledge with learning activities.</p>
+  </div>
+
+  <div class="notice">
+    Important: Task availability, rewards and withdrawal services will be announced only when officially launched. No earnings are guaranteed.
+  </div>
+</section>
+
+<!-- AUTH -->
+<section class="page" id="authPage">
+  <h2>Account Access</h2>
+
+  <div class="tabs">
+    <button class="selected" id="loginTab" onclick="switchAuth('login')">Login</button>
+    <button class="secondary" id="signupTab" onclick="switchAuth('signup')">Create Account</button>
+  </div>
+
+  <!-- LOGIN FORM -->
+  <form id="loginForm">
     <div class="card">
-      <h3>Welcome to EARNWITHAI</h3>
-      <p class="muted">A platform designed to bring users closer to AI-based digital activities and learning opportunities.</p>
+      <h3>Welcome Back</h3>
+      <label>Email Address</label>
+      <input type="email" id="loginEmail" autocomplete="email" required>
+
+      <label>Password</label>
+      <input type="password" id="loginPassword" autocomplete="current-password" required>
+
+      <button class="primary" type="submit" id="loginBtn">Login</button>
+      <button class="small-btn" type="button" onclick="resetPassword()">Forgot Password?</button>
     </div>
+  </form>
 
+  <!-- SIGNUP FORM -->
+  <form id="signupForm" class="hidden">
     <div class="card">
-      <h3>AI Task Categories</h3>
-      <p class="muted">Explore the task categories planned for the platform.</p>
-      <p>🖼️ AI Image Evaluation</p>
-      <p>✍️ AI Prompt Writing</p>
-      <p>📝 AI Answer Checking</p>
-      <p>🎧 Audio Listening</p>
-      <p>🔎 Text Recognition</p>
-      <p>🧠 Knowledge Quizzes</p>
-      <p class="status">Task availability will be announced when launched.</p>
-    </div>
+      <h3>Create Your Account</h3>
 
-    <div class="card">
-      <h3>Get Started</h3>
-      <p class="muted">Create an account to access your profile and platform dashboard.</p>
-      <button class="btn" onclick="openAuth('signup')">Sign Up Now</button>
-    </div>
-  </section>
+      <label>Full Name</label>
+      <input type="text" id="fullName" autocomplete="name" required>
 
-  <!-- AUTH -->
-  <section id="authPage" class="page">
-    <div class="card">
-      <h2 id="authHeading">Create Account</h2>
-      <p class="muted">Access your EARNWITHAI account.</p>
+      <label>Father's Name</label>
+      <input type="text" id="fatherName" required>
 
-      <div class="tabs">
-        <button id="signupTab" class="selected" onclick="showAuthMode('signup')">Sign Up</button>
-        <button id="loginTab" onclick="showAuthMode('login')">Login</button>
+      <label>Mother's Name</label>
+      <input type="text" id="motherName" required>
+
+      <label>Date of Birth</label>
+      <input type="date" id="dob" required>
+      <p class="helper">Please enter your Date of Birth exactly as mentioned in your official documents.</p>
+
+      <label>Mobile Number</label>
+      <input type="tel" id="mobile" inputmode="numeric" pattern="[0-9]{10}" maxlength="10" placeholder="10-digit mobile number" required>
+
+      <label>Full Address</label>
+      <textarea id="address" required></textarea>
+
+      <label>PIN Code</label>
+      <input type="text" id="pincode" inputmode="numeric" pattern="[0-9]{6}" maxlength="6" required>
+
+      <label>Email Address</label>
+      <input type="email" id="signupEmail" autocomplete="email" required>
+
+      <label>Password</label>
+      <input type="password" id="signupPassword" minlength="6" autocomplete="new-password" required>
+      <p class="helper">Password must contain at least 6 characters.</p>
+
+      <div class="notice">
+        Important Notice: Please provide accurate and truthful information. You are responsible for ensuring that all information submitted is correct. False or misleading information may result in account suspension.
       </div>
 
-      <!-- SIGNUP FORM -->
-      <form id="signupForm">
-        <label>Full Name</label>
-        <input id="fullName" type="text" placeholder="Enter your full name" autocomplete="name" required>
+      <div class="checkbox-row">
+        <input type="checkbox" id="agreeTerms" required>
+        <label for="agreeTerms" style="margin:0">I confirm that the information provided is accurate and I agree to the platform terms.</label>
+      </div>
 
-        <label>Father's Name</label>
-        <input id="fatherName" type="text" placeholder="Enter father's name" required>
-
-        <label>Mother's Name</label>
-        <input id="motherName" type="text" placeholder="Enter mother's name" required>
-
-        <label>Date of Birth</label>
-        <input id="dob" type="date" required>
-        <small>Please enter your Date of Birth exactly as mentioned in your official documents.</small>
-
-        <br><br>
-        <label>Mobile Number</label>
-        <input id="mobile" type="tel" inputmode="numeric" maxlength="10" placeholder="Enter 10-digit mobile number" required>
-
-        <label>Full Address</label>
-        <textarea id="address" rows="3" placeholder="Enter your full address" required></textarea>
-
-        <label>PIN Code</label>
-        <input id="pincode" type="text" inputmode="numeric" maxlength="6" placeholder="Enter PIN code" required>
-
-        <label>Email Address</label>
-        <input id="signupEmail" type="email" placeholder="Enter your email address" autocomplete="email" required>
-
-        <label>Password</label>
-        <input id="signupPassword" type="password" minlength="6" placeholder="Create a password (minimum 6 characters)" autocomplete="new-password" required>
-
-        <div class="notice">
-          <strong>Important Notice:</strong> Please provide accurate and truthful information. You are responsible for ensuring that all information submitted is correct. False or misleading information may result in account suspension.
-        </div>
-
-        <label>
-          <input id="agreeTerms" type="checkbox" style="width:auto;margin-right:7px" required>
-          I confirm that the information provided is accurate.
-        </label>
-
-        <button class="btn" type="submit" id="signupButton">Create Account</button>
-      </form>
-
-      <!-- LOGIN FORM -->
-      <form id="loginForm" class="hidden">
-        <label>Email Address</label>
-        <input id="loginEmail" type="email" placeholder="Enter your email" autocomplete="email" required>
-
-        <label>Password</label>
-        <input id="loginPassword" type="password" placeholder="Enter your password" autocomplete="current-password" required>
-
-        <button class="btn" type="submit" id="loginButton">Login</button>
-        <button class="link" type="button" onclick="resetPassword()">Forgot Password?</button>
-      </form>
-
-      <p id="authMessage" class="muted"></p>
-      <button class="link" onclick="showPage('home')">Back to Home</button>
+      <button class="primary" type="submit" id="signupBtn">Create Account</button>
     </div>
-  </section>
+  </form>
 
-  <!-- DASHBOARD -->
-  <section id="dashboardPage" class="page">
-    <h2>My Dashboard</h2>
-    <div class="card">
-      <h3>Welcome, <span class="green" id="welcomeName">User</span></h3>
-      <p class="muted">Your account profile is available below.</p>
-      <p class="status" id="profileStatus">Loading profile...</p>
+  <div id="authMessage"></div>
+</section>
+
+<!-- DASHBOARD -->
+<section class="page" id="dashboardPage">
+  <h2>My Dashboard</h2>
+
+  <div class="hero">
+    <h2>Hello, <span class="green" id="welcomeName">User</span>!</h2>
+    <p>Welcome to your EARNWITHAI account.</p>
+  </div>
+
+  <div class="grid">
+    <div class="stat">
+      Account Balance
+      <strong>$0.00</strong>
     </div>
-
-    <div class="card">
-      <h3>Account Information</h3>
-      <p class="muted" id="profileDetails">Loading your profile details...</p>
+    <div class="stat">
+      Account Status
+      <strong style="font-size:16px">Active</strong>
     </div>
-
-    <div class="card">
-      <h3>Account Balance</h3>
-      <h1 class="green">$0.00</h1>
-      <p class="muted">Rewards and balance features are not active yet.</p>
+    <div class="stat">
+      Completed Tasks
+      <strong>0</strong>
     </div>
-
-    <button class="btn secondary" onclick="logout()">Logout</button>
-  </section>
-
-  <!-- TASKS -->
-  <section id="tasksPage" class="page">
-    <h2>AI Tasks</h2>
-    <p class="muted">These are planned task categories. Tasks are not available yet.</p>
-
-    <div class="card"><div class="task-icon">🖼️</div><h3>AI Image Evaluation</h3><p class="muted">Review and evaluate AI-generated images.</p><span class="status">Coming Soon</span></div>
-    <div class="card"><div class="task-icon">✍️</div><h3>AI Prompt Writing</h3><p class="muted">Create and improve prompts for AI tools.</p><span class="status">Coming Soon</span></div>
-    <div class="card"><div class="task-icon">📝</div><h3>AI Answer Checking</h3><p class="muted">Review AI-generated answers for quality.</p><span class="status">Coming Soon</span></div>
-    <div class="card"><div class="task-icon">🎧</div><h3>Audio Listening</h3><p class="muted">Listen to audio and complete assigned activities.</p><span class="status">Coming Soon</span></div>
-    <div class="card"><div class="task-icon">🔎</div><h3>Text Recognition</h3><p class="muted">Work with text recognition activities.</p><span class="status">Coming Soon</span></div>
-    <div class="card"><div class="task-icon">🧠</div><h3>Knowledge Quizzes</h3><p class="muted">Test your knowledge with quizzes.</p><span class="status">Coming Soon</span></div>
-  </section>
-
-  <!-- WITHDRAWAL -->
-  <section id="withdrawalPage" class="page">
-    <h2>Withdrawal</h2>
-    <div class="card">
-      <h3>Withdrawal Center</h3>
-      <h1 class="green">$0.00</h1>
-      <p class="muted">Your available balance will appear here when the wallet system is launched.</p>
-      <button class="btn" disabled>Withdraw - Coming Soon</button>
-      <p class="muted">Withdrawal processing is not active. No payments can currently be requested or made through this page.</p>
+    <div class="stat">
+      Referrals
+      <strong>0</strong>
     </div>
-  </section>
+  </div>
 
-  <!-- ABOUT -->
-  <section id="aboutPage" class="page">
-    <h2>About EARNWITHAI</h2>
-    <div class="card">
-      <h3 class="green">SECURE AI TASK PLATFORM</h3>
-      <p class="muted">EARNWITHAI is being developed as a digital platform focused on AI-related tasks, learning activities and user participation.</p>
-      <p class="muted">Our planned categories include AI image evaluation, prompt writing, answer checking, audio listening, text recognition and knowledge quizzes.</p>
-    </div>
-    <div class="card">
-      <h3>Important Information</h3>
-      <p class="muted">Task availability, reward systems, referrals and withdrawals will be announced only after their features are developed and tested.</p>
-      <p class="muted">Creating an account does not guarantee earnings or payments.</p>
-    </div>
-  </section>
+  <div class="card">
+    <h3>Profile Information</h3>
+    <p><strong>Full Name:</strong> <span id="profileName">—</span></p>
+    <p><strong>Father's Name:</strong> <span id="profileFather">—</span></p>
+    <p><strong>Mother's Name:</strong> <span id="profileMother">—</span></p>
+    <p><strong>Date of Birth:</strong> <span id="profileDob">—</span></p>
+    <p><strong>Mobile:</strong> <span id="profileMobile">—</span></p>
+    <p><strong>Address:</strong> <span id="profileAddress">—</span></p>
+    <p><strong>PIN Code:</strong> <span id="profilePincode">—</span></p>
+    <p><strong>Email:</strong> <span id="profileEmail">—</span></p>
+  </div>
+
+  <div id="profileMessage"></div>
+
+  <button class="secondary" onclick="logout()">Logout</button>
+</section>
+
+<!-- TASKS -->
+<section class="page" id="tasksPage">
+  <h2>AI Tasks</h2>
+  <p>Explore the task categories available on the platform.</p>
+
+  <div class="card">
+    <h3>🖼️ AI Image Evaluation</h3>
+    <p>Image review and evaluation activities.</p>
+    <span class="green">Coming Soon</span>
+  </div>
+
+  <div class="card">
+    <h3>✍️ AI Prompt Writing</h3>
+    <p>Prompt creation and evaluation activities.</p>
+    <span class="green">Coming Soon</span>
+  </div>
+
+  <div class="card">
+    <h3>✅ AI Answer Checking</h3>
+    <p>AI answer review activities.</p>
+    <span class="green">Coming Soon</span>
+  </div>
+
+  <div class="card">
+    <h3>🎧 Audio Listening</h3>
+    <p>Audio listening and evaluation activities.</p>
+    <span class="green">Coming Soon</span>
+  </div>
+
+  <div class="card">
+    <h3>🔎 Text Recognition</h3>
+    <p>Text identification activities.</p>
+    <span class="green">Coming Soon</span>
+  </div>
+
+  <div class="card">
+    <h3>🧠 Knowledge Quizzes</h3>
+    <p>Knowledge and learning quizzes.</p>
+    <span class="green">Coming Soon</span>
+  </div>
+</section>
+
+<!-- WITHDRAWAL -->
+<section class="page" id="withdrawalPage">
+  <h2>Withdrawal</h2>
+  <div class="card">
+    <h3>Withdrawal Services</h3>
+    <p>Withdrawal functionality is currently under development.</p>
+    <h2 class="green">Coming Soon</h2>
+    <p>Payment methods, eligibility requirements and withdrawal limits will be announced before this service launches.</p>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section class="page" id="aboutPage">
+  <h2>About Us</h2>
+  <div class="card">
+    <h3 class="green">EARNWITHAI</h3>
+    <p>EARNWITHAI is a digital platform concept focused on AI-related tasks, skill development and online task opportunities.</p>
+    <p>Our goal is to make AI task activities accessible through a simple and user-friendly platform.</p>
+  </div>
+
+  <div class="card">
+    <h3>Our Mission</h3>
+    <p>To provide a structured platform for exploring AI-based digital activities and learning opportunities.</p>
+  </div>
+
+  <div class="card">
+    <h3>Important Information</h3>
+    <p>Some features are still under development. Creating an account does not guarantee tasks, income or payments.</p>
+  </div>
+</section>
+
+<div class="footer">
+  EARNWITHAI — SECURE AI TASK PLATFORM
+  <br>© 2026 EARNWITHAI. All rights reserved.
+</div>
 
 </main>
 
+<!-- BOTTOM NAVIGATION -->
 <nav class="bottom-nav" id="bottomNav">
-  <button id="navDashboard" onclick="showPage('dashboard')"><span>⌂</span>Dashboard</button>
-  <button id="navTasks" onclick="showPage('tasks')"><span>▣</span>AI Tasks</button>
-  <button id="navWithdrawal" onclick="showPage('withdrawal')"><span>$</span>Withdrawal</button>
-  <button id="navAbout" onclick="showPage('about')"><span>ⓘ</span>About Us</button>
+  <button id="navDashboard" onclick="showPage('dashboard')" class="active">
+    <span>⌂</span>Dashboard
+  </button>
+  <button id="navTasks" onclick="showPage('tasks')">
+    <span>▣</span>AI Tasks
+  </button>
+  <button id="navWithdrawal" onclick="showPage('withdrawal')">
+    <span>＄</span>Withdrawal
+  </button>
+  <button id="navAbout" onclick="showPage('about')">
+    <span>ⓘ</span>About Us
+  </button>
 </nav>
 
-<footer>EARNWITHAI © 2026. All rights reserved.</footer>
-
-<!-- Firebase SDK -->
+<!-- FIREBASE -->
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
@@ -340,218 +513,190 @@ const firebaseConfig = {
 };
 
 firebase.initializeApp(firebaseConfig);
+
 const auth = firebase.auth();
 const db = firebase.firestore();
 
 const $ = id => document.getElementById(id);
 
-function showPage(page){
+let currentUser = null;
+
+function showPage(page) {
   const ids = ["home","dashboard","tasks","withdrawal","about","auth"];
 
   ids.forEach(id => {
     $(id + "Page").classList.toggle("active", id === page);
   });
 
-  const nav = $("bottomNav");
-  nav.style.display = auth.currentUser && page !== "auth" && page !== "home" ? "grid" : "none";
+  const navPages = ["dashboard","tasks","withdrawal","about"];
+  $("bottomNav").style.display =
+    currentUser && navPages.includes(page) ? "grid" : "none";
 
-  ["Dashboard","Tasks","Withdrawal","About"].forEach(item => {
-    const key = item.toLowerCase();
-    const button = $("nav" + item);
+  ["Dashboard","Tasks","Withdrawal","About"].forEach(name => {
+    const key = name.toLowerCase();
+    const button = $("nav" + name);
     if(button) button.classList.toggle("active", key === page);
   });
+
+  $("headerAuthBtn").style.display = currentUser ? "none" : "block";
 
   window.scrollTo(0,0);
 }
 
-function openAuth(mode){
-  showPage("auth");
-  showAuthMode(mode);
+function switchAuth(type) {
+  const login = type === "login";
+
+  $("loginForm").classList.toggle("hidden", !login);
+  $("signupForm").classList.toggle("hidden", login);
+
+  $("loginTab").className = login ? "selected" : "secondary";
+  $("signupTab").className = login ? "secondary" : "selected";
+
+  $("authMessage").innerHTML = "";
 }
 
-function showAuthMode(mode){
-  const signup = mode === "signup";
-  $("signupForm").classList.toggle("hidden", !signup);
-  $("loginForm").classList.toggle("hidden", signup);
-  $("signupTab").classList.toggle("selected", signup);
-  $("loginTab").classList.toggle("selected", !signup);
-  $("authHeading").textContent = signup ? "Create Account" : "Login to Your Account";
-  $("authMessage").textContent = "";
+function showMessage(id, message, isError=false) {
+  const el = $(id);
+  el.textContent = message;
+  el.className = isError ? "status error" : "status";
 }
 
-function setMessage(message, isError=false){
-  $("authMessage").textContent = message;
-  $("authMessage").style.color = isError ? "#ff7777" : "#39ff78";
+function clearMessage(id) {
+  $(id).textContent = "";
+  $(id).className = "";
 }
 
-function setBusy(buttonId, busy, text){
-  const button = $(buttonId);
-  button.disabled = busy;
-  button.textContent = busy ? "Please wait..." : text;
-}
-
-/* SIGNUP */
-$("signupForm").addEventListener("submit", async function(e){
+// SIGNUP
+$("signupForm").addEventListener("submit", async function(e) {
   e.preventDefault();
 
-  const fullName = $("fullName").value.trim();
-  const fatherName = $("fatherName").value.trim();
-  const motherName = $("motherName").value.trim();
-  const dob = $("dob").value;
-  const mobile = $("mobile").value.trim();
-  const address = $("address").value.trim();
-  const pincode = $("pincode").value.trim();
-  const email = $("signupEmail").value.trim();
-  const password = $("signupPassword").value;
+  const button = $("signupBtn");
+  button.disabled = true;
+  button.textContent = "Creating Account...";
 
-  if(!/^[0-9]{10}$/.test(mobile)){
-    setMessage("Please enter a valid 10-digit mobile number.",true);
-    return;
-  }
-  if(!/^[0-9]{6}$/.test(pincode)){
-    setMessage("Please enter a valid 6-digit PIN code.",true);
-    return;
-  }
-  if(!dob || new Date(dob) >= new Date()){
-    setMessage("Please enter a valid Date of Birth.",true);
-    return;
-  }
-  if(password.length < 6){
-    setMessage("Password must contain at least 6 characters.",true);
-    return;
-  }
+  const profile = {
+    fullName: $("fullName").value.trim(),
+    fatherName: $("fatherName").value.trim(),
+    motherName: $("motherName").value.trim(),
+    dob: $("dob").value,
+    mobile: $("mobile").value.trim(),
+    address: $("address").value.trim(),
+    pincode: $("pincode").value.trim(),
+    email: $("signupEmail").value.trim().toLowerCase(),
+    createdAt: firebase.firestore.FieldValue.serverTimestamp()
+  };
 
-  setBusy("signupButton",true,"Create Account");
+  try {
+    const result = await auth.createUserWithEmailAndPassword(
+      profile.email,
+      $("signupPassword").value
+    );
 
-  try{
-    const result = await auth.createUserWithEmailAndPassword(email,password);
-    const uid = result.user.uid;
+    await db.collection("users").doc(result.user.uid).set(profile);
 
-    await db.collection("users").doc(uid).set({
-      fullName,
-      fatherName,
-      motherName,
-      dob,
-      mobile,
-      address,
-      pincode,
-      email,
-      createdAt: firebase.firestore.FieldValue.serverTimestamp(),
-      accountStatus: "Profile Created"
-    });
+    showMessage("authMessage","Account created successfully!");
+    $("signupForm").reset();
 
-    setMessage("Account created successfully!");
-    showPage("dashboard");
-    await loadProfile(result.user);
-
-  }catch(error){
-    setMessage(error.message || "Unable to create account.",true);
-  }finally{
-    setBusy("signupButton",false,"Create Account");
+  } catch(error) {
+    showMessage("authMessage",error.message,true);
+  } finally {
+    button.disabled = false;
+    button.textContent = "Create Account";
   }
 });
 
-/* LOGIN */
-$("loginForm").addEventListener("submit", async function(e){
+// LOGIN
+$("loginForm").addEventListener("submit", async function(e) {
   e.preventDefault();
-  const email = $("loginEmail").value.trim();
-  const password = $("loginPassword").value;
 
-  setBusy("loginButton",true,"Login");
+  const button = $("loginBtn");
+  button.disabled = true;
+  button.textContent = "Logging In...";
 
-  try{
-    await auth.signInWithEmailAndPassword(email,password);
-    setMessage("Login successful.");
-  }catch(error){
-    setMessage(error.message || "Login failed.",true);
-  }finally{
-    setBusy("loginButton",false,"Login");
+  try {
+    await auth.signInWithEmailAndPassword(
+      $("loginEmail").value.trim(),
+      $("loginPassword").value
+    );
+    showMessage("authMessage","Login successful!");
+  } catch(error) {
+    showMessage("authMessage",error.message,true);
+  } finally {
+    button.disabled = false;
+    button.textContent = "Login";
   }
 });
 
-/* PASSWORD RESET */
-async function resetPassword(){
+// FORGOT PASSWORD
+async function resetPassword() {
   const email = $("loginEmail").value.trim();
 
-  if(!email){
-    setMessage("Please enter your email address first.",true);
+  if(!email) {
+    showMessage("authMessage","Please enter your email address first.",true);
     return;
   }
 
-  try{
+  try {
     await auth.sendPasswordResetEmail(email);
-    setMessage("Password reset link sent. Please check your email.");
-  }catch(error){
-    setMessage(error.message || "Unable to send reset email.",true);
+    showMessage("authMessage","Password reset email sent. Please check your inbox.");
+  } catch(error) {
+    showMessage("authMessage",error.message,true);
   }
 }
 
-/* PROFILE */
-async function loadProfile(user){
-  $("profileStatus").textContent = "Loading profile...";
+// LOAD PROFILE
+async function loadProfile(user) {
+  clearMessage("profileMessage");
 
-  try{
+  try {
     const doc = await db.collection("users").doc(user.uid).get();
 
-    if(!doc.exists){
-      $("profileStatus").textContent = "Account exists, but profile details were not found.";
-      $("profileDetails").textContent = "Please contact support.";
+    if(!doc.exists) {
+      showMessage("profileMessage","Profile document was not found. Please contact support.",true);
       $("welcomeName").textContent = user.email || "User";
       return;
     }
 
-    const p = doc.data();
-    $("welcomeName").textContent = p.fullName || "User";
-    $("profileStatus").textContent = "Profile Status: Successful";
+    const data = doc.data();
 
-    $("profileDetails").innerHTML = `
-      <strong>Full Name:</strong> ${safe(p.fullName)}<br><br>
-      <strong>Father's Name:</strong> ${safe(p.fatherName)}<br><br>
-      <strong>Mother's Name:</strong> ${safe(p.motherName)}<br><br>
-      <strong>Date of Birth:</strong> ${safe(p.dob)}<br><br>
-      <strong>Mobile:</strong> ${safe(p.mobile)}<br><br>
-      <strong>Address:</strong> ${safe(p.address)}<br><br>
-      <strong>PIN Code:</strong> ${safe(p.pincode)}<br><br>
-      <strong>Email:</strong> ${safe(p.email)}
-    `;
-  }catch(error){
-    $("profileStatus").textContent = "Profile loading error: " + error.message;
+    $("welcomeName").textContent = data.fullName || "User";
+    $("profileName").textContent = data.fullName || "—";
+    $("profileFather").textContent = data.fatherName || "—";
+    $("profileMother").textContent = data.motherName || "—";
+    $("profileDob").textContent = data.dob || "—";
+    $("profileMobile").textContent = data.mobile || "—";
+    $("profileAddress").textContent = data.address || "—";
+    $("profilePincode").textContent = data.pincode || "—";
+    $("profileEmail").textContent = data.email || user.email || "—";
+
+  } catch(error) {
+    showMessage("profileMessage","Profile loading error: " + error.message,true);
   }
 }
 
-function safe(value){
-  return String(value || "").replace(/[&<>"']/g, char => ({
-    "&":"&amp;",
-    "<":"&lt;",
-    ">":"&gt;",
-    '"':"&quot;",
-    "'":"&#39;"
-  }[char]));
-}
+// AUTH STATE
+auth.onAuthStateChanged(async function(user) {
+  currentUser = user;
 
-/* AUTH STATE */
-auth.onAuthStateChanged(async function(user){
-  if(user){
-    $("headerLogin").classList.add("hidden");
-    $("headerLogout").classList.remove("hidden");
+  if(user) {
+    $("headerAuthBtn").style.display = "none";
     $("bottomNav").style.display = "grid";
-    showPage("dashboard");
     await loadProfile(user);
-  }else{
-    $("headerLogin").classList.remove("hidden");
-    $("headerLogout").classList.add("hidden");
+    showPage("dashboard");
+  } else {
     $("bottomNav").style.display = "none";
+    $("headerAuthBtn").style.display = "block";
     showPage("home");
   }
 });
 
-/* LOGOUT */
-async function logout(){
-  try{
+// LOGOUT
+async function logout() {
+  try {
     await auth.signOut();
     showPage("home");
-  }catch(error){
-    alert("Unable to logout: " + error.message);
+  } catch(error) {
+    alert("Logout error: " + error.message);
   }
 }
 </script>
